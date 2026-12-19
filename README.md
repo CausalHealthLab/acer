@@ -108,7 +108,7 @@ examples/synthetic_multisite/  Four-site simulated EHR data, overlapping fields,
 notebooks/                Worked examples, one per stage, an end-to-end run and IOD (06b)
 environment.yml           Conda environment (Python 3.12 + causal libraries)
 tests/                    Tests, including recovery of the known effect
-runs/                     Run outputs (git-ignored)
+runs/                     Run outputs (synthetic data only)
 ```
 
 ## Status

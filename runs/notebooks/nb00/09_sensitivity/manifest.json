@@ -1,0 +1,24 @@
+{
+  "stage": "09_sensitivity",
+  "run_id": "nb00",
+  "started": "2026-12-19T20:57:52+00:00",
+  "finished": "2026-12-19T20:58:00+00:00",
+  "config": "examples/synthetic_multisite/project.yaml",
+  "config_hash": "e69e0e3583d4aedd",
+  "code_version": "7ba2b5b",
+  "inputs": {
+    "runs/notebooks/nb00/08_estimation/estimates_by_site.csv": "e4cfed8698e0ef62"
+  },
+  "outputs": {
+    "alternative_adjustment.csv": "304e11a82fccfa5d",
+    "dowhy_refuters.csv": "77e4fb3b01025ddf",
+    "e_values.csv": "ab4c430cdf39ef68",
+    "gate_request.md": "5d5bcb23241d0518",
+    "imputation_sensitivity.csv": "8b6e37248be29666",
+    "loso.csv": "58ca4909e31f61b4",
+    "negative_controls.csv": "649e051567ecdb44",
+    "own_variables_only.csv": "cdbb5f3f7ce7c504",
+    "refuters.csv": "66b440b6f6d18b32"
+  },
+  "auto_gate_passed": true
+}

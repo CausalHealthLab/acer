@@ -1,0 +1,4 @@
+refuter,estimate,new_effect,expected,p_value,passed
+placebo_treatment_refuter,-0.07425,0.0,0.0,0.49977,True
+random_common_cause,-0.07425,-0.07424,-0.07425,0.40066,True
+data_subset_refuter,-0.07425,-0.07322,-0.07425,0.35837,True

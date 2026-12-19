@@ -1,0 +1,170 @@
+{
+  "nodes": [
+    "age",
+    "sex",
+    "smoking",
+    "bmi",
+    "egfr",
+    "hba1c",
+    "cvd_history",
+    "prescriber_pref",
+    "sglt2i",
+    "hf_hosp_2y"
+  ],
+  "edges": [
+    {
+      "a": "age",
+      "b": "bmi",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "age",
+      "b": "cvd_history",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "age",
+      "b": "egfr",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "age",
+      "b": "hf_hosp_2y",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "age",
+      "b": "sglt2i",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "bmi",
+      "b": "hba1c",
+      "type": "<->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "bmi",
+      "b": "hf_hosp_2y",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "bmi",
+      "b": "sex",
+      "type": "<-",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "bmi",
+      "b": "sglt2i",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "cvd_history",
+      "b": "hf_hosp_2y",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "cvd_history",
+      "b": "sex",
+      "type": "<-",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "cvd_history",
+      "b": "sglt2i",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "cvd_history",
+      "b": "smoking",
+      "type": "<->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "egfr",
+      "b": "hf_hosp_2y",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "egfr",
+      "b": "sglt2i",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "hba1c",
+      "b": "prescriber_pref",
+      "type": "<->",
+      "freq": 1.0,
+      "testable": false
+    },
+    {
+      "a": "hba1c",
+      "b": "sglt2i",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "hf_hosp_2y",
+      "b": "sglt2i",
+      "type": "<-",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "prescriber_pref",
+      "b": "sglt2i",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "prescriber_pref",
+      "b": "smoking",
+      "type": "<->",
+      "freq": 1.0,
+      "testable": false
+    },
+    {
+      "a": "sex",
+      "b": "smoking",
+      "type": "->",
+      "freq": 1.0,
+      "testable": true
+    },
+    {
+      "a": "hf_hosp_2y",
+      "b": "smoking",
+      "type": "<-",
+      "freq": 0.7,
+      "testable": true
+    }
+  ]
+}

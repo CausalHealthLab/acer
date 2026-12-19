@@ -1,0 +1,5 @@
+site,path,exists,n_rows,n_columns,columns,data_source_card,declared_unavailable
+site_a,data/raw/site_a.csv,True,7000,9,patient_id;age;sex;sglt2i;hf_hosp_2y;smoking;bmi;hba1c;cataract_surgery_2y,,egfr;cvd_history;prescriber_pref;weight_change_6m
+site_b,data/raw/site_b.csv,True,6000,9,patient_id;age_years;sex;exposure;outcome_hf;bmi;egfr_ckdepi;weight_change_6m;prescriber_pref,,smoking;hba1c;cvd_history;cataract_surgery_2y
+site_c,data/raw/site_c.csv,True,5000,9,patient_id;age;sex;sglt2i;hf_hosp_2y;current_smoker;egfr;hba1c_mmol_mol;prior_cvd,,bmi;prescriber_pref;weight_change_6m;cataract_surgery_2y
+site_d,data/raw/site_d.csv,True,6000,9,patient_id;age;sex;sglt2i;hf_hosp_2y;body_mass_index;cvd_history;prescriber_pref;cataract_surgery_2y,,smoking;egfr;hba1c;weight_change_6m

@@ -1,0 +1,20 @@
+{
+  "stage": "02_data_sources",
+  "run_id": "nb07",
+  "started": "2026-12-19T20:57:28+00:00",
+  "finished": "2026-12-19T20:57:28+00:00",
+  "config": "examples/synthetic_multisite/project.yaml",
+  "config_hash": "2a29fa08f554a79c",
+  "code_version": "7ba2b5b",
+  "inputs": {
+    "data/raw/site_a.csv": "8968f1a88f11c655",
+    "data/raw/site_b.csv": "02d6618a53fc4311",
+    "data/raw/site_c.csv": "931c11ad8b48b13a",
+    "data/raw/site_d.csv": "5d459096579116bd"
+  },
+  "outputs": {
+    "gate_request.md": "2f173c2c683d669a",
+    "site_inventory.csv": "17838eb83644411c"
+  },
+  "auto_gate_passed": true
+}
