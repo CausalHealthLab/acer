@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acer"
+version = "0.1.0"
+description = "Agentic Engine for Causal Research: stage-gated causal discovery and inference across healthcare datasets"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "statsmodels>=0.14",
+  "networkx>=3.3",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+notebooks = ["jupyter", "ipykernel", "nbconvert", "matplotlib>=3.7"]
+causal = ["causal-learn>=0.1.4", "lingam>=1.9", "dowhy>=0.12", "doubleml>=0.9"]
+gcastle = ["gcastle>=1.0.4", "torch>=2.2"]   # torch: CPU wheels from https://download.pytorch.org/whl/cpu
+extras = ["econml", "lifelines", "tabulate"]
+
+[project.scripts]
+acer = "acer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

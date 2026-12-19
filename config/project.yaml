@@ -1,0 +1,98 @@
+# ACER study configuration TEMPLATE. Copy, then replace every TBD.
+# See examples/synthetic_multisite/project.yaml for a filled-in, runnable version.
+# Paths are relative to the directory you run `acer` from (the repo root).
+project:
+  name: "TBD"
+  run_id: main
+  output_dir: runs
+  seed: 2026
+
+question:
+  file: templates/causal_question.yaml  # path to a filled templates/causal_question.yaml (stage 01)
+  treatment: TBD
+  outcome: TBD
+  estimand: ATE                   # ATE | ATT
+  scale: risk_difference          # risk_difference | mean_difference (continuous outcome)
+  negative_control_outcomes: []
+
+variables: config/variables.yaml
+sap: null                         # path to the frozen SAP (templates/analysis_plan.md) - required at gate 05
+
+sites:
+  - id: TBD_site
+    path: TBD.csv                 # harmonised extract inside the trusted environment
+    card: TBD.md                  # data-source card (templates/data_source_card.md)
+    unavailable: []               # dictionary fields this site does not record
+    mapping:
+      rename: {}                  # {source_column: dictionary_name}
+      recode: {}                  # {variable: {source_value: harmonised_value}}
+      units: {}                   # {variable: {from: mmol/mol, to: "%"}}
+
+governance:
+  pooling: row_level              # row_level: harmonised rows may be stacked for imputation and estimation
+                                  # (approve at gate 02); aggregates: federated discovery only
+
+qc:
+  max_missing: 0.20               # fraction; above this the gate request flags the variable
+  max_smd_between_sites: 0.5
+
+cohort:
+  inclusion:                      # pandas query strings, applied in order
+    - "age >= 18"
+  missing: complete_case          # complete case on the fields each site records
+  min_events: 20
+  imputation:                     # fills fields a site does not record, from the sites that do
+    m: 20
+    iterations: 10
+    site_effects: false
+
+dag:
+  expert: TBD_expert_dag.json      # see examples/synthetic_multisite/expert_dag.json for the format
+
+discovery:
+  method: fci_overlap             # fci_overlap (causal-learn FCI, federated) | pc (only if every site records every variable)
+  variables: null                 # null = all observed DAG nodes; exclude mediators and derived variables
+  alpha: 0.01
+  max_cond_set: 3
+  bootstrap: 50
+  bootstrap_fraction: 0.8
+  edge_freq_threshold: 0.6        # bootstrap frequency to count an edge as present
+  cross_checks: [ges, notears, lingam]   # exploratory, on one imputed dataset
+  cross_check_rows: 4000
+  forbidden_edges: []             # e.g. [[hf_hosp_2y, age]]
+  required_edges: []
+
+identification:
+  adjustment: optimal             # optimal | minimal | all_pretreatment | [explicit, list]
+  trim: 0.01
+
+estimation:
+  primary: aipw                   # aipw | ipw | gcomp
+  secondary: [gcomp, ipw, doubleml]
+  learner: gbm                    # logistic | gbm
+  folds: 5
+  pooling: random_effects
+
+sensitivity:
+  placebo_reps: 20
+  random_common_cause_reps: 10
+  subset_reps: 20
+  subset_fraction: 0.8
+  leave_one_site_out: true
+  imputations: 5                  # imputed datasets used by sensitivity analyses
+  dowhy_refuters: true
+
+privacy:
+  min_cell_size: 10
+
+gates:                            # human | auto ; any stage not listed is human
+  "01": human
+  "02": human
+  "03": human
+  "04": human
+  "05": human
+  "06": human
+  "07": human
+  "08": human
+  "09": human
+  "10": human

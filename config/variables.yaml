@@ -1,0 +1,11 @@
+# Harmonised variable dictionary TEMPLATE. One entry per analysis variable.
+# type: id | continuous | binary | count | categorical | date
+# role: treatment | outcome | confounder | mediator | instrument | effect_modifier |
+#       negative_control_outcome | negative_control_exposure | auxiliary | id
+# tier: 0 fixed (age, sex) | 1 baseline | 2 treatment | 3 post-treatment | 4 outcome
+# Optional: unit, range [lo, hi], levels {code: label}, code_list (path), source_omop_concept_ids
+variables:
+  patient_id: {type: id, role: id}
+  # age:      {type: continuous, unit: years, range: [18, 110], tier: 0, role: confounder}
+  # treat:    {type: binary, tier: 2, role: treatment, code_list: codelists/treat_atc.csv}
+  # outcome:  {type: binary, tier: 4, role: outcome, code_list: codelists/outcome_icd10.csv}

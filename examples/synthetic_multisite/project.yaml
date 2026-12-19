@@ -1,0 +1,112 @@
+# ACER study configuration: synthetic four-site demo with overlapping variable sets.
+# Paths are relative to the directory you run `acer` from (the repo root).
+project:
+  name: "Synthetic demo: SGLT2i vs comparator and heart-failure hospitalisation"
+  run_id: demo
+  output_dir: runs
+  seed: 2026
+
+question:
+  file: null                      # path to a filled templates/causal_question.yaml (stage 01)
+  treatment: sglt2i
+  outcome: hf_hosp_2y
+  estimand: ATE                   # ATE | ATT
+  scale: risk_difference          # risk_difference | mean_difference (continuous outcome)
+  negative_control_outcomes: [cataract_surgery_2y]
+
+variables: examples/synthetic_multisite/variables.yaml
+
+sites:                            # `unavailable`: dictionary fields this site does not record (declared by its data steward)
+  - id: site_a
+    path: data/raw/site_a.csv
+    unavailable: [egfr, cvd_history, prescriber_pref, weight_change_6m]
+    mapping: {}
+  - id: site_b
+    path: data/raw/site_b.csv
+    unavailable: [smoking, hba1c, cvd_history, cataract_surgery_2y]
+    mapping:
+      rename: {age_years: age, egfr_ckdepi: egfr, exposure: sglt2i, outcome_hf: hf_hosp_2y}
+      recode: {sex: {M: 1, F: 0}}
+  - id: site_c
+    path: data/raw/site_c.csv
+    unavailable: [bmi, prescriber_pref, weight_change_6m, cataract_surgery_2y]
+    mapping:
+      rename: {hba1c_mmol_mol: hba1c, current_smoker: smoking, prior_cvd: cvd_history}
+      recode: {sex: {male: 1, female: 0}}
+      units:  {hba1c: {from: mmol/mol, to: "%"}}
+  - id: site_d
+    path: data/raw/site_d.csv
+    unavailable: [smoking, egfr, hba1c, weight_change_6m]
+    mapping:
+      rename: {body_mass_index: bmi}
+      recode: {sex: {1: 1, 2: 0}}
+
+governance:
+  pooling: row_level                # row_level: harmonised rows may be stacked for imputation and estimation
+                                    # (needs approval at gate 02); aggregates: discovery only
+
+qc:
+  max_missing: 0.20               # fraction; above this the gate request flags the variable
+  max_smd_between_sites: 0.5
+
+cohort:
+  inclusion:                      # pandas query strings, applied in order
+    - "age >= 18"
+    - "egfr >= 15"
+  missing: complete_case          # complete case on the variables each site records
+  min_events: 20
+  imputation:                     # fills fields a site does not record, from the sites that do
+    m: 20                         # number of imputed datasets
+    iterations: 10                # chained-equation cycles
+    site_effects: false           # true: site indicators as predictors (unidentified ones shrink to 0)
+
+dag:
+  expert: examples/synthetic_multisite/expert_dag.json
+
+discovery:
+  method: fci_overlap             # fci_overlap (causal-learn FCI, federated overlap test) | pc (ACER, complete data only)
+  variables: [age, sex, smoking, bmi, egfr, hba1c, cvd_history, prescriber_pref, sglt2i, hf_hosp_2y]
+  alpha: 0.01
+  max_cond_set: 3
+  bootstrap: 20                   # federated subsamples: each site shares a correlation matrix per subsample
+  bootstrap_fraction: 0.8
+  edge_freq_threshold: 0.6        # bootstrap frequency to count an edge as present
+  cross_checks: [ges, notears, lingam]   # exploratory, on one imputed stacked dataset
+  cross_check_rows: 4000
+  forbidden_edges: []             # e.g. [[hf_hosp_2y, age]]
+  required_edges: []
+
+identification:
+  adjustment: optimal             # optimal | minimal | all_pretreatment | [explicit, list]
+  trim: 0.01
+
+estimation:
+  primary: aipw                   # aipw | ipw | gcomp
+  secondary: [gcomp, ipw, doubleml]
+  learner: logistic               # logistic | gbm
+  folds: 5
+  pooling: random_effects
+
+sensitivity:
+  placebo_reps: 10
+  random_common_cause_reps: 5
+  subset_reps: 10
+  subset_fraction: 0.8
+  leave_one_site_out: true
+  imputations: 5                  # imputed datasets used by sensitivity analyses (speed)
+  dowhy_refuters: true
+
+privacy:
+  min_cell_size: 10
+
+gates:                            # human | auto ; any stage not listed is human
+  "01": human
+  "02": human
+  "03": human
+  "04": human
+  "05": human
+  "06": human
+  "07": human
+  "08": human
+  "09": human
+  "10": human
