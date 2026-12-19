@@ -1,0 +1,23 @@
+# Conda environment for ACER (Python engine, causal libraries and notebooks).
+#
+#   conda env create -f environment.yml
+#   conda activate acer
+#
+# Run from the repository root: the last pip line installs this project in
+# editable mode. PyTorch is CPU-only (needed by gcastle) and comes from
+# PyTorch's own package index.
+name: acer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch>=2.2
+      - causal-learn>=0.1.4
+      - gcastle>=1.0.4
+      - lingam>=1.9
+      - dowhy>=0.12
+      - doubleml>=0.9
+      - -e .[dev,notebooks,causal]

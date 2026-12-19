@@ -1,0 +1,22 @@
+# Glossary
+
+- **ATE / ATT / ATC**: average treatment effect in the whole population / the treated / the controls.
+- **Adjustment set**: covariates that, conditioned on, block every back-door path from treatment to outcome without opening new ones.
+- **AIPW**: augmented inverse probability weighting; consistent if either the propensity or the outcome model is correct (doubly robust).
+- **Back-door path**: a path from treatment to outcome that starts with an arrow into treatment.
+- **Collider**: a node with two arrowheads meeting on a path (A → C ← B); conditioning on it opens the path.
+- **Cross-fitting**: fitting nuisance models on one fold and predicting on another, so flexible learners do not bias the estimate.
+- **DAG**: directed acyclic graph encoding assumed causal relations.
+- **E-value**: the minimum strength (risk-ratio scale) an unmeasured confounder would need with both treatment and outcome to explain away the estimate.
+- **Estimand**: the precise quantity to be estimated (population, contrast, scale, time).
+- **Faithfulness**: the assumption that all independencies in the data come from the graph structure; needed by constraint-based discovery.
+- **FCI / PAG**: Fast Causal Inference, which allows latent confounders, returns a partial ancestral graph.
+- **I² / τ²**: proportion of variability due to between-site heterogeneity / its variance.
+- **Negative control**: an exposure or outcome known to have no causal relation with the other, used to detect bias.
+- **OMOP CDM**: Observational Medical Outcomes Partnership common data model (OHDSI).
+- **PC algorithm**: constraint-based discovery using conditional independence tests; returns a CPDAG.
+- **Positivity**: every patient has a non-zero probability of each treatment given covariates.
+- **SMD**: standardised mean difference; < 0.1 is the usual balance threshold.
+- **Target trial emulation**: designing an observational analysis to mimic a specified randomised trial.
+- **Temporal tier**: an ordering of variables in time used as background knowledge (later cannot cause earlier).
+- **Transportability**: generalising an effect from the study population to a different target population.

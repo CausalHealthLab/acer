@@ -1,0 +1,66 @@
+{
+  "treatment": "sglt2i",
+  "outcome": "hf_hosp_2y",
+  "estimand": "ATE",
+  "method": "back-door adjustment",
+  "adjustment_set": [
+    "age",
+    "bmi",
+    "cvd_history",
+    "egfr",
+    "smoking"
+  ],
+  "how_chosen": "optimal (O-set, Henckel et al. 2022)",
+  "valid_under_working_dag": true,
+  "minimal_sets": [
+    [
+      "age",
+      "bmi",
+      "cvd_history",
+      "egfr",
+      "smoking"
+    ]
+  ],
+  "adjustment_set_expert_dag": [
+    "age",
+    "cvd_history",
+    "egfr",
+    "smoking"
+  ],
+  "expert_set_valid_under_working_dag": false,
+  "dag_edits_applied": [
+    "add bmi->hf_hosp_2y (AUTO-DEMO: demo rule: add-edit found in >= 80% of subsamples and the expert's separation is rejected on the imputed data (model-based))"
+  ],
+  "adjustment_recorded_by_site": {
+    "site_a": [
+      "age",
+      "bmi",
+      "smoking"
+    ],
+    "site_b": [
+      "age",
+      "bmi",
+      "egfr"
+    ],
+    "site_c": [
+      "age",
+      "cvd_history",
+      "egfr",
+      "smoking"
+    ],
+    "site_d": [
+      "age",
+      "bmi",
+      "cvd_history"
+    ]
+  },
+  "sites_recording_full_set": [],
+  "dowhy_backdoor_set": [
+    "age",
+    "bmi",
+    "cvd_history",
+    "egfr",
+    "smoking"
+  ],
+  "dowhy_set_valid_under_acer": true
+}

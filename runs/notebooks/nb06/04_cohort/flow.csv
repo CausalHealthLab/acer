@@ -1,0 +1,17 @@
+site,step,n
+site_a,harmonised records,7000
+site_a,inclusion: age >= 18,7000
+site_a,not applied (field not recorded): egfr >= 15,7000
+site_a,complete cases on 8 analysis variables,6848
+site_b,harmonised records,6000
+site_b,inclusion: age >= 18,6000
+site_b,inclusion: egfr >= 15,5999
+site_b,complete cases on 8 analysis variables,5752
+site_c,harmonised records,5000
+site_c,inclusion: age >= 18,5000
+site_c,inclusion: egfr >= 15,5000
+site_c,complete cases on 8 analysis variables,5000
+site_d,harmonised records,6000
+site_d,inclusion: age >= 18,6000
+site_d,not applied (field not recorded): egfr >= 15,6000
+site_d,complete cases on 8 analysis variables,6000

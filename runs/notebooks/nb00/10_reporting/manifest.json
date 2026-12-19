@@ -1,0 +1,16 @@
+{
+  "stage": "10_reporting",
+  "run_id": "nb00",
+  "started": "2026-12-19T20:58:00+00:00",
+  "finished": "2026-12-19T20:58:00+00:00",
+  "config": "examples/synthetic_multisite/project.yaml",
+  "config_hash": "e69e0e3583d4aedd",
+  "code_version": "7ba2b5b",
+  "inputs": {},
+  "outputs": {
+    "gate_request.md": "3b8f3b2d73095e9a",
+    "report.md": "dfb1160aeaf2f312",
+    "results_package.zip": "d0e3f618a2c86c26"
+  },
+  "auto_gate_passed": true
+}

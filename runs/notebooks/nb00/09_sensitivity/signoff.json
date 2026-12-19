@@ -1,0 +1,9 @@
+{
+  "stage": "09_sensitivity",
+  "by": "AUTO-DEMO",
+  "role": "demo",
+  "decision": "approve",
+  "note": "auto-approved in demo mode (synthetic data only)",
+  "time": "2026-12-19T20:58:00+00:00",
+  "config_hash": "e69e0e3583d4aedd"
+}

@@ -1,0 +1,58 @@
+{
+  "site_a": {
+    "true_ate_rd": -0.07068,
+    "n": 7000,
+    "fields": [
+      "age",
+      "sex",
+      "sglt2i",
+      "hf_hosp_2y",
+      "smoking",
+      "bmi",
+      "hba1c",
+      "cataract_surgery_2y"
+    ]
+  },
+  "site_b": {
+    "true_ate_rd": -0.0858,
+    "n": 6000,
+    "fields": [
+      "age",
+      "sex",
+      "sglt2i",
+      "hf_hosp_2y",
+      "bmi",
+      "egfr",
+      "weight_change_6m",
+      "prescriber_pref"
+    ]
+  },
+  "site_c": {
+    "true_ate_rd": -0.06379,
+    "n": 5000,
+    "fields": [
+      "age",
+      "sex",
+      "sglt2i",
+      "hf_hosp_2y",
+      "smoking",
+      "egfr",
+      "hba1c",
+      "cvd_history"
+    ]
+  },
+  "site_d": {
+    "true_ate_rd": -0.07805,
+    "n": 6000,
+    "fields": [
+      "age",
+      "sex",
+      "sglt2i",
+      "hf_hosp_2y",
+      "bmi",
+      "cvd_history",
+      "prescriber_pref",
+      "cataract_surgery_2y"
+    ]
+  }
+}
