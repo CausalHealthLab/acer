@@ -15,6 +15,25 @@ The scaffold has three layers:
 | **Agent playbook** | `AGENTS.md` | Rules the AI agent follows: what it may do alone, what needs a human gate, how it records decisions. |
 | **Engine** | `src/acer/` (Python) | Working code for each stage: harmonisation, cohort building, DAG tools, discovery (causal-learn FCI over overlapping sites, multi-site consensus), identification, estimation (g-computation, IPW, AIPW with cross-fitting), meta-analysis, sensitivity analyses, reporting. |
 
+## Installation
+
+ACER is on PyPI as `acer-learn`. The package installs as `acer`, both for
+imports (`import acer`) and as the command-line tool (`acer`):
+
+```bash
+pip install acer-learn               # core engine, CLI and causal-learn
+pip install "acer-learn[causal]"     # + lingam, DoWhy, DoubleML cross-checks
+pip install "acer-learn[gcastle]"    # + gcastle (NOTEARS) and PyTorch
+```
+
+The core package needs Python 3.10 or later. The `causal` extra needs Python
+3.10 to 3.13, because DoWhy does not yet support 3.14. The demo configuration
+uses the DoubleML estimator, so install `[causal]` to run it.
+
+The protocol (`docs/`, `templates/`, `config/`), the synthetic example and the
+notebooks are in the [GitHub repository](https://github.com/CausalHealthLab/acer),
+not in the PyPI package. To run the demo below, clone the repository.
+
 ## The workflow at a glance
 
 ```
