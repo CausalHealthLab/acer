@@ -180,7 +180,14 @@ def aipw(df, treatment, outcome, covariates, learner="logistic", estimand="ATE",
 def doubleml_irm(df, treatment, outcome, covariates, learner="logistic", estimand="ATE",
                  folds=5, seed=0, trim=0.01) -> Estimate:
     """Independent cross-check: DoubleML's interactive regression model (IRM), cross-fitted."""
-    import doubleml as dml
+    try:
+        import doubleml as dml
+    except ImportError as exc:
+        raise ImportError(
+            "The 'doubleml' estimator needs DoubleML. Install it with "
+            "`pip install \"acer-learn[causal]\"`, or remove 'doubleml' from the "
+            "configured estimators (and record that in the decision log)."
+        ) from exc
 
     X, a, y = _arrays(df, treatment, outcome, covariates)
     binary = is_binary(y)

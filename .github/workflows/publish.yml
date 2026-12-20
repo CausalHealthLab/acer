@@ -1,0 +1,69 @@
+# Build acer-learn and publish it to PyPI when a GitHub release is published.
+#
+# Uses PyPI trusted publishing (no API token stored in GitHub). One-time setup
+# on https://pypi.org/manage/account/publishing/ ("Add a new pending publisher"):
+#   PyPI project name: acer-learn
+#   Owner:             CausalHealthLab
+#   Repository:        acer
+#   Workflow name:     publish.yml
+#   Environment name:  pypi
+# Then create a GitHub environment called "pypi" in the repository settings.
+#
+# Before tagging a release, bump __version__ in src/acer/__init__.py; the tag
+# (e.g. v0.1.0) must match it, or the build job fails.
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:   # builds and checks only; publishing needs a release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tools
+        run: python -m pip install --upgrade build twine
+      - name: Check the tag matches the package version
+        if: github.event_name == 'release'
+        run: |
+          version=$(python -c "import re; print(re.search(r'__version__ = \"(.+?)\"', open('src/acer/__init__.py').read()).group(1))")
+          tag="${GITHUB_REF_NAME#v}"
+          if [ "$version" != "$tag" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match __version__ $version" >&2
+            exit 1
+          fi
+      - name: Build sdist and wheel
+        run: python -m build
+      - name: Check distributions
+        run: python -m twine check --strict dist/*
+      - name: Test the built wheel
+        run: |
+          python -m pip install "$(ls dist/*.whl)[dev,causal]"
+          mv src src.off          # make sure tests import the installed wheel
+          python -m pytest -q
+          mv src.off src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/acer-learn
+    permissions:
+      id-token: write     # required for trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

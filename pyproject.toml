@@ -1,13 +1,30 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "acer"
-version = "0.1.0"
+name = "acer-learn"
+dynamic = ["version"]
 description = "Agentic Engine for Causal Research: stage-gated causal discovery and inference across healthcare datasets"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Michael Allen" }]
+keywords = [
+  "causal inference", "causal discovery", "healthcare", "epidemiology",
+  "target trial emulation", "multi-site", "meta-analysis", "AIPW",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Healthcare Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
 dependencies = [
   "numpy>=1.24",
   "pandas>=2.0",
@@ -16,17 +33,27 @@ dependencies = [
   "statsmodels>=0.14",
   "networkx>=3.3",
   "pyyaml>=6.0",
+  "causal-learn>=0.1.4",   # imported at load time by acer.discovery.overlap
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 notebooks = ["jupyter", "ipykernel", "nbconvert", "matplotlib>=3.7"]
-causal = ["causal-learn>=0.1.4", "lingam>=1.9", "dowhy>=0.12", "doubleml>=0.9"]
+causal = ["lingam>=1.9", "dowhy>=0.12", "doubleml>=0.9"]
 gcastle = ["gcastle>=1.0.4", "torch>=2.2"]   # torch: CPU wheels from https://download.pytorch.org/whl/cpu
 extras = ["econml", "lifelines", "tabulate"]
 
+[project.urls]
+Homepage = "https://github.com/CausalHealthLab/acer"
+Source = "https://github.com/CausalHealthLab/acer"
+Issues = "https://github.com/CausalHealthLab/acer/issues"
+Documentation = "https://github.com/CausalHealthLab/acer/tree/main/docs"
+
 [project.scripts]
 acer = "acer.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "acer.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
