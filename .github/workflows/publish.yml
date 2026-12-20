@@ -10,7 +10,7 @@
 # Then create a GitHub environment called "pypi" in the repository settings.
 #
 # Before tagging a release, bump __version__ in src/acer/__init__.py; the tag
-# (e.g. v0.1.0) must match it, or the build job fails.
+# (e.g. v0.2.0) must match it, or the build job fails.
 name: Publish to PyPI
 
 on:
