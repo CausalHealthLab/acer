@@ -17,7 +17,11 @@ def _sync_module():
 
 
 def test_bundle_matches_repository():
-    assert _sync_module().differences() == [], "run: python scripts/sync_guidance.py"
+    # Compare with the bundle of the acer package actually imported, so the test also
+    # checks an installed wheel (the release workflow moves src/ aside).
+    sync = _sync_module()
+    sync.DEST = Path(guidance.__file__).resolve().parent / "files"
+    assert sync.differences() == [], "run: python scripts/sync_guidance.py"
 
 
 def test_bundle_has_agent_rules_and_notebook_guidelines():
