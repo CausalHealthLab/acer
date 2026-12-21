@@ -1,6 +1,6 @@
 # Gate 05 request: 05_expert_dag
 
-**Run:** nb05 | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:57:37+00:00
+**Run:** nb05 | **Prepared by:** ACER agent | **Time:** 2026-12-21T11:28:11+00:00
 
 ## What was done
 - Loaded expert DAG from examples/synthetic_multisite/expert_dag.json; validated; exported dagitty; derived 41 testable implied independencies.
