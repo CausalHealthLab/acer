@@ -5,7 +5,9 @@ multiple healthcare datasets**, carried out jointly by human researchers and an
 AI agent. It turns a causal question ("what is the effect of treatment A on
 outcome Y in population P?") into an auditable, stage-gated workflow that ends
 in a treatment-effect estimate, its sensitivity analyses, and a reproducible
-report.
+report. The workflow has three phases: data pre-processing, causal discovery to
+produce a causal diagram (DAG), and causal inference to measure the treatment
+effect, which needs the DAG to structure its models.
 
 The scaffold has three layers:
 
@@ -34,21 +36,61 @@ The protocol (`docs/`, `templates/`, `config/`), the synthetic example and the
 notebooks are in the [GitHub repository](https://github.com/CausalHealthLab/acer),
 not in the PyPI package. To run the demo below, clone the repository.
 
-## The workflow at a glance
+## Three phases of work
 
-```
- 01 Question & estimand ──► 02 Data sources & governance ──► 03 Harmonisation & quality
-                                                                     │
- 06 Causal discovery ◄── 05 Expert DAG ◄── 04 Cohort (target trial) ◄┘
-        │
-        ▼
- 07 Identification ──► 08 Estimation ──► 09 Sensitivity & refutation ──► 10 Reporting
+ACER's ten stages fall into three phases, and each phase hands a defined product to the next:
+
+1. **Data pre-processing** turns the question and each site's raw data into an analysis-ready cohort.
+2. **Causal discovery** produces the causal diagram (DAG) the analysis will rely on.
+3. **Causal inference** measures the treatment effect. It needs the DAG, because the DAG decides which variables the treatment and outcome models must adjust for.
+
+```mermaid
+flowchart LR
+  subgraph P1["1. Data pre-processing"]
+    direction TB
+    s01["01 Question and estimand"] --> s02["02 Data sources and governance"] --> s03["03 Harmonisation and quality"] --> s04["04 Cohort and imputation"]
+  end
+  subgraph P2["2. Causal discovery"]
+    direction TB
+    s05["05 Expert DAG"] --> s06["06 Causal discovery"]
+  end
+  subgraph P3["3. Causal inference"]
+    direction TB
+    s07["07 Identification"] --> s08["08 Estimation"] --> s09["09 Sensitivity and refutation"] --> s10["10 Reporting"]
+  end
+  P1 -- "analysis-ready cohort" --> P2
+  P2 -- "agreed working DAG" --> P3
 ```
 
 Every stage writes its artefacts to `runs/<run_id>/<stage>/` with a
 `manifest.json`, and every stage ends at a **gate** (`templates/gate_signoff.md`).
 Gates marked *human* must be signed by a named person before the agent may
 start the next stage. See `docs/00_overview.md`.
+
+### 1. Data pre-processing (stages 01 to 04)
+
+The question is written down as a *target trial*, the randomised trial we would run if we could (01). Each site's files and governance approvals are inventoried without reading patient rows (02). The sites are harmonised to one variable dictionary and quality-checked (03). Eligibility rules are applied, and fields a site does not record are filled in by multiple imputation across sites (04).
+
+- **Produces:** harmonised, eligible cohorts for each site, the imputed datasets and the field-availability matrix.
+- **Notebooks:** `01_question_and_data_sources`, `03_harmonisation_quality`, `04_cohort`.
+
+### 2. Causal discovery to produce a DAG (stages 05 and 06)
+
+The clinical team writes down its causal assumptions as an expert DAG (05). Causal discovery then tests the DAG against the data and proposes edits, which a clinician accepts or rejects (06). Here discovery is federated: causal-learn's FCI runs over sites that record different fields, and each site shares only a correlation matrix.
+
+- **Produces:** the *working DAG*: the expert DAG plus the accepted edits.
+- **Notebooks:** `05_expert_dag`, `06_causal_discovery`, and the optional, more technical `06b_ion_iod`.
+- **Background reading:** [Causal discovery methods](docs/causal_discovery_methods.md).
+
+### 3. Causal inference to measure treatment effects (stages 07 to 10)
+
+The working DAG is turned into an adjustment set: the variables that must be allowed for so that the comparison of treatments is fair (07). This is why causal inference needs a DAG: it decides how the treatment and outcome models are structured, and a wrong DAG gives models that adjust for the wrong variables or miss a confounder. Effects are estimated at each site on the imputed data from phase 1 and pooled (08), stress-tested (09) and reported (10).
+
+- **Produces:** treatment-effect estimates with confidence intervals, sensitivity analyses, a report and an aggregate-only results package.
+- **Notebooks:** `07_identification`, `08_estimation`, `09_sensitivity`, `10_reporting`.
+- **Background reading:** [Causal inference methods for estimating treatment effects](docs/causal_inference_methods.md) (target trial emulation, S-learner and doubly robust causal forest, with stroke examples from the samuel-3 project).
+
+The notebook `00_end_to_end` runs all three phases in one go.
 
 ## Quick start (synthetic demo)
 
@@ -118,6 +160,8 @@ AGENTS.md                 Agent operating rules (read first if you are the agent
 docs/00_overview.md       Roles, gates, artefact contract
 docs/stages/01..10_*.md   One file per stage: purpose, inputs, steps, outputs, gate, agent notes, pitfalls
 docs/methods_guide.md     When to use which discovery / estimation method
+docs/causal_discovery_methods.md   Background: causal discovery methods
+docs/causal_inference_methods.md   Background: methods for estimating treatment effects
 docs/overlapping_sites_design.md  Combining sites that record different fields
 docs/glossary.md
 templates/                Fill-in templates (question, data-source card, DAG elicitation, SAP, decision log, gate sign-off)
