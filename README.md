@@ -95,8 +95,11 @@ pytest -q
 
 ## Running a real study
 
-For a real study, copy `templates/project.yaml` and `templates/variables.yaml` into a `config/` folder, fill
-them in with the stage 01 to 03 templates, and run one stage at a time:
+ACER can be used in two ways.
+
+**As a general guide.** The stage guides (`docs/stages/`), the fill-in templates (`templates/`) and the worked-example notebooks describe what each stage needs, produces and must have signed off. A team can follow them by hand, with its own code and tools, without installing anything.
+
+**Automated with the `acer` command.** Copy `templates/project.yaml` and `templates/variables.yaml` into a `config/` folder and fill them in, using the stage 01 to 03 templates. `project.yaml` describes the study (question, sites, governance, cohort, DAG, methods and which gates need a human), and `variables.yaml` is the harmonised variable dictionary. `examples/synthetic_multisite/project.yaml` is a filled-in, runnable example. The `acer` command then runs the stages from these files and records every artefact and sign-off. `acer run --config config/project.yaml` runs the stages in order and stops at each human gate, or run one stage at a time:
 
 ```bash
 acer status  --config config/project.yaml
@@ -151,9 +154,10 @@ The core package needs Python 3.10 or later. The `causal` extra needs Python
 3.10 to 3.13, because DoWhy does not yet support 3.14. The demo configuration
 uses the DoubleML estimator, so install `[causal]` to run it.
 
-The protocol (`docs/`, `templates/`), the synthetic example and the
-notebooks are in the [GitHub repository](https://github.com/CausalHealthLab/acer),
-not in the PyPI package. To run the demo below, clone the repository.
+The protocol (`docs/` and `templates/`, including the blank study configuration) ships
+with the package as well as the repository (see Guidance for AI agents below). The
+synthetic example and the notebooks are only in the
+[GitHub repository](https://github.com/CausalHealthLab/acer), so clone it to run the quick start.
 
 ## Guidance for AI agents
 
@@ -196,7 +200,7 @@ runs/                     Run outputs (synthetic data only)
 
 ## Status
 
-Scaffold v0.2. Discovery uses causal-learn (FCI, GES) as its main library,
+Version 0.4. Discovery uses causal-learn (FCI, GES) as its main library,
 with gcastle (NOTEARS) and lingam (DirectLiNGAM) as exploratory cross-checks.
 DoWhy cross-checks identification and adds refuters, and DoubleML cross-checks
 estimation. ACER's own estimators (g-computation, IPW, cross-fitted AIPW),
