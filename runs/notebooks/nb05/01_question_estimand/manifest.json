@@ -1,15 +1,15 @@
 {
   "stage": "01_question_estimand",
   "run_id": "nb05",
-  "started": "2026-12-19T20:57:28+00:00",
-  "finished": "2026-12-19T20:57:28+00:00",
+  "started": "2026-12-21T11:28:03+00:00",
+  "finished": "2026-12-21T11:28:03+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "78bde8a133e3ffd4",
-  "code_version": "7ba2b5b",
+  "code_version": "9684e54",
   "inputs": {},
   "outputs": {
     "estimand.json": "50d6f90d069ac8af",
-    "gate_request.md": "2a2d1482436e706c"
+    "gate_request.md": "4711cbf4762b5d95"
   },
   "auto_gate_passed": true
 }

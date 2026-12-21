@@ -35,7 +35,7 @@ def _walk(node, prefix=""):
 
 
 def list_files() -> list[str]:
-    """Every guidance file, as a path relative to the project root (e.g. `docs/methods_guide.md`)."""
+    """Every guidance file, as a path relative to the project root (e.g. `docs/background/methods_guide.md`)."""
     return list(_walk(_root()))
 
 
