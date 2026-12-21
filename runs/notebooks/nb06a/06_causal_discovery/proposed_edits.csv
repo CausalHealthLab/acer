@@ -1,0 +1,2 @@
+action,from,to,evidence,freq,n_sites_comeasured,sepset_testable,mi_test_p,affects_adjustment,priority,decision,decided_by,reason
+add,bmi,hf_hosp_2y,"found in 100% of subsamples, but no site records bmi, hf_hosp_2y and the expert separating set {age,smoking,egfr,cvd_history,sglt2i} together; on the imputed data the expert's separation is rejected (p = 1.2e-56; model-based, assumes relationships transport across sites)",1.0,3,False,1.238924057722435e-56,True,high,,,

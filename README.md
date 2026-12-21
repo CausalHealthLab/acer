@@ -36,6 +36,26 @@ The protocol (`docs/`, `templates/`, `config/`), the synthetic example and the
 notebooks are in the [GitHub repository](https://github.com/CausalHealthLab/acer),
 not in the PyPI package. To run the demo below, clone the repository.
 
+## Guidance for AI agents
+
+ACER is designed to be run by researchers working with an AI agent. The rules the agent
+follows ship with the package as well as the repository, so they are available however
+ACER is installed:
+
+```bash
+acer guide list                               # AGENTS.md, CLAUDE.md, docs/ and templates/
+acer guide show AGENTS.md                     # the agent's operating rules
+acer guide show docs/notebook_guidelines.md   # how notebooks are written, edited and reviewed
+acer guide copy .                             # copy them all into your project (existing files are kept)
+```
+
+After `acer guide copy`, point your AI assistant at `AGENTS.md`. Claude Code reads
+`CLAUDE.md` automatically, which points to it. From Python, use `from acer import guidance`.
+
+The originals are `AGENTS.md`, `CLAUDE.md`, `docs/` and `templates/` in the repository. After
+editing any of them, run `python scripts/sync_guidance.py` to update the copies bundled in
+the package; the test suite fails if they differ.
+
 ## Three phases of work
 
 ACER's ten stages fall into three phases, and each phase hands a defined product to the next:
@@ -79,7 +99,7 @@ The question is written down as a *target trial*, the randomised trial we would 
 The clinical team writes down its causal assumptions as an expert DAG (05). Causal discovery then tests the DAG against the data and proposes edits, which a clinician accepts or rejects (06). Here discovery is federated: causal-learn's FCI runs over sites that record different fields, and each site shares only a correlation matrix.
 
 - **Produces:** the *working DAG*: the expert DAG plus the accepted edits.
-- **Notebooks:** `05_expert_dag`, `06_causal_discovery`, and the optional, more technical `06b_ion_iod`.
+- **Notebooks:** `05_expert_dag`; `06a_federated_fci` (learning the links); the optional, more technical `06b_ion_iod`; `06c_expert_comparison` (comparison with the expert DAG and the agreed working DAG).
 - **Background reading:** [Causal discovery methods](docs/causal_discovery_methods.md).
 
 ### 3. Causal inference to measure treatment effects (stages 07 to 10)
@@ -87,7 +107,7 @@ The clinical team writes down its causal assumptions as an expert DAG (05). Caus
 The working DAG is turned into an adjustment set: the variables that must be allowed for so that the comparison of treatments is fair (07). This is why causal inference needs a DAG: it decides how the treatment and outcome models are structured, and a wrong DAG gives models that adjust for the wrong variables or miss a confounder. Effects are estimated at each site on the imputed data from phase 1 and pooled (08), stress-tested (09) and reported (10).
 
 - **Produces:** treatment-effect estimates with confidence intervals, sensitivity analyses, a report and an aggregate-only results package.
-- **Notebooks:** `07_identification`, `08_estimation`, `09_sensitivity`, `10_reporting`.
+- **Notebooks:** `07_identification`; one per estimation method: `08a_estimation_aipw` (AIPW with cross-checks), `08b_target_trial_emulation`, `08c_s_learner`, `08d_causal_forest`, and `08e_method_comparison`; then `09_sensitivity`, `10_reporting`.
 - **Background reading:** [Causal inference methods for estimating treatment effects](docs/causal_inference_methods.md) (target trial emulation, S-learner and doubly robust causal forest, with stroke examples from the samuel-3 project).
 
 The notebook `00_end_to_end` runs all three phases in one go.
@@ -164,11 +184,13 @@ docs/causal_discovery_methods.md   Background: causal discovery methods
 docs/causal_inference_methods.md   Background: methods for estimating treatment effects
 docs/overlapping_sites_design.md  Combining sites that record different fields
 docs/glossary.md
+docs/notebook_guidelines.md  How notebooks are written, edited and reviewed (read by the AI agent)
 templates/                Fill-in templates (question, data-source card, DAG elicitation, SAP, decision log, gate sign-off)
 config/                   Study config + harmonised variable dictionary (blank templates)
-src/acer/                 Python engine and CLI
+src/acer/                 Python engine and CLI (src/acer/guidance/ bundles the guidance for PyPI)
+scripts/sync_guidance.py  Copies AGENTS.md, CLAUDE.md, docs/ and templates/ into the package
 examples/synthetic_multisite/  Four-site simulated EHR data, overlapping fields, known effect
-notebooks/                Worked examples, one per stage, an end-to-end run and IOD (06b)
+notebooks/                Worked examples: one or more per stage (one per method for stages 06 and 08) and an end-to-end run
 environment.yml           Conda environment (Python 3.12 + causal libraries)
 tests/                    Tests, including recovery of the known effect
 runs/                     Run outputs (synthetic data only)

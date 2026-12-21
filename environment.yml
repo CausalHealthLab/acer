@@ -5,7 +5,11 @@
 #
 # Run from the repository root: the last pip line installs this project in
 # editable mode. PyTorch is CPU-only (needed by gcastle) and comes from
-# PyTorch's own package index.
+# PyTorch's own package index. The [methods] extra adds the libraries for the
+# preferred estimation methods (S-learner, causal forest). econml currently pins
+# scikit-learn below 1.10; if pip downgrades scikit-learn, you can instead install
+# econml with --no-deps (ACER's notebooks run with econml 0.17.1 and
+# scikit-learn 1.10.0).
 name: acer
 channels:
   - conda-forge
@@ -20,4 +24,4 @@ dependencies:
       - lingam>=1.9
       - dowhy>=0.12
       - doubleml>=0.9
-      - -e .[dev,notebooks,causal]
+      - -e .[dev,notebooks,causal,methods]

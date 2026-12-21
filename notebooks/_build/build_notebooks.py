@@ -8,6 +8,7 @@ import nbformat as nbf
 
 sys.path.insert(0, str(Path(__file__).parent))
 import methods_text
+import plain_language
 
 ROOT = Path(__file__).resolve().parents[2]
 NB = ROOT / "notebooks"
@@ -89,6 +90,7 @@ class B:
         nb.metadata["kernelspec"] = {"name": "acer", "display_name": "Python (ACER)", "language": "python"}
         nb.metadata["language_info"] = {"name": "python"}
         nbf.write(nb, NB / f"{self.name}.ipynb")
+        plain_language.polish(NB / f"{self.name}.ipynb")
 
 
 def setup_cells(b, run_id, stage=None):
@@ -713,7 +715,7 @@ def nb06b():
     b = B("06b_ion_iod")
     b.md(header(
         "Stage 06 (extension): every causal graph consistent with four overlapping sites, by IOD",
-        "Notebook 06 learns *one* graph from four sites that record different fields. This notebook runs the full "
+        "Notebook 06a learns *one* graph from four sites that record different fields. This notebook runs the full "
         "Integration of Overlapping Datasets (IOD) algorithm of Tillman and Spirtes, which instead returns *every* "
         "causal graph over all ten discovery variables that agrees with what each site saw on its own. It is run "
         "three times: on a four-variable toy example, on an idealised version of the study (exact correlations "
@@ -723,7 +725,7 @@ def nb06b():
         ["Show, on a small example, how IOD leaves a link undecided when two variables are never recorded together.",
          "Find which of the ten-variable links the four sites' overlap pattern can decide in principle (unlimited data).",
          "Run IOD on the synthetic patients and compare its result with the truth and with the simpler federated FCI "
-         "of notebook 06."],
+         "of notebook 06a."],
         ["`runs/notebooks/nb06b/04_cohort/cohort/*.csv` (each site's correlation matrix is computed from these; "
          "nothing else is used)", "`examples/synthetic_multisite/true_dag.json` (idealised data and evaluation only)"],
         ["`notebooks/outputs/nb06b_edge_share.png`"]))
@@ -905,7 +907,7 @@ print(tab.status.value_counts().to_string())
 tab[["a", "b", "true_link", "in_rem", "present_in", "of", "status", "marks"]]''')
     b.comm("sample_table")
     b.md("### Sensitivity: pooling each test across sites\n\nThe original IOD runs each site's tests on that site "
-         "alone. A variant runs each test on every site that records the variables involved (as notebook 06 does), "
+         "alone. A variant runs each test on every site that records the variables involved (as notebook 06a does), "
          "which gives more power but assumes the sites share one causal structure.")
     b.code(r'''res_pool = I.iod(sums, variables, tiers, alpha=dc["alpha"], max_k=dc["max_cond_set"], pool_tests=True)
 summary_line(res_pool)
@@ -913,7 +915,7 @@ print("site mismatches of the true graph with pooled tests:", I.marginal_mismatc
 tp = res_pool.edge_table().set_index(["a", "b"])
 print("hf_hosp_2y–sglt2i:", tp.loc[("hf_hosp_2y", "sglt2i"), "status"], tp.loc[("hf_hosp_2y", "sglt2i"), "marks"] or "(absent)")''')
     b.comm("pooled")
-    b.md("## Comparison: truth, federated FCI (notebook 06's method) and IOD\n\nFor every pair that is a true link "
+    b.md("## Comparison: truth, federated FCI (notebook 06a's method) and IOD\n\nFor every pair that is a true link "
          "or appears in any of the results: the true direction, the single graph from federated FCI on the same "
          "correlation matrices, and the share of IOD's PAGs containing the link with unlimited data and with the "
          "synthetic patients.")
@@ -1008,9 +1010,9 @@ def nb07():
 
 # =================================================================== 08
 def nb08():
-    b = B("08_estimation")
+    b = B("08a_estimation_aipw")
     b.md(header(
-        "Stage 08: estimating the treatment effect with multiply imputed data, per site and pooled",
+        "Stage 08a: estimating the treatment effect by AIPW, with cross-check estimators, per site and pooled",
         "This notebook estimates the average treatment effect at each site with four estimators (the doubly "
         "robust AIPW as primary; g-computation, inverse probability weighting and DoubleML as cross-checks), on "
         "each multiply imputed dataset, combined by Rubin's rules. It reports how much each site's estimate leans "
@@ -1228,7 +1230,12 @@ def nb10():
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["00", "01", "03", "04", "05", "06", "06b", "07", "08", "09", "10"]
+    import build_discovery  # stage 06 split: 06a federated FCI, 06c comparison with the expert DAG
+    import build_methods  # stage 08 method notebooks (08b to 08e)
+    for _mod, _names in ((build_discovery, ("nb06a", "nb06c")), (build_methods, ("nb08b", "nb08c", "nb08d", "nb08e"))):
+        for _n in _names:
+            globals()[_n] = getattr(_mod, _n)
+    which = sys.argv[1:] or ["00", "01", "03", "04", "05", "06a", "06b", "06c", "07", "08", "08b", "08c", "08d", "08e", "09", "10"]
     for w in which:
         globals()[f"nb{w}"]()
         print("built", w)

@@ -1,0 +1,40 @@
+dag {
+  age
+  sex
+  smoking
+  bmi
+  egfr
+  hba1c
+  cvd_history
+  prescriber_pref
+  frailty [latent]
+  sglt2i [exposure]
+  weight_change_6m
+  hf_hosp_2y [outcome]
+  cataract_surgery_2y
+  age -> bmi
+  age -> egfr
+  age -> cvd_history
+  age -> sglt2i
+  age -> hf_hosp_2y
+  age -> cataract_surgery_2y
+  sex -> smoking
+  sex -> bmi
+  sex -> cvd_history
+  smoking -> cvd_history
+  smoking -> hf_hosp_2y
+  bmi -> hba1c
+  bmi -> sglt2i
+  egfr -> sglt2i
+  egfr -> hf_hosp_2y
+  hba1c -> sglt2i
+  hba1c -> cataract_surgery_2y
+  cvd_history -> sglt2i
+  cvd_history -> hf_hosp_2y
+  prescriber_pref -> sglt2i
+  frailty -> sglt2i
+  frailty -> cvd_history
+  sglt2i -> weight_change_6m
+  sglt2i -> hf_hosp_2y
+  weight_change_6m -> hf_hosp_2y
+}

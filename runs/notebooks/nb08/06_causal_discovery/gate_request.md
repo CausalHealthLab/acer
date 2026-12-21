@@ -1,6 +1,6 @@
 # Gate 06 request: 06_causal_discovery
 
-**Run:** nb08 | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:57:52+00:00
+**Run:** nb08 | **Prepared by:** ACER agent | **Time:** 2026-12-21T10:13:30+00:00
 
 ## What was done
 - Shared per-site correlation summaries; per-site FCI; combined FCI over the union of variables with federated subsampling; compared with expert DAG; tested implied independencies where data allow; exploratory cross-checks.

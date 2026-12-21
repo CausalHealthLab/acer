@@ -1,0 +1,9 @@
+{
+  "stage": "06_causal_discovery",
+  "by": "AUTO-DEMO",
+  "role": "demo",
+  "decision": "approve",
+  "note": "auto-approved in demo mode (synthetic data only)",
+  "time": "2026-12-21T10:20:03+00:00",
+  "config_hash": "4a81a42823fe5198"
+}

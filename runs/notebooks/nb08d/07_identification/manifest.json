@@ -1,0 +1,22 @@
+{
+  "stage": "07_identification",
+  "run_id": "nb08d",
+  "started": "2026-12-21T10:21:01+00:00",
+  "finished": "2026-12-21T10:21:01+00:00",
+  "config": "examples/synthetic_multisite/project.yaml",
+  "config_hash": "1aaf86e09f7e4f6f",
+  "code_version": "55c0c31",
+  "inputs": {
+    "runs/notebooks/nb08d/06_causal_discovery/proposed_edits.csv": "4bc049affa7515de"
+  },
+  "outputs": {
+    "gate_request.md": "59fb80037bfb8106",
+    "identification.json": "e03caf1b7ea2b360",
+    "identification.md": "ebcceb2cd0e928e5",
+    "paths.csv": "daeb909fdcc58708",
+    "positivity.csv": "0c512b977d094537",
+    "working_dag.dagitty": "1d847c01ef3afb51",
+    "working_dag.json": "d684b36a4619e796"
+  },
+  "auto_gate_passed": true
+}

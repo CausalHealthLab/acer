@@ -1,4 +1,4 @@
-"""Command-line interface: ``acer run | stage | status | signoff | dag``."""
+"""Command-line interface: ``acer run | stage | status | signoff | dag | guide``."""
 
 from __future__ import annotations
 
@@ -47,8 +47,26 @@ def main(argv=None) -> int:
     p.add_argument("--treatment")
     p.add_argument("--outcome")
 
+    p = sub.add_parser("guide", help="List, show or copy the guidance for people and AI agents "
+                                     "(AGENTS.md, CLAUDE.md, docs/, templates/)")
+    p.add_argument("action", nargs="?", default="list", choices=["list", "show", "copy"])
+    p.add_argument("target", nargs="?", default=None,
+                   help="show: a file, e.g. AGENTS.md or docs/notebook_guidelines.md; copy: a folder (default .)")
+    p.add_argument("--overwrite", action="store_true", help="copy: replace files that already exist")
+
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "guide":
+            from . import guidance
+            if a.action == "list":
+                print("\n".join(guidance.list_files()))
+            elif a.action == "show":
+                print(guidance.read(a.target or "AGENTS.md"))
+            else:
+                written = guidance.copy_to(a.target or ".", overwrite=a.overwrite)
+                print(f"Wrote {len(written)} guidance files to {a.target or '.'}. "
+                      "AI agents: read AGENTS.md first (Claude Code also reads CLAUDE.md).")
+            return 0
         if a.cmd == "dag":
             dag = CausalDAG.from_json(a.path)
             dag.treatment = a.treatment or dag.treatment

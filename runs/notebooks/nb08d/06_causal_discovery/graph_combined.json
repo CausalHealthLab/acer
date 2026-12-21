@@ -1,0 +1,148 @@
+{
+  "nodes": [
+    "age",
+    "sex",
+    "smoking",
+    "bmi",
+    "egfr",
+    "hba1c",
+    "cvd_history",
+    "prescriber_pref",
+    "sglt2i",
+    "hf_hosp_2y"
+  ],
+  "edges": [
+    {
+      "a": "age",
+      "b": "bmi",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "age",
+      "b": "egfr",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "age",
+      "b": "cvd_history",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "age",
+      "b": "sglt2i",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "age",
+      "b": "hf_hosp_2y",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "sex",
+      "b": "smoking",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "bmi",
+      "b": "sex",
+      "type": "<--",
+      "orientation": "<-"
+    },
+    {
+      "a": "cvd_history",
+      "b": "sex",
+      "type": "<--",
+      "orientation": "<-"
+    },
+    {
+      "a": "cvd_history",
+      "b": "smoking",
+      "type": "<->",
+      "orientation": "<->"
+    },
+    {
+      "a": "prescriber_pref",
+      "b": "smoking",
+      "type": "<->",
+      "orientation": "<->"
+    },
+    {
+      "a": "hf_hosp_2y",
+      "b": "smoking",
+      "type": "<--",
+      "orientation": "<-"
+    },
+    {
+      "a": "bmi",
+      "b": "hba1c",
+      "type": "<->",
+      "orientation": "<->"
+    },
+    {
+      "a": "bmi",
+      "b": "sglt2i",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "bmi",
+      "b": "hf_hosp_2y",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "egfr",
+      "b": "sglt2i",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "egfr",
+      "b": "hf_hosp_2y",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "hba1c",
+      "b": "prescriber_pref",
+      "type": "<->",
+      "orientation": "<->"
+    },
+    {
+      "a": "hba1c",
+      "b": "sglt2i",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "cvd_history",
+      "b": "sglt2i",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "cvd_history",
+      "b": "hf_hosp_2y",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "prescriber_pref",
+      "b": "sglt2i",
+      "type": "-->",
+      "orientation": "->"
+    },
+    {
+      "a": "hf_hosp_2y",
+      "b": "sglt2i",
+      "type": "<--",
+      "orientation": "<-"
+    }
+  ]
+}
