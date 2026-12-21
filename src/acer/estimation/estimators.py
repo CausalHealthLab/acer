@@ -185,7 +185,7 @@ def doubleml_irm(df, treatment, outcome, covariates, learner="logistic", estiman
     except ImportError as exc:
         raise ImportError(
             "The 'doubleml' estimator needs DoubleML. Install it with "
-            "`pip install \"acer-learn[causal]\"`, or remove 'doubleml' from the "
+            "`pip install --upgrade acer-learn` (DoubleML is a standard dependency), or remove 'doubleml' from the "
             "configured estimators (and record that in the decision log)."
         ) from exc
 

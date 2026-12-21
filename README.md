@@ -38,18 +38,18 @@ Stage guides are in `docs/stages/` and worked-example notebooks in `notebooks/`,
 
 | Phase | Stage | Guide | Notebook(s) |
 |---|---|---|---|
-| **1. Data pre-processing** | 01 Question and estimand | [01](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/01_question_estimand.md) | `01_question_and_data_sources` (covers stages 01 and 02) |
+| **1. Data pre-processing** | 01 Question and estimand | [01](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/01_question_estimand.md) | [`01_question_and_data_sources`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/1_preprocessing/01_question_and_data_sources.ipynb) (covers stages 01 and 02) |
 | | 02 Data sources | [02](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/02_data_sources.md) | see 01 |
-| | 03 Harmonisation and quality | [03](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/03_harmonisation_quality.md) | `03_harmonisation_quality` |
-| | 04 Cohort | [04](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/04_cohort.md) | `04_cohort` |
-| **2. Causal discovery** | 05 Expert DAG | [05](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/2_discovery/05_expert_dag.md) | `05_expert_dag` |
-| | 06 Causal discovery | [06](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/2_discovery/06_causal_discovery.md) | `06a_federated_fci` (learning the links); `06b_ion_iod` (optional, more technical); `06c_expert_comparison` (agreeing the working DAG) |
-| **3. Causal inference** | 07 Identification | [07](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/07_identification.md) | `07_identification` |
-| | 08 Estimation | [08](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/08_estimation.md) | `08a_estimation_aipw`, `08b_target_trial_emulation`, `08c_s_learner`, `08d_causal_forest`, `08e_method_comparison` |
-| | 09 Sensitivity | [09](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/09_sensitivity.md) | `09_sensitivity` |
-| | 10 Reporting | [10](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/10_reporting.md) | `10_reporting` |
+| | 03 Harmonisation and quality | [03](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/03_harmonisation_quality.md) | [`03_harmonisation_quality`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/1_preprocessing/03_harmonisation_quality.ipynb) |
+| | 04 Cohort | [04](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/04_cohort.md) | [`04_cohort`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/1_preprocessing/04_cohort.ipynb) |
+| **2. Causal discovery** | 05 Expert DAG | [05](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/2_discovery/05_expert_dag.md) | [`05_expert_dag`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/05_expert_dag.ipynb) |
+| | 06 Causal discovery | [06](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/2_discovery/06_causal_discovery.md) | [`06a_federated_fci`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/06a_federated_fci.ipynb) (learning the links); [`06b_ion_iod`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/06b_ion_iod.ipynb) (optional, more technical); [`06c_expert_comparison`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/06c_expert_comparison.ipynb) (agreeing the working DAG) |
+| **3. Causal inference** | 07 Identification | [07](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/07_identification.md) | [`07_identification`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/07_identification.ipynb) |
+| | 08 Estimation | [08](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/08_estimation.md) | [`08a_estimation_aipw`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08a_estimation_aipw.ipynb), [`08b_target_trial_emulation`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08b_target_trial_emulation.ipynb), [`08c_s_learner`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08c_s_learner.ipynb), [`08d_causal_forest`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08d_causal_forest.ipynb), [`08e_method_comparison`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08e_method_comparison.ipynb) |
+| | 09 Sensitivity | [09](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/09_sensitivity.md) | [`09_sensitivity`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/09_sensitivity.ipynb) |
+| | 10 Reporting | [10](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/10_reporting.md) | [`10_reporting`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/10_reporting.ipynb) |
 
-The notebook `00_end_to_end` runs all three phases in one go.
+The notebook [`00_end_to_end`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/00_end_to_end.ipynb) runs all three phases in one go.
 
 ### 1. Data pre-processing (stages 01 to 04)
 
@@ -145,14 +145,15 @@ ACER is on PyPI as `acer-learn`. The package installs as `acer`, both for
 imports (`import acer`) and as the command-line tool (`acer`):
 
 ```bash
-pip install acer-learn               # core engine, CLI and causal-learn
-pip install "acer-learn[causal]"     # + lingam, DoWhy, DoubleML cross-checks
-pip install "acer-learn[gcastle]"    # + gcastle (NOTEARS) and PyTorch
+pip install acer-learn
 ```
 
-The core package needs Python 3.10 or later. The `causal` extra needs Python
-3.10 to 3.13, because DoWhy does not yet support 3.14. The demo configuration
-uses the DoubleML estimator, so install `[causal]` to run it.
+This installs the engine, the command-line tool and every library ACER uses:
+causal-learn, lingam, DoWhy, DoubleML, gcastle (NOTEARS) and PyTorch. ACER needs
+Python 3.10 to 3.13, because DoWhy does not yet support 3.14.
+
+PyTorch makes the download large. For the smaller CPU-only build, install it first with
+`pip install torch --index-url https://download.pytorch.org/whl/cpu`, then install ACER.
 
 The protocol (`docs/` and `templates/`, including the blank study configuration) ships
 with the package as well as the repository (see Guidance for AI agents below). The

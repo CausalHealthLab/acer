@@ -7,7 +7,7 @@ name = "acer-learn"
 dynamic = ["version"]
 description = "Agentic Engine for Causal Research: stage-gated causal discovery and inference across healthcare datasets"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.14"   # DoWhy does not yet support Python 3.14
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Michael Allen" }]
@@ -34,13 +34,21 @@ dependencies = [
   "networkx>=3.3",
   "pyyaml>=6.0",
   "causal-learn>=0.1.4",   # imported at load time by acer.discovery.overlap
+  # cross-checks (previously the "causal" extra)
+  "lingam>=1.9",
+  "dowhy>=0.12",
+  "doubleml>=0.9",
+  # NOTEARS (previously the "gcastle" extra); torch: CPU wheels from https://download.pytorch.org/whl/cpu
+  "gcastle>=1.0.4",
+  "torch>=2.2",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 notebooks = ["jupyter", "ipykernel", "nbconvert", "matplotlib>=3.7"]
-causal = ["lingam>=1.9", "dowhy>=0.12", "doubleml>=0.9"]
-gcastle = ["gcastle>=1.0.4", "torch>=2.2"]   # torch: CPU wheels from https://download.pytorch.org/whl/cpu
+# "causal" and "gcastle" are now installed by default; kept empty so old install commands still work
+causal = []
+gcastle = []
 # preferred estimation methods: S-learner (XGBoost, Optuna, SHAP) and doubly robust causal forest (EconML, LightGBM)
 methods = ["xgboost>=2.0", "lightgbm>=4.0", "shap>=0.45", "optuna>=3.0", "econml>=0.15"]
 extras = ["econml", "lifelines", "tabulate"]
