@@ -376,7 +376,7 @@ C[P+"conclusion"] = """**Aim 1.** The working DAG is the expert DAG plus the BMI
 **Limitations.** The set is valid only if the working DAG is right, including the assumption that frailty affects treatment only through paths the set blocks. Positivity was checked on one imputed dataset."""
 
 # ---------------------------------------------------------------- 08
-P = "08_estimation:"
+P = "08a_estimation_aipw:"
 C[P+"one_fit"] = ("site_d records neither eGFR nor smoking. On 5 imputed datasets its AIPW estimate is −0.078407 "
     "(95% CI −0.097796 to −0.059019), with estimated 2-year risks of 0.109319 if everyone were treated and 0.187726 "
     "if no one were. The FMI of 0.080738 is the share of the variance due to uncertainty in the imputed values.")
@@ -478,6 +478,210 @@ C[P+"conclusion"] = """**Aim 1.** The report and an aggregate-only results packa
 **Aim 3.** Each stage's manifest hashes its config, inputs and outputs and records the code version, and the decision log lists every run, imputation decision, DAG edit and sign-off in order.
 
 **Limitations.** Excluding row-level folders does not on its own guarantee that disclosure is safe; site output checkers must still review the package. The demo sign-offs make this run unusable for any real conclusion, as the report's banner says."""
+
+# ---------------------------------------------------------------- 06a and 06c (stage 06 split)
+C["06a_federated_fci:conclusion"] = """**Aim 1.** Each site shared only its sample size and a correlation matrix over 7 or 8 of the 10 discovery variables. Two pairs, HbA1c with prescriber preference and prescriber preference with smoking, are recorded together at no site, so no data can say whether they are linked.
+
+**Aim 2.** FCI at single sites found 11 to 14 links. Combined over all four sites it found 22, including BMI → heart-failure admission, which no single site could separate from its confounders. Across 20 federated subsamples, 21 of the 22 links appeared every time and the other (smoking → outcome) in 0.7 of them, above the 0.6 threshold.
+
+**Aim 3.** All 20 true links were found (recall 1.00), and all 18 links given a direction point the right way. The only 2 extra links are the 2 untestable pairs (precision 0.91).
+
+**Limitations.** The federated Fisher-z test assumes linear, Gaussian relationships. Untestable pairs are kept by FCI and must be judged from background knowledge; here both are false. These results hold for simulated data in which the causal mechanisms are the same at every site."""
+C["06c_expert_comparison:run"] = "Stage 06 kept 22 links: every pair that was linked in any federated subsample appeared in at least 60% of them."
+C["06c_expert_comparison:conclusion"] = """**Aim 1.** Nineteen of the learned links agree with the expert DAG, one (BMI → heart-failure admission) is found only in the data, and two are pairs that no site records together.
+
+**Aim 2.** Of the 20 independencies the expert DAG implies among the discovery variables, 17 can be tested at some site and none is rejected after Holm correction (smallest corrected p 0.16126). These tests cannot detect the omitted BMI link, because the independence it would contradict cannot be tested at any single site. On the multiply imputed data, the experts' claim that BMI and heart-failure admission are separated is rejected (p 1.2 × 10⁻⁵⁶).
+
+**Aim 3.** One edit was proposed, adding BMI → heart-failure admission, and the demo rule accepted it, giving the working DAG used in phase 3. GES and DirectLiNGAM largely agree with FCI (Jaccard 0.826 and 0.792); NOTEARS found only 3 links and is not informative here.
+
+**Limitations.** The decisive evidence for the BMI link relies on imputation, and therefore on the assumption that relationships are the same at every site. The demo rule stands in for the clinical judgement a real gate needs. The cross-checks run on one imputed dataset and are exploratory."""
+
+# ---------------------------------------------------------------- 08b target trial emulation
+P = "08b_target_trial_emulation:"
+C[P+"protocol"] = ("Every part of the target trial is specified. Randomisation is replaced by matching on the adjustment set "
+    "chosen in stage 07, and every patient starts follow-up when treatment starts, so the two arms share the same time zero.")
+C[P+"data"] = ("The adjustment set is age, BMI, CVD history, eGFR and smoking. All 20 imputed datasets are used, each with "
+    "23,600 patients, of whom 3,388 (site_a), 2,725 (site_b), 2,527 (site_c) and 2,992 (site_d) started an SGLT2 inhibitor.")
+C[P+"one_trial"] = ("At site_d all 2,992 treated patients were matched, to 1,657 different comparator patients. No pair is "
+    "identical on every matching variable, because age, BMI and eGFR are continuous, but on average the two patients in a pair "
+    "differ by 1.490 years of age, 0.736 kg/m² of BMI and 2.359 mL/min/1.73 m² of eGFR, and they are identical on CVD history "
+    "and smoking. Before matching, BMI (SMD 0.548), eGFR (0.317), age (−0.262) and CVD history (0.245) were imbalanced; after "
+    "matching every variable is below 0.1, the largest being BMI (0.072).")
+C[P+"balance_fig"] = ("After matching (diamonds) every adjustment variable lies within ±0.1." + fig(
+    "Balance of the adjustment variables before and after matching at site_d.",
+    "Standardised mean difference between patients starting an SGLT2 inhibitor and comparator patients at one synthetic site "
+    "(site_d, first imputed dataset), before matching (circles) and after similarity matching (diamonds): exact on CVD history, "
+    "nearest on age, BMI, eGFR and smoking each scaled by its standard deviation, each comparator used at most three times. "
+    "Dotted lines: ±0.1."))
+C[P+"estimates"] = ("Every treated patient was matched at every hospital, and the largest absolute SMD after matching averaged "
+    "0.0502 to 0.0755 across the imputed datasets. The ATT is negative everywhere, from −0.0635 (95% CI −0.0897 to −0.0374, "
+    "site_c) to −0.0835 (−0.1126 to −0.0544, site_b), and pooled −0.0748 (−0.0879 to −0.0616) against a true −0.0766. Every "
+    "interval covers its true value, and there is no between-site heterogeneity beyond chance (I² 0.0). Cluster-robust "
+    "standard errors are 1.3078 to 1.3303 times the paired ones, because a comparator can be matched to up to three treated "
+    "patients. The fraction of missing information is 0.1871 to 0.2866.")
+C[P+"per1000"] = ("Among treated patients, the 2-year risk of heart-failure admission was 8.9% to 12.6% with an SGLT2 inhibitor, "
+    "against 15.3% to 21.0% in their matched comparators. Pooled, starting an SGLT2 inhibitor prevented an estimated 74.8 "
+    "admissions per 1,000 treated patients over 2 years (95% CI 61.6 to 87.9), against a true 76.6.")
+C[P+"forest"] = ("Every estimate sits close to its true value (open diamond), and the pooled interval is narrower than any "
+    "site's." + fig(
+    "Effect of SGLT2 inhibitors in the treated, from target trial emulation with matching, with true values.",
+    "Risk difference per 1,000 treated patients in 2-year heart-failure admission, SGLT2 inhibitor versus matched comparator, "
+    "from target trial emulation with similarity matching at four synthetic sites (each combining 20 imputed datasets by "
+    "Rubin's rules, with cluster-robust 95% confidence intervals) and pooled by random-effects meta-analysis. Open diamonds: "
+    "true effects in the treated. Dotted line: no effect."))
+C[P+"seeds"] = ("Across 10 seeds, the estimates on the first imputed dataset range from −76.4 to −72.3 per 1,000 (site_a), "
+    "−77.8 to −74.5 (site_b), −64.9 to −60.2 (site_c) and −79.2 to −73.9 (site_d). These ranges are small compared with each "
+    "estimate's 95% confidence interval, so the random choice of matches matters little.")
+C[P+"exact"] = ("Exact matching on banded variables keeps 88.3% to 89.6% of treated patients. Its estimate equals the "
+    "similarity-matching estimate at site_b (−83.5 per 1,000) and is closer to zero at the other three sites, most at site_c "
+    "(−49.2, 95% CI −71.2 to −27.2, against −63.5). Every exact-matching interval contains the similarity-matching estimate. "
+    "Banding leaves some imbalance within each band, and the dropped patients differ from those kept, so the two analyses "
+    "describe slightly different groups of treated patients.")
+C[P+"conclusion"] = """**Aim 1.** At every hospital every treated patient was matched to a comparator patient with the same CVD history and similar age, BMI, eGFR and smoking status. At site_d the largest imbalance fell from an SMD of 0.548 (BMI) to 0.072, and every variable was below 0.1 after matching.
+
+**Aim 2.** Starting an SGLT2 inhibitor reduced the 2-year risk of heart-failure admission in the treated at every hospital. Pooled, the ATT is −0.0748 (95% CI −0.0879 to −0.0616), or 74.8 fewer admissions per 1,000 treated patients, against a true −0.0766. Every site's interval covers its true value.
+
+**Aim 3.** The result changes little with the random choice of matches. Exact matching on banded variables keeps 88.3% to 89.6% of treated patients and gives estimates closer to zero at three of four sites, but every interval contains the similarity-matching estimate.
+
+**Limitations.** Matching handles measured confounders only; the simulation has no unmeasured confounding, which a real study cannot assume. The confidence intervals do not allow for uncertainty in the matching itself. Every patient here is eligible at time zero by construction; with treatment given at different times, comparators must be restricted to those still eligible at the treated patient's treatment time."""
+
+# ---------------------------------------------------------------- 08c S-learner
+P = "08c_s_learner:"
+C[P+"data"] = ("The adjustment set is age, BMI, CVD history, eGFR and smoking. The first 5 imputed datasets are used, each with "
+    "23,600 patients, of whom 3,388 (site_a), 2,725 (site_b), 2,527 (site_c) and 2,992 (site_d) started an SGLT2 inhibitor.")
+C[P+"tuning"] = ("At every hospital Optuna chose shallow trees (maximum depth 2), 500 or 550 of them and a low learning rate "
+    "(0.010 to 0.019). Cross-validated log loss ranges from 0.332 (site_c) to 0.401 (site_b). Shallow, slowly learning trees "
+    "give smooth predictions, but they also limit how strongly the model can respond to the treatment input.")
+C[P+"predictions"] = "Each hospital has 5 sets of cross-fitted predictions, one per imputed dataset."
+C[P+"performance"] = ("Discrimination is moderate: the AUC ranges from 0.685 (95% CI 0.659 to 0.710, site_c) to 0.721 "
+    "(0.702 to 0.741, site_b). Calibration is good: intercepts are between −0.002 and 0.003 and slopes between 0.946 and 1.056, "
+    "and observed risks follow predicted risks in every tenth of predicted risk." + fig(
+    "Calibration of the S-learner outcome model at each site.",
+    "Observed against predicted 2-year risk of heart-failure admission, in tenths of out-of-fold predicted risk, for the "
+    "S-learner's XGBoost outcome model (adjustment variables and treatment as inputs) at four synthetic sites, first imputed "
+    "dataset. Dotted line: perfect calibration."))
+C[P+"bootstrap"] = ("The 25 bootstrap refits at each hospital give the within-dataset uncertainty, which Rubin's rules combine "
+    "with the spread across the 5 imputed datasets.")
+C[P+"estimates"] = ("The S-learner estimates that starting an SGLT2 inhibitor lowers the 2-year risk at every hospital. Pooled, "
+    "the ATE is −0.0604 (95% CI −0.0723 to −0.0484) against a true −0.0749, and the ATT is −0.0616 (−0.0737 to −0.0495) "
+    "against −0.0766. Every estimate is closer to zero than the truth, and the intervals for site_a and for the pooled "
+    "estimates miss it. Between-site heterogeneity is moderate (I² 0.4852 for the ATE and 0.4461 for the ATT). This is the "
+    "S-learner's known weakness: when the model gives the treatment input limited weight, as very shallow, slowly learning "
+    "trees do, estimated effects shrink towards zero.")
+C[P+"per1000"] = ("Per 1,000 patients over 2 years, the pooled ATE is 60.4 fewer admissions (95% CI 48.4 to 72.3) against a true "
+    "74.9; per 1,000 treated patients, the ATT is 61.6 fewer (49.5 to 73.7) against a true 76.6. Site ATEs range from 45.6 "
+    "(site_c) to 75.1 (site_b) fewer per 1,000.")
+C[P+"forest"] = ("Every estimate lies between no effect and its true value (open diamond): the S-learner underestimates the "
+    "benefit at every site." + fig(
+    "S-learner estimates of the effect of SGLT2 inhibitors, per site and pooled, with true values.",
+    "Risk difference per 1,000 patients in 2-year heart-failure admission, SGLT2 inhibitor versus comparator, estimated by an "
+    "S-learner (cross-fitted XGBoost with treatment as an input) for the average effect in everyone (ATE) and in the treated "
+    "(ATT) at four synthetic sites, each combining 5 imputed datasets and 25 bootstrap refits by Rubin's rules, and pooled by "
+    "random-effects meta-analysis. Bars: 95% confidence intervals. Open diamonds: true effects. Dotted line: no effect."))
+C[P+"log_odds"] = ("The mean shift in log-odds ranges from −0.445 (95% CI −0.665 to −0.224, site_c) to −0.625 (−0.802 to "
+    "−0.448, site_b), all closer to zero than the −0.675 used in the simulation. The unobserved part of weight change moves "
+    "the log-odds very little in this simulation, so non-collapsibility can explain only a small part of the gap; the rest "
+    "reflects the same shrinkage seen in the risk differences.")
+C[P+"odds_ratio"] = ("As odds ratios, starting an SGLT2 inhibitor is estimated to multiply the odds of admission by 0.535 "
+    "(95% CI 0.449 to 0.639, site_b) to 0.641 (0.514 to 0.799, site_c).")
+C[P+"meta"] = ("Among the 11,632 treated patients, the meta-model explains most of the variation in the S-learner's estimated "
+    "benefit (R² 0.732). Estimated benefit is strongly related to predicted risk without treatment (correlation −0.868): "
+    "patients at higher risk are estimated to gain more in absolute terms, as expected when treatment shifts everyone's "
+    "log-odds by a similar amount. CVD history (mean |SHAP| 13.78 per 1,000), eGFR (11.54) and age (11.16) move the "
+    "estimated benefit most; BMI (5.56) and smoking (5.14) less.")
+C[P+"shap"] = ("Patients with a history of CVD, lower eGFR, older age, higher BMI or who smoke have more negative SHAP values, "
+    "meaning a larger estimated reduction in risk; these are the patients at higher risk without treatment. The SHAP values "
+    "describe the meta-model, not causes." + fig(
+    "How patient characteristics move the S-learner's estimated benefit.",
+    "SHAP values from a meta-model (XGBoost regressor) fitted to the S-learner's estimated benefit (risk difference, SGLT2 "
+    "inhibitor minus comparator) for 11,632 treated patients at four synthetic sites, first imputed dataset. Each dot is a "
+    "patient; colour shows the variable's value (dark low, light high). Negative values mean a larger estimated reduction in "
+    "2-year risk of heart-failure admission."))
+C[P+"conclusion"] = """**Aim 1.** The XGBoost outcome model discriminates moderately (AUC 0.685 to 0.721) and is well calibrated at every hospital (intercepts −0.002 to 0.003, slopes 0.946 to 1.056).
+
+**Aim 2.** The S-learner estimates a benefit at every hospital but underestimates it everywhere. Pooled, the ATE is −0.0604 (95% CI −0.0723 to −0.0484) against a true −0.0749, and the ATT is −0.0616 (−0.0737 to −0.0495) against −0.0766; the intervals for site_a and the pooled estimates miss the truth. This is the S-learner's known shrinkage towards zero: the tuned model uses very shallow, slowly learning trees, which give the treatment input limited weight.
+
+**Aim 3.** The estimated benefit is larger in absolute terms for patients at higher risk without treatment (correlation −0.868), and a meta-model explains most of its variation (R² 0.732), led by CVD history, eGFR and age. This describes the S-learner's estimates, not causes, and it cannot show variation the S-learner missed.
+
+**Limitations.** Bootstrap uncertainty was estimated on one imputed dataset and assumed similar in the others. Settings were tuned on all patients at each site, which may make the model slightly optimistic. Whether the variation in benefit is real needs a method with a formal test of it."""
+
+# ---------------------------------------------------------------- 08d doubly robust estimation and causal forest
+P = "08d_causal_forest:"
+C[P+"data"] = C["08c_s_learner:data"]
+C[P+"nuisances"] = "Each hospital has 5 sets of cross-fitted nuisance predictions, one per imputed dataset."
+C[P+"checks"] = ("The nuisance models discriminate modestly: AUC 0.636 to 0.667 for the propensity model and 0.591 to 0.661 for "
+    "the outcome models. Overlap is good: at most 0.267% of treated patients (site_d) had an estimated probability of not "
+    "being treated below 0.05, none had one below 0.01, and no propensity needed clipping.")
+C[P+"overlap"] = ("At every site the propensity scores of the two arms overlap across almost the whole range, with no region "
+    "where only one arm appears." + fig(
+    "Propensity-score distributions by treatment arm at each site.",
+    "Cross-fitted estimated probability of starting an SGLT2 inhibitor (LightGBM, adjustment variables as inputs) for patients "
+    "who started an SGLT2 inhibitor and those who started the comparator, at four synthetic sites, first imputed dataset."))
+C[P+"estimates"] = ("The doubly robust estimates are negative at every hospital and close to the truth. Pooled, the ATE is "
+    "−0.0731 (95% CI −0.0853 to −0.0610) against a true −0.0749, and the ATT is −0.0767 (−0.0922 to −0.0612) against −0.0766. "
+    "All 10 intervals cover the truth, and there is no between-site heterogeneity beyond chance (I² 0.0 for both). The "
+    "fraction of missing information is 0.1058 to 0.2564.")
+C[P+"per1000"] = ("Per 1,000 patients over 2 years, the pooled ATE is 73.1 fewer admissions (95% CI 61.0 to 85.3) against a true "
+    "74.9, and per 1,000 treated patients the ATT is 76.7 fewer (61.2 to 92.2) against a true 76.6.")
+C[P+"forest"] = ("Every interval contains its true value (open diamond)." + fig(
+    "Doubly robust estimates of the effect of SGLT2 inhibitors, per site and pooled, with true values.",
+    "Risk difference per 1,000 patients in 2-year heart-failure admission, SGLT2 inhibitor versus comparator, estimated by "
+    "augmented inverse probability weighting with cross-fitted LightGBM models (propensities clipped at 0.01 and 0.99) for the "
+    "average effect in everyone (ATE) and in the treated (ATT) at four synthetic sites, each combining 5 imputed datasets by "
+    "Rubin's rules, and pooled by random-effects meta-analysis. Bars: 95% confidence intervals. Open diamonds: true effects. "
+    "Dotted line: no effect."))
+C[P+"cate"] = ("The forest's out-of-sample patient-level estimates (CATEs) spread widely: at site_a, for example, from −103.2 "
+    "per 1,000 at the 10th percentile to −33.7 at the 90th, around a mean of −68.3. At three sites a few patients have positive "
+    "estimates (maximum 15.8 to 30.6 per 1,000). The next test checks how much of this spread is real.")
+C[P+"blp"] = ("The BLP test finds no reliable variation in benefit at any hospital. The slopes are 0.161 (95% CI −0.633 to "
+    "0.954, site_a), 0.274 (−0.481 to 1.029, site_b), 0.024 (−0.714 to 0.761, site_c) and −0.001 (−0.633 to 0.631, site_d), "
+    "with one-sided p-values for a slope above 0 between 0.238 and 0.501. The intervals are wide, so modest real variation "
+    "cannot be ruled out either. The CATEs are correlated with the predicted risk without treatment (−0.345 to −0.457): "
+    "patients at higher risk tend to have more negative predicted effects.")
+C[P+"gates"] = ("The estimated effect is −77.3 per 1,000 (95% CI −103.1 to −51.5) in the quarter predicted to benefit most and "
+    "−69.4 (−89.6 to −49.3) in the quarter predicted to benefit least. The intervals overlap widely, which agrees with the BLP "
+    "test." + fig(
+    "Grouped effects by quarter of predicted benefit from the causal forest.",
+    "Average doubly robust score (risk difference per 1,000 patients over 2 years, SGLT2 inhibitor minus comparator) in each "
+    "quarter of out-of-sample predicted effect from an honest causal forest, quarters formed within each of four synthetic "
+    "sites (first imputed dataset, 5,900 patients per quarter). Bars: 95% confidence intervals. Dotted line: no effect."))
+C[P+"clan"] = ("Patients predicted to benefit most are older (mean age 65.97 against 56.57 years), more often have CVD history "
+    "(0.30 against 0.09), have lower eGFR (69.46 against 84.38 mL/min/1.73 m²), slightly higher BMI (32.45 against 30.75 "
+    "kg/m²) and more often smoke (0.31 against 0.22): they are the patients at higher risk. Because the BLP test found no "
+    "reliable variation, this describes the forest's predictions rather than established differences in benefit.")
+C[P+"conclusion"] = """**Aim 1.** The cross-fitted LightGBM models discriminate modestly (propensity AUC 0.636 to 0.667; outcome AUC 0.591 to 0.661), and overlap is good: no propensity needed clipping, and at most 0.267% of treated patients had an estimated probability of not being treated below 0.05.
+
+**Aim 2.** The doubly robust estimates are close to the truth at every hospital. Pooled, the ATE is −0.0731 (95% CI −0.0853 to −0.0610), or 73.1 fewer admissions per 1,000 patients over 2 years, against a true −0.0749, and the ATT is −0.0767 (−0.0922 to −0.0612) against −0.0766. All 10 intervals cover the truth.
+
+**Aim 3.** The causal forest's patient-level estimates vary widely, but the BLP test finds no reliable variation at any hospital (slopes −0.001 to 0.274, every interval including 0), and the quarters predicted to benefit most and least have similar effects (−77.3 and −69.4 per 1,000). The patient-level estimates should not guide decisions about individual patients here.
+
+**Limitations.** The causal forest uses the first imputed dataset only, and the nuisance models' settings were fixed rather than tuned. In the simulation the treatment shifts everyone's log-odds by the same amount, so the true variation on the risk-difference scale is modest, and these sample sizes give little power to detect it."""
+
+# ---------------------------------------------------------------- 08e comparison of methods
+P = "08e_method_comparison:"
+C[P+"load"] = ("The four method notebooks give 30 estimates: AIPW (08a) of the ATE only, target trial emulation (08b) of the ATT "
+    "only, and the S-learner (08c) and doubly robust estimate (08d) of both. 26 of the 30 intervals cover the true value.")
+C[P+"table"] = ("AIPW with logistic models (08a) and doubly robust AIPW with LightGBM models (08d) agree closely on the ATE: "
+    "pooled −73.2 (95% CI −82.6 to −63.7) and −73.1 (−85.3 to −61.0) per 1,000, against a true −74.9. For the ATT, target "
+    "trial emulation (08b) and the doubly robust estimate agree: pooled −74.8 (−87.9 to −61.6) and −76.7 (−92.2 to −61.2) per "
+    "1,000 treated patients, against a true −76.6. The S-learner (08c) gives smaller benefits throughout: pooled −60.4 for "
+    "the ATE and −61.6 for the ATT.")
+C[P+"agreement"] = ("At each site the methods' estimates span 7.5 to 20.4 per 1,000, and the largest difference from the truth is "
+    "9.6 to 19.3 per 1,000. In every row the largest difference from the truth is the S-learner's, and the 4 intervals that "
+    "miss the truth are all the S-learner's (site_a and pooled, for both estimands).")
+C[P+"figure"] = ("Three methods cluster around the true value (black mark) at every site; the S-learner (triangles) sits "
+    "closer to no effect." + fig(
+    "Estimates of the effect of SGLT2 inhibitors from four methods, with true values.",
+    "Risk difference per 1,000 patients in 2-year heart-failure admission, SGLT2 inhibitor versus comparator, for the average "
+    "effect in everyone (ATE, left) and in the treated (ATT, right), at four synthetic sites and pooled, estimated by AIPW "
+    "with logistic models (08a), target trial emulation with similarity matching (08b, ATT only), an S-learner (08c) and "
+    "doubly robust AIPW with LightGBM models (08d). Bars: 95% confidence intervals. Black vertical marks: true values. "
+    "Dotted line: no effect."))
+C[P+"conclusion"] = """**Aim 1.** Four methods gave 30 estimates of the ATE and ATT at four hospitals and pooled. All agree that starting an SGLT2 inhibitor reduces the 2-year risk of heart-failure admission at every hospital.
+
+**Aim 2.** Three methods that rest on different assumptions (AIPW with logistic models, doubly robust AIPW with LightGBM models, and target trial emulation with matching) agree closely with each other and with the truth: pooled ATE −73.2 and −73.1 per 1,000 against a true −74.9, and pooled ATT −76.7 and −74.8 against a true −76.6. The S-learner underestimates the benefit (pooled ATE −60.4, ATT −61.6) and accounts for all 4 of the 30 intervals that miss the truth, a known property of the method when its model gives treatment little weight.
+
+**Limitations.** The data are simulated, with no unmeasured confounding and the same mechanisms at every site, so this agreement shows that the methods work as intended here, not that they would agree in real data. The methods use different numbers of imputed datasets (20 for AIPW (08a) and matching, 5 for the S-learner and the LightGBM-based estimate). No new analysis is done in this notebook."""
 
 Path(__file__).with_name("commentary.json").write_text(json.dumps(C, indent=1, ensure_ascii=False))
 print(len(C), "entries")

@@ -24,7 +24,8 @@ measured at one site to fill a gap at another; it holds here by construction
 and must be argued for in real data.
 
 The true average treatment effect (risk difference) in each site's population
-is computed from the potential outcomes and written to ``truth.json``.
+is computed from the potential outcomes and written to ``truth.json``, together
+with the true average effect in the treated (ATT), for methods that estimate it.
 """
 
 from __future__ import annotations
@@ -67,7 +68,7 @@ def _expit(x):
     return 1.0 / (1.0 + np.exp(-x))
 
 
-def simulate_site(rng: np.random.Generator, n: int, age_mu: float, male: float) -> tuple[pd.DataFrame, float]:
+def simulate_site(rng: np.random.Generator, n: int, age_mu: float, male: float) -> tuple[pd.DataFrame, float, float]:
     """Simulate every variable for one site. Only the root distributions (age, sex) differ by site."""
     age = np.clip(rng.normal(age_mu, 10, n), 25, 95)
     sex = rng.binomial(1, male, n)  # 1 = male
@@ -93,6 +94,7 @@ def simulate_site(rng: np.random.Generator, n: int, age_mu: float, male: float) 
 
     p1, p0 = _expit(lp_y(1)), _expit(lp_y(0))
     true_ate = float(np.mean(p1 - p0))
+    true_att = float(np.mean((p1 - p0)[treat == 1]))  # effect in those actually treated
     y = rng.binomial(1, np.where(treat == 1, p1, p0))
     nco = rng.binomial(1, _expit(-3.0 + 0.05 * (age - 60) + 0.3 * (hba1c - 8)), n)  # negative control
 
@@ -101,7 +103,7 @@ def simulate_site(rng: np.random.Generator, n: int, age_mu: float, male: float) 
         hba1c=hba1c.round(2), cvd_history=cvd, prescriber_pref=pref, sglt2i=treat,
         weight_change_6m=(wchg(treat) + noise_w).round(2), hf_hosp_2y=y, cataract_surgery_2y=nco,
     ))
-    return df, true_ate
+    return df, true_ate, true_att
 
 
 def apply_site_view(df: pd.DataFrame, fields: list[str], style: str, rng: np.random.Generator) -> pd.DataFrame:
@@ -140,8 +142,8 @@ def main(argv=None):
     rng = np.random.default_rng(args.seed)
     truth = {}
     for site, p in SITES.items():
-        df, ate = simulate_site(rng, p["n"], p["age_mu"], p["male"])
-        truth[site] = {"true_ate_rd": round(ate, 5), "n": p["n"], "fields": CORE + p["fields"]}
+        df, ate, att = simulate_site(rng, p["n"], p["age_mu"], p["male"])
+        truth[site] = {"true_ate_rd": round(ate, 5), "true_att_rd": round(att, 5), "n": p["n"], "fields": CORE + p["fields"]}
         apply_site_view(df, p["fields"], p["style"], rng).to_csv(out / f"{site}.csv", index=False)
     (out / "truth.json").write_text(json.dumps(truth, indent=2))
     print(json.dumps({s: {k: v for k, v in t.items() if k != "fields"} for s, t in truth.items()}, indent=2))

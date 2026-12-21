@@ -1,6 +1,7 @@
 {
   "site_a": {
     "true_ate_rd": -0.07068,
+    "true_att_rd": -0.07191,
     "n": 7000,
     "fields": [
       "age",
@@ -15,6 +16,7 @@
   },
   "site_b": {
     "true_ate_rd": -0.0858,
+    "true_att_rd": -0.08834,
     "n": 6000,
     "fields": [
       "age",
@@ -29,6 +31,7 @@
   },
   "site_c": {
     "true_ate_rd": -0.06379,
+    "true_att_rd": -0.0656,
     "n": 5000,
     "fields": [
       "age",
@@ -43,6 +46,7 @@
   },
   "site_d": {
     "true_ate_rd": -0.07805,
+    "true_att_rd": -0.08059,
     "n": 6000,
     "fields": [
       "age",

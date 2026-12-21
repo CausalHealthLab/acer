@@ -1,0 +1,9 @@
+{
+  "stage": "01_question_estimand",
+  "by": "AUTO-DEMO",
+  "role": "demo",
+  "decision": "approve",
+  "note": "auto-approved in demo mode (synthetic data only)",
+  "time": "2026-12-21T10:20:48+00:00",
+  "config_hash": "1aaf86e09f7e4f6f"
+}

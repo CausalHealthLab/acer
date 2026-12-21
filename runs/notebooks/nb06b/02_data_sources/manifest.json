@@ -1,11 +1,11 @@
 {
   "stage": "02_data_sources",
   "run_id": "nb06b",
-  "started": "2026-12-19T21:33:06+00:00",
-  "finished": "2026-12-19T21:33:06+00:00",
+  "started": "2026-12-21T10:16:40+00:00",
+  "finished": "2026-12-21T10:16:40+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "ed8754ee15429e0c",
-  "code_version": "7ba2b5b",
+  "code_version": "55c0c31",
   "inputs": {
     "data/raw/site_a.csv": "8968f1a88f11c655",
     "data/raw/site_b.csv": "02d6618a53fc4311",
@@ -13,7 +13,7 @@
     "data/raw/site_d.csv": "5d459096579116bd"
   },
   "outputs": {
-    "gate_request.md": "fd31e7ff47b7a700",
+    "gate_request.md": "e28f93993dbc1b40",
     "site_inventory.csv": "17838eb83644411c"
   },
   "auto_gate_passed": true

@@ -1,18 +1,18 @@
 {
   "stage": "05_expert_dag",
   "run_id": "nb08",
-  "started": "2026-12-19T20:57:48+00:00",
-  "finished": "2026-12-19T20:57:48+00:00",
+  "started": "2026-12-21T10:13:27+00:00",
+  "finished": "2026-12-21T10:13:27+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "9a9cf81796f2c7c0",
-  "code_version": "7ba2b5b",
+  "code_version": "55c0c31",
   "inputs": {
     "examples/synthetic_multisite/expert_dag.json": "52bd3c16cca4d2dc"
   },
   "outputs": {
     "expert_dag.dagitty": "b7ae7e5a3ee8ca46",
     "expert_dag.json": "251a6bc796a03110",
-    "gate_request.md": "902673262d41cc23",
+    "gate_request.md": "66cefb0a1f2e4d61",
     "implied_independencies.csv": "f4c01c2069cb8852"
   },
   "auto_gate_passed": false

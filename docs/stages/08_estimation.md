@@ -20,14 +20,21 @@ Estimate the effect specified in the SAP at each site and pooled across sites.
    (stabilised, Hájek), and optionally TMLE (R `tmle`), DML (EconML,
    DoubleML). Large disagreement points to model misspecification or
    positivity problems.
+2a. **Preferred methods**: run at least two of target trial emulation with
+   similarity matching, the S-learner and the doubly robust causal forest, as
+   pre-specified in the SAP (see `docs/methods_guide.md`, Preferred estimation
+   methods). Put their estimates and the built-in estimators' in one comparison
+   table and chart, and explain any disagreement.
 3. **Balance after weighting**: SMD < 0.1 for every adjustment variable.
 4. **Per-site estimates**, then **pooling**:
    - Random-effects meta-analysis (DerSimonian–Laird; REML or HKSJ in R
      `metafor` for few sites). Report I², τ², prediction interval.
    - Optional pooled individual-level analysis with site fixed effects.
-5. **Heterogeneous effects** (pre-specified subgroups; optional CATE with
-   causal forests, `grf` in R or EconML), labelled exploratory unless
-   pre-specified.
+5. **Heterogeneous effects** (labelled exploratory unless pre-specified):
+   pre-specified subgroups; for the S-learner, a meta-model fitted to the
+   individual benefits and explained with SHAP; for the causal forest
+   (`grf` in R or EconML `CausalForestDML`), CATEs with the BLP test, and
+   GATES/CLAN if planned.
 6. **Survival outcomes**: use the pooled-logistic / IPW Kaplan–Meier
    approach or `survival` + `WeightIt` in R; report risk differences at the
    horizon, not only hazard ratios.
@@ -41,9 +48,13 @@ Estimate the effect specified in the SAP at each site and pooled across sites.
 - [ ] Primary estimate matches the SAP specification exactly.
 - [ ] Balance achieved; positivity issues handled as planned.
 - [ ] Heterogeneity across sites reported and discussed.
+- [ ] At least two of the preferred methods run and compared, and any disagreement explained.
 
 ## Pitfalls
 - Changing the estimator after seeing results (garden of forking paths).
 - Reporting an odds ratio as if it were a risk ratio.
 - Standard errors that ignore the propensity being estimated (use
   influence-function or bootstrap SEs).
+- Confidence intervals for the S-learner taken from the spread of individual
+  benefits (far too narrow): bootstrap the whole pipeline instead.
+- Unclipped propensity weights in the causal forest's AIPW step.

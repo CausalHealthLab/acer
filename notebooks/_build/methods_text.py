@@ -90,7 +90,7 @@ M["07_identification"] = [
     ("Propensity scores and positivity", "the propensity score is a patient's probability of receiving the treatment given their characteristics; positivity means every kind of patient had a real chance of either treatment, checked by comparing score distributions between arms.", ["rosenbaum1983", "petersen2012"]),
     ("Effective sample size (ESS)", "after weighting, the number of unweighted patients that would give the same precision.", ["kish1965"]),
 ]
-M["08_estimation"] = [
+M["08a_estimation_aipw"] = [
     ("G-computation", "fit a model for the outcome, predict every patient's risk under both treatments, and average the difference.", ["robins1986"]),
     ("Inverse probability weighting (IPW)", "weight patients by the inverse of their probability of the treatment they received, so that the two arms resemble each other.", ["rosenbaum1983"]),
     ("AIPW with cross-fitting", "combines the outcome and treatment models and is correct if either is; models are fitted on different folds from those they predict, to avoid overfitting bias.", ["robins1994", "bang2005", "chernozhukov2018"]),
@@ -108,8 +108,9 @@ M["10_reporting"] = [
     ("Aggregate-only results package and audit trail", "results leave the trusted environment only as aggregate tables; every stage records SHA-256 hashes of its config, inputs and outputs and the code version, so each reported number can be traced to the data and code that produced it. No statistical method is applied in this notebook.", []),
 ]
 
-PKGS = ["acer", "numpy", "pandas", "scipy", "scikit-learn", "statsmodels", "networkx", "matplotlib",
-        "causal-learn", "gcastle", "lingam", "dowhy", "doubleml", "torch"]
+PKGS = ["acer-learn", "numpy", "pandas", "scipy", "scikit-learn", "statsmodels", "networkx", "matplotlib",
+        "causal-learn", "gcastle", "lingam", "dowhy", "doubleml", "torch",
+        "xgboost-cpu", "lightgbm", "econml", "shap", "optuna"]
 
 
 def packages_md() -> str:

@@ -1,0 +1,15 @@
+{
+  "stage": "01_question_estimand",
+  "run_id": "nb08d",
+  "started": "2026-12-21T10:20:48+00:00",
+  "finished": "2026-12-21T10:20:48+00:00",
+  "config": "examples/synthetic_multisite/project.yaml",
+  "config_hash": "1aaf86e09f7e4f6f",
+  "code_version": "55c0c31",
+  "inputs": {},
+  "outputs": {
+    "estimand.json": "50d6f90d069ac8af",
+    "gate_request.md": "dd4c06e183abf819"
+  },
+  "auto_gate_passed": true
+}

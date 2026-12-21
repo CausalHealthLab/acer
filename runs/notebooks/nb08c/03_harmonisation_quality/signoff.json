@@ -1,0 +1,9 @@
+{
+  "stage": "03_harmonisation_quality",
+  "by": "AUTO-DEMO",
+  "role": "demo",
+  "decision": "approve",
+  "note": "auto-approved in demo mode (synthetic data only)",
+  "time": "2026-12-21T10:19:51+00:00",
+  "config_hash": "4a81a42823fe5198"
+}

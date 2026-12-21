@@ -41,6 +41,8 @@ dev = ["pytest>=7"]
 notebooks = ["jupyter", "ipykernel", "nbconvert", "matplotlib>=3.7"]
 causal = ["lingam>=1.9", "dowhy>=0.12", "doubleml>=0.9"]
 gcastle = ["gcastle>=1.0.4", "torch>=2.2"]   # torch: CPU wheels from https://download.pytorch.org/whl/cpu
+# preferred estimation methods: S-learner (XGBoost, Optuna, SHAP) and doubly robust causal forest (EconML, LightGBM)
+methods = ["xgboost>=2.0", "lightgbm>=4.0", "shap>=0.45", "optuna>=3.0", "econml>=0.15"]
 extras = ["econml", "lifelines", "tabulate"]
 
 [project.urls]
@@ -57,6 +59,11 @@ version = { attr = "acer.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+# Guidance for people and AI agents (AGENTS.md, CLAUDE.md, docs/, templates/), mirrored from the
+# repository by scripts/sync_guidance.py
+"acer.guidance" = ["files/*", "files/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
