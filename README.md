@@ -17,6 +17,35 @@ The scaffold has three layers:
 | **Agent playbook** | `AGENTS.md` | Rules the AI agent follows: what it may do alone, what needs a human gate, how it records decisions. |
 | **Engine** | `src/acer/` (Python) | Working code for each stage: harmonisation, cohort building, DAG tools, discovery (causal-learn FCI over overlapping sites, multi-site consensus), identification, estimation (g-computation, IPW, AIPW with cross-fitting), meta-analysis, sensitivity analyses, reporting. |
 
+## Installation
+
+ACER is on PyPI as `acer-learn`. One command installs everything: the package (as
+`acer`, both for `import acer` and as the command-line tool) and every library it uses.
+
+```bash
+pip install acer-learn
+```
+
+ACER needs Python 3.10 to 3.13, because DoWhy does not yet support 3.14. As well as the
+standard scientific libraries (NumPy, pandas, SciPy, scikit-learn, statsmodels, NetworkX,
+PyYAML), it installs:
+
+| Used for | Libraries |
+|---|---|
+| Causal discovery | causal-learn (FCI, GES), lingam (DirectLiNGAM), gcastle (NOTEARS) with PyTorch |
+| Cross-checks of identification and estimation | DoWhy, DoubleML |
+| Preferred estimation methods: S-learner and causal forest | XGBoost, LightGBM, Optuna, SHAP, EconML |
+| Survival analysis and tables | lifelines, tabulate |
+| Running the worked-example notebooks | Jupyter, ipykernel, nbconvert, Matplotlib |
+
+PyTorch makes the download large. For the smaller CPU-only build, install it first with
+`pip install torch --index-url https://download.pytorch.org/whl/cpu`, then install ACER.
+
+The protocol (`docs/` and `templates/`, including the blank study configuration) ships
+with the package as well as the repository (see Guidance for AI agents below). The
+synthetic example and the notebooks are only in the
+[GitHub repository](https://github.com/CausalHealthLab/acer), so clone it to run the quick start.
+
 ## Three phases of work
 
 ACER's ten stages fall into three phases, and each phase hands a defined product to the next:
@@ -138,27 +167,6 @@ so no single site can answer the question. On the default seed:
 
 The design is in `docs/background/overlapping_sites_design.md`, and worked examples of
 every stage are in `notebooks/`.
-
-## Installation
-
-ACER is on PyPI as `acer-learn`. The package installs as `acer`, both for
-imports (`import acer`) and as the command-line tool (`acer`):
-
-```bash
-pip install acer-learn
-```
-
-This installs the engine, the command-line tool and every library ACER uses:
-causal-learn, lingam, DoWhy, DoubleML, gcastle (NOTEARS) and PyTorch. ACER needs
-Python 3.10 to 3.13, because DoWhy does not yet support 3.14.
-
-PyTorch makes the download large. For the smaller CPU-only build, install it first with
-`pip install torch --index-url https://download.pytorch.org/whl/cpu`, then install ACER.
-
-The protocol (`docs/` and `templates/`, including the blank study configuration) ships
-with the package as well as the repository (see Guidance for AI agents below). The
-synthetic example and the notebooks are only in the
-[GitHub repository](https://github.com/CausalHealthLab/acer), so clone it to run the quick start.
 
 ## Guidance for AI agents
 
