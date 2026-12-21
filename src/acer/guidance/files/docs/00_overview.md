@@ -17,16 +17,16 @@ a named human before the stage that needs it.
 
 | # | Stage | Main output | Gate |
 |---|---|---|---|
-| 01 | [Question & estimand](stages/01_question_estimand.md) | `question.yaml`, target-trial table | human (PI) |
-| 02 | [Data sources & governance](stages/02_data_sources.md) | data-source cards, approvals register | human (data stewards) |
-| 03 | [Harmonisation & quality](stages/03_harmonisation_quality.md) | harmonised datasets, QC report | human (data stewards) |
-| 04 | [Cohort construction](stages/04_cohort.md) | analysis cohort per site, flow diagram | human (clinical lead) |
-| 05 | [Expert causal model](stages/05_expert_dag.md) | `expert_dag.json`, SAP v1 frozen | human (PI + clinical lead) |
-| 06 | [Causal discovery](stages/06_causal_discovery.md) | discovered graphs, edge stability, proposed DAG edits | human (clinical lead decides edits) |
-| 07 | [Identification](stages/07_identification.md) | adjustment set(s), positivity report | human (methodologist) |
-| 08 | [Estimation](stages/08_estimation.md) | per-site and pooled effects | human (PI) |
-| 09 | [Sensitivity & refutation](stages/09_sensitivity.md) | E-values, negative controls, refuters, heterogeneity | human (methodologist) |
-| 10 | [Reporting](stages/10_reporting.md) | report, results package | human (PI) |
+| 01 | [Question & estimand](stages/1_preprocessing/01_question_estimand.md) | `question.yaml`, target-trial table | human (PI) |
+| 02 | [Data sources & governance](stages/1_preprocessing/02_data_sources.md) | data-source cards, approvals register | human (data stewards) |
+| 03 | [Harmonisation & quality](stages/1_preprocessing/03_harmonisation_quality.md) | harmonised datasets, QC report | human (data stewards) |
+| 04 | [Cohort construction](stages/1_preprocessing/04_cohort.md) | analysis cohort per site, flow diagram | human (clinical lead) |
+| 05 | [Expert causal model](stages/2_discovery/05_expert_dag.md) | `expert_dag.json`, SAP v1 frozen | human (PI + clinical lead) |
+| 06 | [Causal discovery](stages/2_discovery/06_causal_discovery.md) | discovered graphs, edge stability, proposed DAG edits | human (clinical lead decides edits) |
+| 07 | [Identification](stages/3_inference/07_identification.md) | adjustment set(s), positivity report | human (methodologist) |
+| 08 | [Estimation](stages/3_inference/08_estimation.md) | per-site and pooled effects | human (PI) |
+| 09 | [Sensitivity & refutation](stages/3_inference/09_sensitivity.md) | E-values, negative controls, refuters, heterogeneity | human (methodologist) |
+| 10 | [Reporting](stages/3_inference/10_reporting.md) | report, results package | human (PI) |
 
 ## Gate types
 
@@ -74,4 +74,4 @@ separate until a deliberate pooling step:
 
 ## Order of reading for a new team
 
-1. This file. 2. `AGENTS.md`. 3. `docs/methods_guide.md`. 4. Stage files as you reach them.
+1. This file. 2. `AGENTS.md`. 3. `docs/background/methods_guide.md`. 4. Stage files as you reach them.

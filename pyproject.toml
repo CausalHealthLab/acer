@@ -62,7 +62,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 # Guidance for people and AI agents (AGENTS.md, CLAUDE.md, docs/, templates/), mirrored from the
-# repository by scripts/sync_guidance.py
+# repository by dev/sync_guidance.py
 "acer.guidance" = ["files/*", "files/**/*"]
 
 [tool.pytest.ini_options]

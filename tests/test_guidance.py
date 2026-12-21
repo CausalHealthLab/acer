@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _sync_module():
-    spec = importlib.util.spec_from_file_location("sync_guidance", ROOT / "scripts" / "sync_guidance.py")
+    spec = importlib.util.spec_from_file_location("sync_guidance", ROOT / "dev" / "sync_guidance.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -21,13 +21,13 @@ def test_bundle_matches_repository():
     # checks an installed wheel (the release workflow moves src/ aside).
     sync = _sync_module()
     sync.DEST = Path(guidance.__file__).resolve().parent / "files"
-    assert sync.differences() == [], "run: python scripts/sync_guidance.py"
+    assert sync.differences() == [], "run: python dev/sync_guidance.py"
 
 
 def test_bundle_has_agent_rules_and_notebook_guidelines():
     names = guidance.list_files()
-    for must in ["AGENTS.md", "CLAUDE.md", "docs/notebook_guidelines.md", "docs/methods_guide.md",
-                 "docs/stages/08_estimation.md", "templates/analysis_plan.md"]:
+    for must in ["AGENTS.md", "CLAUDE.md", "docs/notebook_guidelines.md", "docs/background/methods_guide.md",
+                 "docs/stages/3_inference/08_estimation.md", "templates/analysis_plan.md"]:
         assert must in names
     assert "docs/notebook_guidelines.md" in guidance.read("AGENTS.md")
 
