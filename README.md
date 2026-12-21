@@ -64,23 +64,7 @@ ACER's ten stages fall into three phases, and each phase hands a defined product
 2. **Causal discovery** produces the causal diagram (DAG) the analysis will rely on.
 3. **Causal inference** measures the treatment effect. It needs the DAG, because the DAG decides which variables the treatment and outcome models must adjust for.
 
-```mermaid
-flowchart LR
-  subgraph P1["1. Data pre-processing"]
-    direction TB
-    s01["01 Question and estimand"] --> s02["02 Data sources and governance"] --> s03["03 Harmonisation and quality"] --> s04["04 Cohort and imputation"]
-  end
-  subgraph P2["2. Causal discovery"]
-    direction TB
-    s05["05 Expert DAG"] --> s06["06 Causal discovery"]
-  end
-  subgraph P3["3. Causal inference"]
-    direction TB
-    s07["07 Identification"] --> s08["08 Estimation"] --> s09["09 Sensitivity and refutation"] --> s10["10 Reporting"]
-  end
-  P1 -- "analysis-ready cohort" --> P2
-  P2 -- "agreed working DAG" --> P3
-```
+![The three phases of an ACER study: data pre-processing (stages 01 to 04) produces an analysis-ready cohort; causal discovery (stages 05 and 06) produces an agreed working DAG; causal inference (stages 07 to 10) estimates and reports the treatment effect.](https://raw.githubusercontent.com/CausalHealthLab/acer/main/docs/images/three_phases.png)
 
 Every stage writes its artefacts to `runs/<run_id>/<stage>/` with a
 `manifest.json`, and every stage ends at a **gate** (`templates/gate_signoff.md`).
@@ -100,7 +84,7 @@ The clinical team writes down its causal assumptions as an expert DAG (05). Caus
 
 - **Produces:** the *working DAG*: the expert DAG plus the accepted edits.
 - **Notebooks:** `05_expert_dag`; `06a_federated_fci` (learning the links); the optional, more technical `06b_ion_iod`; `06c_expert_comparison` (comparison with the expert DAG and the agreed working DAG).
-- **Background reading:** [Causal discovery methods](docs/causal_discovery_methods.md).
+- **Background reading:** [Causal discovery methods](https://github.com/CausalHealthLab/acer/blob/main/docs/causal_discovery_methods.md).
 
 ### 3. Causal inference to measure treatment effects (stages 07 to 10)
 
@@ -108,7 +92,7 @@ The working DAG is turned into an adjustment set: the variables that must be all
 
 - **Produces:** treatment-effect estimates with confidence intervals, sensitivity analyses, a report and an aggregate-only results package.
 - **Notebooks:** `07_identification`; one per estimation method: `08a_estimation_aipw` (AIPW with cross-checks), `08b_target_trial_emulation`, `08c_s_learner`, `08d_causal_forest`, and `08e_method_comparison`; then `09_sensitivity`, `10_reporting`.
-- **Background reading:** [Causal inference methods for estimating treatment effects](docs/causal_inference_methods.md) (target trial emulation, S-learner and doubly robust causal forest, with stroke examples from the samuel-3 project).
+- **Background reading:** [Causal inference methods for estimating treatment effects](https://github.com/CausalHealthLab/acer/blob/main/docs/causal_inference_methods.md) (target trial emulation, S-learner and doubly robust causal forest, with stroke examples from the samuel-3 project).
 
 The notebook `00_end_to_end` runs all three phases in one go.
 

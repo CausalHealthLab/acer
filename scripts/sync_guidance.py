@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ["AGENTS.md", "CLAUDE.md", "docs", "templates"]
 DEST = ROOT / "src" / "acer" / "guidance" / "files"
+TEXT_SUFFIXES = {".md", ".txt", ".yaml", ".yml", ".toml", ".json", ".csv"}  # images stay on GitHub
 
 
 def source_files() -> dict[str, Path]:
@@ -26,7 +27,7 @@ def source_files() -> dict[str, Path]:
         files = [p] if p.is_file() else sorted(f for f in p.rglob("*") if f.is_file())
         for f in files:
             rel = f.relative_to(ROOT).as_posix()
-            if not any(part.startswith(".") for part in rel.split("/")):
+            if f.suffix.lower() in TEXT_SUFFIXES and not any(part.startswith(".") for part in rel.split("/")):
                 out[rel] = f
     return out
 
