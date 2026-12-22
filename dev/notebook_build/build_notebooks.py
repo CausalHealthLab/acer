@@ -337,8 +337,8 @@ def nb03():
     b.code('from acer.pipeline import run_stage\n\nrun_stage(ctx, "03")\nd3 = ctx.stage_dir("03")\n'
            'avail = pd.read_csv(d3 / "availability.csv").set_index("variable")\navail')
     b.comm("availability_table")
-    b.md("The availability matrix as a figure. This is the crux of the example: four fields are recorded at only "
-         "two sites, and the weight-change mediator at only one.")
+    b.md("The availability matrix as a figure. This is the crux of the example: four of the seven confounders "
+         "are recorded at only two sites, and the weight-change mediator at only one.")
     b.code('fig, ax = plt.subplots(figsize=(4.5, 4.2))\n'
            'ax.imshow(avail.to_numpy(dtype=float), cmap="Blues", vmin=0, vmax=1.3, aspect="auto")\n'
            'ax.set_xticks(range(avail.shape[1])); ax.set_xticklabels(avail.columns)\n'
@@ -683,12 +683,13 @@ def nb06():
          "decides. If none does, the claim is also tested on the multiply imputed data (`mi_test_p`): evidence "
          "that borrows relationships across sites and is only as good as the imputation model.\n\nA clinical lead "
          "fills the `decision` and `reason` columns. Here the demo rule decides: accept an *addition* found in at "
-         "least 80% of subsamples when either test rejects the expert's separation; reject everything else.")
+         "least 80% of subsamples when either test rejects the expert's separation; reject everything else. A "
+         "possible hidden cause (`add_latent`) is therefore always rejected here; in a real study a clinician judges it.")
     b.code('from acer.pipeline import demo_decide_edits\n\ndemo_decide_edits(ctx)\n'
            'edits = pd.read_csv(d6 / "proposed_edits.csv")\n'
            'edits[["action", "from", "to", "freq", "sepset_testable", "mi_test_p", "priority", "decision"]]')
     b.comm("edits")
-    b.code('for r in edits.itertuples():\n    print(f"{r.action} {getattr(r, \'_2\')} → {r.to}:\\n   {r.evidence}\\n")')
+    b.code('for r in edits.itertuples():\n    print(f"{r.action} {getattr(r, \'_2\')} {\'↔\' if r.action == \'add_latent\' else \'→\'} {r.to}:\\n   {r.evidence}\\n")')
     b.comm("evidence")
     b.md("## Cross-checks with other libraries (exploratory)\n\nGES (causal-learn, score-based), NOTEARS (gcastle, "
          "continuous optimisation) and DirectLiNGAM (lingam, non-Gaussian) run on one imputed stacked dataset, so "

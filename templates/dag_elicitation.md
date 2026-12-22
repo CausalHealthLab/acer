@@ -45,4 +45,4 @@ List arrows between the variables in section 2 (e.g. age → CKD).
 | 3 post-treatment | |
 | 4 outcome | |
 
-Encode the result in `expert_dag.json` (see `examples/synthetic_multisite/expert_dag.json`).
+Encode the result in `expert_dag.json` (start from `templates/expert_dag.json`), then run `acer dag validate expert_dag.json`.

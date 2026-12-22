@@ -26,7 +26,11 @@ the randomised trial you would run if you could (target trial emulation).
    ENCEPP/EU PAS).
 
 ## Outputs
-- `question.yaml` (filled template)
+Written by `acer`:
+- `estimand.json`, and `question.yaml` (a copy of the file set in `question.file`)
+
+Prepared by the team, with the agent drafting:
+- the question file itself, from `templates/causal_question.yaml`
 - `literature_summary.md` (known confounders, prior effect estimates, known
   effect modifiers; each claim cited)
 
@@ -42,6 +46,8 @@ the randomised trial you would run if you could (target trial emulation).
 - Draft two or three candidate estimands with trade-offs; let the PI choose.
 - Literature: extract confounders and effect modifiers into a table you can
   reuse in stage 05.
+- The engine estimates ATE or ATT. If the PI chooses an ATC, a hazard ratio or a
+  per-protocol contrast, say that it needs separate code, planned in the SAP.
 
 ## Pitfalls
 - "Effect of obesity" style exposures with no well-defined intervention.

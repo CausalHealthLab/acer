@@ -63,9 +63,16 @@ def main(argv=None) -> int:
             elif a.action == "show":
                 print(guidance.read(a.target or "AGENTS.md"))
             else:
-                written = guidance.copy_to(a.target or ".", overwrite=a.overwrite)
-                print(f"Wrote {len(written)} guidance files to {a.target or '.'}. "
+                dest = a.target or "."
+                written = {p.relative_to(dest).as_posix() for p in guidance.copy_to(dest, overwrite=a.overwrite)}
+                kept = [n for n in guidance.list_files() if n not in written]
+                print(f"Wrote {len(written)} guidance files to {dest}. "
                       "AI agents: read AGENTS.md first (Claude Code also reads CLAUDE.md).")
+                if kept:
+                    print(f"Kept {len(kept)} existing files (use --overwrite to replace them): {', '.join(kept)}")
+                if {"AGENTS.md", "CLAUDE.md"} & set(kept):
+                    print("If your AGENTS.md or CLAUDE.md is not ACER's, add a line telling your agent to run "
+                          "`acer guide show AGENTS.md` and follow it.")
             return 0
         if a.cmd == "dag":
             dag = CausalDAG.from_json(a.path)

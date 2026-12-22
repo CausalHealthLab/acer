@@ -1,0 +1,22 @@
+{
+  "name": "TEMPLATE expert DAG (stage 05). Replace every node, edge and rationale with your own.",
+  "treatment": "treatment",
+  "outcome": "outcome",
+  "nodes": [
+    {"name": "age", "tier": 0, "role": "confounder"},
+    {"name": "severity", "tier": 1, "role": "confounder"},
+    {"name": "frailty", "tier": 1, "role": "confounder", "latent": true},
+    {"name": "treatment", "tier": 2, "role": "treatment"},
+    {"name": "outcome", "tier": 4, "role": "outcome"}
+  ],
+  "edges": [
+    {"from": "age", "to": "severity", "rationale": "TBD: citation or named expert"},
+    {"from": "age", "to": "treatment", "rationale": "TBD: citation or named expert"},
+    {"from": "age", "to": "outcome", "rationale": "TBD: citation or named expert"},
+    {"from": "frailty", "to": "severity", "rationale": "TBD: unmeasured; judgement"},
+    {"from": "frailty", "to": "outcome", "rationale": "TBD: unmeasured; judgement"},
+    {"from": "severity", "to": "treatment", "rationale": "TBD: citation or named expert"},
+    {"from": "severity", "to": "outcome", "rationale": "TBD: citation or named expert"},
+    {"from": "treatment", "to": "outcome", "rationale": "TBD: the effect under study"}
+  ]
+}

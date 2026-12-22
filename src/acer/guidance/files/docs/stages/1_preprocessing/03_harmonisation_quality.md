@@ -15,6 +15,8 @@ meanings, and measure data quality before any modelling.
    mediator, effect modifier, instrument, negative control, auxiliary) and its
    **temporal tier** (0 = fixed at birth, 1 = baseline, 2 = treatment,
    3 = post-treatment, 4 = outcome). Tiers feed discovery background knowledge.
+   Give role `confounder` to every variable that may enter the adjustment set,
+   including causes of the outcome only: other roles are not imputed.
 2. **Map** each site's columns to dictionary names: rename, recode categories,
    convert units (e.g. mmol/L ↔ mg/dL), derive variables from code lists.
    Store code lists under version control.
@@ -25,9 +27,13 @@ meanings, and measure data quality before any modelling.
    complete-case vs multiple imputation; record in the SAP.
 
 ## Outputs
-- `harmonised/<site>.csv` (or parquet)
-- `qc_report.md`, `qc_summary.csv`
-- `mapping_log.md`
+Written by `acer`:
+- `harmonised/<site>.csv` (patient-level: stays in the trusted environment)
+- `qc_summary.csv`, `availability.csv` (which site records which field),
+  `between_site_smd.csv`, `mapping_log.md`
+
+Prepared by the team, with the agent drafting:
+- the mappings in `project.yaml` and the version-controlled code lists
 
 ## Gate 03 (human: data stewards)
 - [ ] No variable needed for P, I, C, O or adjustment has > `qc.max_missing`

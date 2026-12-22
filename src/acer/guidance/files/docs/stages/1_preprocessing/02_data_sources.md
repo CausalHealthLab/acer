@@ -21,10 +21,17 @@ answer the stage 01 question.
    comparator, outcome and key confounders? Mark each as yes / proxy / no.
 4. **Decide the multi-site mode**: federated (aggregates only), pooled
    (row-level centralised), or hybrid. This decides which stage 08 pooling
-   options are available.
+   options are available. In `project.yaml` this is `governance.pooling`:
+   `row_level` or `aggregates`. The built-in stage 08 needs `row_level`; with
+   `aggregates`, estimate inside each site and combine the results (see
+   `docs/reference.md`, Limits to know about).
 
 ## Outputs
-- `data_source_cards/<site>.md`
+Written by `acer`:
+- `site_inventory.csv` (row counts, column names and declared unavailable fields)
+
+Prepared by the team, with the agent drafting:
+- `data_source_cards/<site>.md`, linked from `sites[].card`
 - `approvals_register.md`
 - `fitness_matrix.csv` (rows: sites; columns: P, I, C, O, each confounder)
 

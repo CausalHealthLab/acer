@@ -2,7 +2,7 @@
 
 ACER is a scaffold for running **causal discovery and causal inference across
 multiple healthcare datasets**, carried out jointly by human researchers and an
-AI agent. It turns a causal question ("what is the effect of treatment A on
+AI agent. Its documentation is written for both. It turns a causal question ("what is the effect of treatment A on
 outcome Y in population P?") into an auditable, stage-gated workflow that ends
 in a treatment-effect estimate, its sensitivity analyses, and a reproducible
 report. The workflow has three phases: data pre-processing, causal discovery to
@@ -13,7 +13,7 @@ The scaffold has three layers:
 
 | Layer | Where | What it is for |
 |---|---|---|
-| **Protocol** | `docs/`, `templates/` | The ten stages, what each one needs, produces, and how it is signed off. Human-readable, method-neutral. |
+| **Protocol** | `docs/`, `templates/` | How discovery and inference are structured, the ten stages, what each one needs and produces, and how it is signed off. Written for people and AI agents. |
 | **Agent playbook** | `AGENTS.md` | Rules the AI agent follows: what it may do alone, what needs a human gate, how it records decisions. |
 | **Engine** | `src/acer/` (Python) | Working code for each stage: harmonisation, cohort building, DAG tools, discovery (causal-learn FCI over overlapping sites, multi-site consensus), identification, estimation (g-computation, IPW, AIPW with cross-fitting), meta-analysis, sensitivity analyses, reporting. |
 
@@ -42,7 +42,7 @@ PyTorch makes the download large. For the smaller CPU-only build, install it fir
 `pip install torch --index-url https://download.pytorch.org/whl/cpu`, then install ACER.
 
 The protocol (`docs/` and `templates/`, including the blank study configuration) ships
-with the package as well as the repository (see Guidance for AI agents below). The
+with the package as well as the repository (see Guidance for people and AI agents below). The
 synthetic example and the notebooks are only in the
 [GitHub repository](https://github.com/CausalHealthLab/acer), so clone it to run the quick start.
 
@@ -60,6 +60,10 @@ Every stage writes its artefacts to `runs/<run_id>/<stage>/` with a
 `manifest.json`, and every stage ends at a **gate** (`templates/gate_signoff.md`).
 Gates marked *human* must be signed by a named person before the agent may
 start the next stage. See `docs/00_overview.md`.
+
+[Structuring causal discovery and causal inference](https://github.com/CausalHealthLab/acer/blob/main/docs/causal_workflow.md)
+explains how the phases depend on each other, step by step: how to read each discovery
+result, how the DAG becomes an adjustment set, when to go back a stage and when to stop.
 
 ### Where to find each stage
 
@@ -128,7 +132,7 @@ ACER can be used in two ways.
 
 **As a general guide.** The stage guides (`docs/stages/`), the fill-in templates (`templates/`) and the worked-example notebooks describe what each stage needs, produces and must have signed off. A team can follow them by hand, with its own code and tools, without installing anything.
 
-**Automated with the `acer` command.** Copy `templates/project.yaml` and `templates/variables.yaml` into a `config/` folder and fill them in, using the stage 01 to 03 templates. `project.yaml` describes the study (question, sites, governance, cohort, DAG, methods and which gates need a human), and `variables.yaml` is the harmonised variable dictionary. `examples/synthetic_multisite/project.yaml` is a filled-in, runnable example. The `acer` command then runs the stages from these files and records every artefact and sign-off. `acer run --config config/project.yaml` runs the stages in order and stops at each human gate, or run one stage at a time:
+**Automated with the `acer` command.** Run `acer guide copy .` to get the templates, copy `templates/project.yaml`, `templates/variables.yaml` and `templates/expert_dag.json` into a `config/` folder and fill them in, using the other templates to help. The [reference](https://github.com/CausalHealthLab/acer/blob/main/docs/reference.md) has the exact commands and explains every setting. `project.yaml` describes the study (question, sites, governance, cohort, DAG, methods and which gates need a human), and `variables.yaml` is the harmonised variable dictionary. `examples/synthetic_multisite/project.yaml` in the GitHub repository is a filled-in, runnable example. The `acer` command then runs the stages from these files and records every artefact and sign-off. `acer run --config config/project.yaml` runs the stages in order and stops at each human gate, or run one stage at a time:
 
 ```bash
 acer status  --config config/project.yaml
@@ -168,21 +172,34 @@ so no single site can answer the question. On the default seed:
 The design is in `docs/background/overlapping_sites_design.md`, and worked examples of
 every stage are in `notebooks/`.
 
-## Guidance for AI agents
+## Guidance for people and AI agents
 
-ACER is designed to be run by researchers working with an AI agent. The rules the agent
-follows ship with the package as well as the repository, so they are available however
-ACER is installed:
+ACER is designed to be run by researchers working with an AI agent, and both use the same
+documents. They ship with the package as well as the repository, so they are available
+however ACER is installed.
+
+| Read | For | Researcher | AI agent |
+|---|---|---|---|
+| `docs/00_overview.md` | Roles, stages, gates | 1st | 2nd |
+| `docs/causal_workflow.md` | How causal discovery and causal inference are structured | 2nd | 3rd |
+| `AGENTS.md` | What the agent may do alone, and when it must stop | 3rd | **1st** |
+| `docs/stages/` | One guide per stage | At each stage | At each stage |
+| `docs/reference.md` | Commands, settings, files, Python functions | To look things up | To look things up |
+| `docs/background/` | Methods, study design, glossary | As needed | When choosing or explaining a method |
 
 ```bash
-acer guide list                               # AGENTS.md, CLAUDE.md, docs/ and templates/
-acer guide show AGENTS.md                     # the agent's operating rules
-acer guide show docs/notebook_guidelines.md   # how notebooks are written, edited and reviewed
+acer guide list                               # every guidance file
+acer guide show docs/causal_workflow.md       # print one
 acer guide copy .                             # copy them all into your project (existing files are kept)
 ```
 
 After `acer guide copy`, point your AI assistant at `AGENTS.md`. Claude Code reads
-`CLAUDE.md` automatically, which points to it. From Python, use `from acer import guidance`.
+`CLAUDE.md` automatically, which points to it. A first message could be:
+
+> Read AGENTS.md and docs/causal_workflow.md. Run `acer status`, tell me which stage we are
+> at, what is missing, and what you need me to decide. Do not sign any gate.
+
+From Python, use `from acer import guidance`.
 
 The originals are `AGENTS.md`, `CLAUDE.md`, `docs/` and `templates/` in the repository. After
 editing any of them, run `python dev/sync_guidance.py` to update the copies bundled in
@@ -193,10 +210,12 @@ the package; the test suite fails if they differ.
 ```
 AGENTS.md                 Agent operating rules (read first if you are the agent)
 docs/00_overview.md       Roles, gates, artefact contract
+docs/causal_workflow.md   How causal discovery and causal inference are structured
+docs/reference.md         Commands, configuration, files and Python functions
 docs/stages/<phase>/NN_*.md  One file per stage, grouped by phase: purpose, inputs, steps, outputs, gate, agent notes, pitfalls
 docs/background/          Background reading: methods guide (which method when), causal discovery and causal inference methods, overlapping-sites design, glossary
 docs/notebook_guidelines.md  How notebooks are written, edited and reviewed (read by the AI agent)
-templates/                Fill-in templates (question, data-source card, DAG elicitation, SAP, decision log, gate sign-off) and the blank study config (project.yaml, variables.yaml)
+templates/                Fill-in templates (question, data-source card, DAG elicitation, expert DAG, SAP, decision log, gate sign-off) and the blank study config (project.yaml, variables.yaml)
 src/acer/                 Python engine and CLI (src/acer/guidance/ bundles the guidance for PyPI)
 dev/sync_guidance.py      Copies AGENTS.md, CLAUDE.md, docs/ and templates/ into the package
 examples/synthetic_multisite/  Four-site simulated EHR data, overlapping fields, known effect

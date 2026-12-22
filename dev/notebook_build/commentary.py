@@ -199,7 +199,8 @@ C[P+"valid"] = ("Adding the instrument keeps the set valid (though less efficien
     "invalid because it blocks part of the effect, and an empty set is invalid because of confounding.")
 C[P+"implied"] = ("The DAG implies 41 conditional independencies. Fourteen cannot be tested at any site because no site "
     "records all the variables involved. Among them are the four claims that the outcome is independent of BMI, "
-    "HbA1c, prescriber preference and sex given its parents, which need six variables recorded together.")
+    "HbA1c, prescriber preference and sex given its parents, which need eight variables recorded together "
+    "(the outcome, the other variable and the outcome's six parents).")
 C[P+"gate"] = ("Three of the four gate-05 criteria pass. The fourth, a linked and frozen statistical analysis plan, "
     "fails because the demo has none, so the recommendation is *revise*. The demo signs it off anyway; a real study "
     "could not.")
@@ -236,37 +237,46 @@ C[P+"stability"] = ("Only one edge is kept in fewer than 100% of subsamples: smo
     "Share of 20 federated subsamples (each site sharing the correlation matrix of a random 80% of its patients) in "
     "which combined FCI placed an edge between each pair, split by the orientation found. Dotted line: the 0.6 "
     "threshold for keeping an edge."))
-C[P+"verdicts"] = ("Nineteen edges agree with the expert DAG, one is found only in the data, and two are untestable.")
+C[P+"verdicts"] = ("Seventeen edges agree with the expert DAG, one is found only in the data, two are possible hidden "
+    "causes, and two are untestable.")
 C[P+"disagree"] = ("The data-only edge is BMI → outcome, found in 100% of subsamples. Its separating set in the expert "
     "DAG (age, smoking, eGFR, CVD history, treatment) is never recorded together with BMI and the outcome "
     "(`sepset_testable` False). So the federated test cannot judge the expert's claim directly. The two untestable "
-    "pairs are recorded together at 0 sites.")
+    "pairs are recorded together at 0 sites. BMI–HbA1c and CVD history–smoking are marked `<->` in every "
+    "subsample, suggesting a hidden common cause, although the expert DAG draws an arrow for each. Each of these pairs is "
+    "recorded together at only one site, and missed weak associations can produce the same mark.")
 C[P+"ci"] = ("Of the 20 implied independencies among the discovery variables, 17 are testable, and none is rejected "
     "after Holm correction (smallest corrected p = 0.16126). These tests cannot detect the omitted BMI edge: the "
     "independence it would contradict is one of the untestable ones.")
-C[P+"edits"] = ("One edit is proposed: add BMI → outcome, high priority because it touches the outcome. On the imputed "
-    "data the expert's separation is rejected (`mi_test_p` = 1.238924 × 10⁻⁵⁶), and the demo rule accepts the edit.")
-C[P+"evidence"] = ("The evidence text says plainly that no site can test the separation directly, and that the "
-    "rejection is model-based: it assumes relationships transport across sites. A reviewer should weigh it as such.")
+C[P+"edits"] = ("Three edits are proposed. One is to add BMI → outcome, high priority because it touches the outcome. On the imputed "
+    "data the expert's separation is rejected (`mi_test_p` = 1.238924 × 10⁻⁵⁶), and the demo rule accepts the edit. The other two "
+    "(`add_latent`) ask whether BMI–HbA1c and CVD history–smoking share an unmeasured cause. The demo rule rejects "
+    "both. That is right here: the synthetic data contain both arrows and no hidden cause.")
+C[P+"evidence"] = ("For BMI → outcome, the evidence text says plainly that no site can test the separation directly, and that the "
+    "rejection is model-based: it assumes relationships transport across sites. For the two possible hidden causes it "
+    "warns that missed weak associations can also produce the `<->` mark, so a clinician has to judge them. A reviewer "
+    "should weigh the evidence accordingly.")
 C[P+"crosschecks"] = ("GES and DirectLiNGAM largely agree with FCI (Jaccard 0.826 and 0.792). Neither keeps the two "
     "untestable pairs or prescriber preference → treatment. Both add BMI–CVD history, which may reflect the imputation "
     "model. NOTEARS finds only 3 edges (Jaccard 0.136) and is not informative here. These cross-checks are exploratory "
     "and do not feed into the decision.")
 C[P+"score"] = ("Against the true graph, the combined discovery finds all 20 true edges (recall 1.00), and its only 2 "
-    "extra edges are the 2 untestable pairs (precision 0.91). All 18 directed edges point the right way.")
+    "extra edges are the 2 untestable pairs (precision 0.91). All 18 directed edges point the right way. The "
+    "other two true edges, BMI–HbA1c and CVD history–smoking, are found but marked `<->` (a possible hidden common "
+    "cause), although in the simulation one variable directly causes the other.")
 C[P+"working"] = ("The dashed edge, BMI → heart failure, is the one discovery added. It opens a new back-door path "
     "through BMI, so BMI must now be adjusted for." + fig(
     "Working causal diagram after discovery.",
     "Expert causal diagram with the edge accepted at gate 06 shown dashed (BMI → heart-failure hospitalisation). The "
     "edge was found in all 20 federated subsamples. No site records the variables needed to test it directly; it was "
     "accepted on a test using multiply imputed data."))
-C[P+"gate"] = ("Both gate-06 criteria pass. The request highlights the high-priority BMI edit and the two untestable "
-    "pairs, and asks a human to fill the decision column before stage 07.")
+C[P+"gate"] = ("Both gate-06 criteria pass. The request highlights the high-priority BMI edit, the two possible hidden causes and the two "
+    "untestable pairs, and asks a human to fill the decision column before stage 07.")
 C[P+"conclusion"] = """**Aim 1.** Each site shared only a correlation matrix over 7 or 8 variables. Two variable pairs are recorded together nowhere, so they are untestable.
 
 **Aim 2.** Combined FCI over the union of variables found 22 edges, 21 of them in every federated subsample. Single sites found 11 to 14.
 
-**Aim 3.** Nineteen edges agree with the expert DAG. Discovery found the BMI → heart-failure edge the experts omitted, in 100% of subsamples, and it was accepted on model-based evidence from the imputed data (p = 1.2 × 10⁻⁵⁶). Against the truth, all 20 true edges were found, all orientations were correct, and the only false edges were the 2 untestable pairs.
+**Aim 3.** Seventeen edges agree with the expert DAG, and two that the experts drew as arrows are flagged as possible hidden causes. Discovery found the BMI → heart-failure edge the experts omitted, in 100% of subsamples, and it was accepted on model-based evidence from the imputed data (p = 1.2 × 10⁻⁵⁶). Against the truth, all 20 true edges were found, all orientations were correct, and the only false edges were the 2 untestable pairs.
 
 **Limitations.** The decisive evidence for the BMI edge relies on imputation and therefore on transportability. Untestable pairs are kept by FCI and must be judged from background knowledge; here both are false. FCI assumes linear Gaussian relationships for the Fisher-z test. The demo rule stands in for the clinical judgement a real gate needs."""
 
@@ -281,7 +291,7 @@ C["06b_ion_iod:toy_pags"] = ("PAG 3 is the true structure: X o-> Z <-o Y with Z 
     "(PAGs 1, 4 and 5), or X and Y each linked to Z without a collider (PAG 2). Only a site recording X and Y together "
     "could tell these apart.")
 C["06b_ion_iod:recorded"] = ("Every site records age, sex, treatment (`sglt2i`) and outcome (`hf_hosp_2y`), plus three "
-    "or four of the other six fields. No field outside the core four is recorded at more than two sites.")
+    "or four of the other six fields. Of those six, BMI is recorded at three sites and each of the others at two.")
 C["06b_ion_iod:ideal_run"] = ("With exact correlations, 12 of the links that remain after pooling the separations are "
     "in Rem. IOD checks 843,590 candidates, of which 420,524 convert to valid MAGs, and returns 1,445 PAGs that "
     "reproduce every site exactly (0 mismatches). The true graph also has 0 site mismatches, which confirms that the "
@@ -352,7 +362,7 @@ C["06b_ion_iod:conclusion"] = """**Aim 1.** When two variables are never recorde
 P = "07_identification:"
 C[P+"ident"] = ("With the BMI edge added, the optimal (and only minimal) adjustment set is age, BMI, CVD history, eGFR "
     "and smoking. The expert DAG's set is no longer valid. DoWhy independently finds the same set. No site records "
-    "all five: each site records two to four of them.")
+    "all five: each site records three or four of them.")
 C[P+"paths"] = ("Under the working DAG the expert set leaves three non-causal paths open, all through BMI. One goes "
     "through the latent frailty node and opens because CVD history, a collider on that path, is adjusted for. The "
     "working set closes all of them.")
@@ -464,8 +474,9 @@ C[P+"report"] = ("The report opens with a DEMO banner and the main result: −0.
     "estimation and sensitivity sections, drawn from the stage artefacts.")
 C[P+"package"] = ("The package has 75 files and none of them is row-level. Discovery (18 files) and sensitivity (11) "
     "contribute the most.")
-C[P+"manifest"] = ("The stage 08 manifest records the config hash, the code version (git commit `7ba2b5b`), the hash "
-    "of its input (`identification.json`) and the hashes of its four outputs.")
+C[P+"manifest"] = ("The stage 08 manifest records the config hash, the code version (the short git "
+    "commit shown as `code_version`), the hash of its input (`identification.json`) and the hashes of its four outputs. "
+    "The commit identifies committed code only: edits not yet committed when the stage ran are not recorded.")
 C[P+"status"] = ("Gates 01 to 09 are demo-approved, and gate 10 is awaiting sign-off: release needs a human.")
 C[P+"log"] = ("The log has 21 entries: each stage run and demo approval, the imputation decision at stage 04, and the "
     "DAG edit applied at stage 07 with its reason.")
@@ -484,15 +495,15 @@ C["06a_federated_fci:conclusion"] = """**Aim 1.** Each site shared only its samp
 
 **Aim 2.** FCI at single sites found 11 to 14 links. Combined over all four sites it found 22, including BMI → heart-failure admission, which no single site could separate from its confounders. Across 20 federated subsamples, 21 of the 22 links appeared every time and the other (smoking → outcome) in 0.7 of them, above the 0.6 threshold.
 
-**Aim 3.** All 20 true links were found (recall 1.00), and all 18 links given a direction point the right way. The only 2 extra links are the 2 untestable pairs (precision 0.91).
+**Aim 3.** All 20 true links were found (recall 1.00), and all 18 links given a direction point the right way. The other two true links (BMI–HbA1c and CVD history–smoking) are marked `<->`, a possible hidden common cause, although the simulation has none. The only 2 extra links are the 2 untestable pairs (precision 0.91).
 
 **Limitations.** The federated Fisher-z test assumes linear, Gaussian relationships. Untestable pairs are kept by FCI and must be judged from background knowledge; here both are false. These results hold for simulated data in which the causal mechanisms are the same at every site."""
 C["06c_expert_comparison:run"] = "Stage 06 kept 22 links: every pair that was linked in any federated subsample appeared in at least 60% of them."
-C["06c_expert_comparison:conclusion"] = """**Aim 1.** Nineteen of the learned links agree with the expert DAG, one (BMI → heart-failure admission) is found only in the data, and two are pairs that no site records together.
+C["06c_expert_comparison:conclusion"] = """**Aim 1.** Seventeen of the learned links agree with the expert DAG, two are flagged as possible hidden causes (BMI with HbA1c, and smoking with CVD history), one (BMI → heart-failure admission) is found only in the data, and two are pairs that no site records together.
 
 **Aim 2.** Of the 20 independencies the expert DAG implies among the discovery variables, 17 can be tested at some site and none is rejected after Holm correction (smallest corrected p 0.16126). These tests cannot detect the omitted BMI link, because the independence it would contradict cannot be tested at any single site. On the multiply imputed data, the experts' claim that BMI and heart-failure admission are separated is rejected (p 1.2 × 10⁻⁵⁶).
 
-**Aim 3.** One edit was proposed, adding BMI → heart-failure admission, and the demo rule accepted it, giving the working DAG used in phase 3. GES and DirectLiNGAM largely agree with FCI (Jaccard 0.826 and 0.792); NOTEARS found only 3 links and is not informative here.
+**Aim 3.** Three edits were proposed. The demo rule accepted adding BMI → heart-failure admission and rejected the two possible hidden causes, giving the working DAG used in phase 3. GES and DirectLiNGAM largely agree with FCI (Jaccard 0.826 and 0.792); NOTEARS found only 3 links and is not informative here.
 
 **Limitations.** The decisive evidence for the BMI link relies on imputation, and therefore on the assumption that relationships are the same at every site. The demo rule stands in for the clinical judgement a real gate needs. The cross-checks run on one imputed dataset and are exploratory."""
 

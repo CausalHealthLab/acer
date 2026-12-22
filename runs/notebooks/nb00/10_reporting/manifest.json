@@ -1,16 +1,19 @@
 {
   "stage": "10_reporting",
   "run_id": "nb00",
-  "started": "2026-12-19T20:58:00+00:00",
-  "finished": "2026-12-19T20:58:00+00:00",
+  "execution_id": "de0ffcf33e824867885c83965d574fe4",
+  "started": "2026-12-22T08:08:47+00:00",
+  "finished": "2026-12-22T08:08:47+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "e69e0e3583d4aedd",
-  "code_version": "7ba2b5b",
+  "stage_config_hash": "b9381407b74082d8",
+  "previous_manifest": "953fccea4f6afc06",
+  "code_version": "3d41e03",
   "inputs": {},
   "outputs": {
-    "gate_request.md": "3b8f3b2d73095e9a",
-    "report.md": "dfb1160aeaf2f312",
-    "results_package.zip": "d0e3f618a2c86c26"
+    "gate_request.md": "26a1481fcabe49c9",
+    "report.md": "de2f4d310c8074bf",
+    "results_package.zip": "7962ffe60d80dbf2"
   },
   "auto_gate_passed": true
 }

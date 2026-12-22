@@ -1,6 +1,6 @@
 # Gate 03 request: 03_harmonisation_quality
 
-**Run:** nb03 | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:57:25+00:00
+**Run:** nb03 | **Prepared by:** ACER agent | **Time:** 2026-12-22T08:08:51+00:00
 
 ## What was done
 - Harmonised 4 sites to the variable dictionary; ran QC; built the field-availability matrix.

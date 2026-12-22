@@ -2,6 +2,7 @@
 # type: id | continuous | binary | count | categorical | date
 # role: treatment | outcome | confounder | mediator | instrument | effect_modifier |
 #       negative_control_outcome | negative_control_exposure | auxiliary | id
+# Give role `confounder` to every variable that may enter the adjustment set: other roles are not imputed.
 # tier: 0 fixed (age, sex) | 1 baseline | 2 treatment | 3 post-treatment | 4 outcome
 # Optional: unit, range [lo, hi], levels {code: label}, code_list (path), source_omop_concept_ids
 variables:

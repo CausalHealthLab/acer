@@ -1,6 +1,6 @@
 # Gate 04 request: 04_cohort
 
-**Run:** nb00 | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:57:34+00:00
+**Run:** nb00 | **Prepared by:** ACER agent | **Time:** 2026-12-22T08:08:24+00:00
 
 ## What was done
 - Applied eligibility and missing-data rules; built flow and Table 1; multiply imputed fields that sites do not record.

@@ -29,7 +29,7 @@ fci_overlap`) is federated: only aggregates leave a site. See
    shares the correlation matrix of a random subsample); report edge and
    orientation frequencies (`edge_stability.csv`, `consensus_edges.csv`).
 5. **Compare with the expert DAG**: agree, data only, expert only, orientation
-   conflict, untestable. For a data-only edge, find the set the expert DAG says
+   conflict, possible hidden cause (`<->`), untestable. For a data-only edge, find the set the expert DAG says
    separates the pair. If some site records it, the federated test decides. If
    none does, the separation is also tested on the multiply imputed stacked
    data (`mi_test_p`). That evidence is model-based and rests on the
@@ -45,8 +45,8 @@ consensus, which is valid only when every site records every discovery variable.
 
 ## Outputs
 - `site_summaries.json`, `coverage.csv`, `graphs/<site>.json`, `graph_combined.json`, `graph_consensus.json`, `cross_checks.csv`
-- `edge_stability.csv`
-- `dag_comparison.md`, `ci_tests.csv`, `proposed_edits.csv`
+- `edge_stability.csv`, `consensus_edges.csv`
+- `dag_comparison.csv`, `dag_comparison.md`, `ci_tests.csv`, `proposed_edits.csv`
 - After the gate, stage 07 builds `working_dag.json` (expert DAG plus the
   accepted edits) from the `decision` column of `proposed_edits.csv`
 
@@ -55,6 +55,14 @@ consensus, which is valid only when every site records every discovery variable.
 - [ ] Accepted edits keep the DAG acyclic and respect tiers (checked again in stage 07).
 
 ## Agent notes
+- Interpret each result with the table in `docs/causal_workflow.md` (A5).
+- Never fill in `decision`, `decided_by` or `reason` in `proposed_edits.csv`. A
+  person does. Give them the evidence and the effect on the adjustment set.
+- Rerunning this stage replaces `proposed_edits.csv` and any decisions in it. Ask
+  the person to keep a copy first, and to decide again on the new file.
+- Present every `add_latent` edit as a question, not a finding: `<->` suggests an
+  unmeasured common cause, but missed weak associations can produce it too. Say
+  what the hidden cause might be, and whether accepting it leaves the effect identified.
 - Report edge frequencies, not just a single graph.
 - An edge found at one site only is a hypothesis about that site
   (coding, population, or practice differences), not a general finding.

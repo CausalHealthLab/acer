@@ -27,7 +27,7 @@ plain_language.SPEC["06a_federated_fci"] = dict(
 plain_language.SPEC["06c_expert_comparison"] = dict(
     fit="This notebook is stage 06c, the end of phase 2 (causal discovery). " + FIT06 + " The diagram agreed here "
         "(the working DAG) is what phase 3 (causal inference) uses to decide what to adjust for.",
-    terms=["dag", "disc", "ci_test", "untest", "imp"],
+    terms=["dag", "disc", "ci_test", "hidden", "untest", "imp"],
     aims=["Compare the links learned from the data with the experts' diagram from stage 05.",
           "Test what the experts' diagram predicts about the data, where any hospital (or the imputed data) can test it.",
           "Propose changes for a clinician to accept or reject, check the result against other discovery methods, and draw the working diagram."])

@@ -28,12 +28,26 @@ try to break the estimate with tests whose answer is known.
     population's covariate distribution.
 
 ## Outputs
-- `sensitivity.csv`, `refuters.csv`, `loso.csv`
-- `sensitivity.md`
+Written by `acer`:
+- `e_values.csv`, `negative_controls.csv`, `refuters.csv`
+- `alternative_adjustment.csv`, `own_variables_only.csv`,
+  `imputation_sensitivity.csv`, `loso.csv`
+- `dowhy_refuters.csv` (if `sensitivity.dowhy_refuters` is true)
+
+Prepared by the team, with the agent drafting:
+- any other analysis named in the SAP (for example sensemakr or leaving each
+  main confounder out), labelled as run outside the engine
 
 ## Gate 09 (human: methodologist)
 - [ ] All SAP-listed sensitivity analyses ran.
 - [ ] Any failed refuter is explained in the report.
+
+## Agent notes
+- Tie each check to a weakness found earlier: a disputed edge, an untestable pair,
+  poor overlap or heavy imputation. Say what the result means for that weakness.
+- Report every failed check. Do not adjust settings until it passes.
+- Passing does not prove the DAG is right. Say so.
+- List SAP analyses that have not been run. The engine does not check this.
 
 ## Pitfalls
 - Reporting only the analyses that agree.

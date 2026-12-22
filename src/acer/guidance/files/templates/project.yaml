@@ -1,6 +1,7 @@
 # ACER study configuration TEMPLATE. Copy, then replace every TBD.
-# See examples/synthetic_multisite/project.yaml for a filled-in, runnable version.
-# Paths are relative to the directory you run `acer` from (the repo root).
+# Every key is explained in docs/reference.md. A filled-in, runnable version is
+# examples/synthetic_multisite/project.yaml in the GitHub repository.
+# Paths are relative to the directory you run `acer` from (your project folder).
 project:
   name: "TBD"
   run_id: main
@@ -47,7 +48,7 @@ cohort:
     site_effects: false
 
 dag:
-  expert: TBD_expert_dag.json      # see examples/synthetic_multisite/expert_dag.json for the format
+  expert: TBD_expert_dag.json      # start from templates/expert_dag.json
 
 discovery:
   method: fci_overlap             # fci_overlap (causal-learn FCI, federated) | pc (only if every site records every variable)

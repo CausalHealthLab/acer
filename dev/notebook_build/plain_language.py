@@ -42,6 +42,7 @@ T = {
     "corr": "**Correlation matrix:** a table of how strongly each pair of variables rises and falls together. It contains no individual patient's data, so hospitals can share it.",
     "fci": "**FCI (Fast Causal Inference):** a causal discovery method that allows for unmeasured common causes. Its result, a partial ancestral graph (PAG), marks which ends of each link are certain.",
     "fed": "**Federated analysis:** each hospital computes summaries on its own data and shares only those summaries; patient records never leave the hospital.",
+    "hidden": "**Possible hidden cause (↔):** a link whose pattern suggests that something unrecorded affects both variables, rather than one causing the other. Weak associations that the tests miss can give the same pattern, so a clinician has to judge it.",
     "untest": "**Untestable pair:** two variables that no hospital records together, so no data can say whether they are directly linked.",
     "iod": "**IOD (Integration of Overlapping Datasets):** a method that returns every causal graph consistent with what each hospital saw on its own, rather than a single best graph.",
     "coll": "**Collider:** a variable that two arrows point into (A → C ← B). Adjusting for a collider opens a path between A and B instead of blocking it.",

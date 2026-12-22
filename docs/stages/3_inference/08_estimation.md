@@ -40,15 +40,29 @@ Estimate the effect specified in the SAP at each site and pooled across sites.
    horizon, not only hazard ratios.
 
 ## Outputs
-- `estimates_by_site.csv` (estimator × site, estimate, SE, CI, n)
-- `pooled.csv`, `balance.csv`
-- `estimation.md`
+Written by `acer`:
+- `estimates_by_site.csv` (estimator × site, estimate, SE, CI, FMI, n)
+- `pooled.json` (pooled and stacked estimates, I², τ²), `balance.csv`
+
+Prepared by the team, with the agent drafting:
+- results of the preferred methods, saved in this folder and labelled as run
+  outside the engine
+- one table comparing every method
 
 ## Gate 08 (human: PI)
 - [ ] Primary estimate matches the SAP specification exactly.
 - [ ] Balance achieved; positivity issues handled as planned.
 - [ ] Heterogeneity across sites reported and discussed.
 - [ ] At least two of the preferred methods run and compared, and any disagreement explained.
+
+## Agent notes
+- Check gate 07 is approved and `valid_under_working_dag` is `true` first.
+- Read balance, overlap and calibration before the effect, and report them first.
+- Use the same cohort, outcome and adjustment set for every method, and name each
+  method's estimand. An ATE and an ATT can differ without either being wrong.
+- "Primary estimator matches SAP/config" always passes in the gate request. Compare
+  the config with the SAP yourself.
+- If methods disagree, follow B4 in `docs/causal_workflow.md`.
 
 ## Pitfalls
 - Changing the estimator after seeing results (garden of forking paths).

@@ -1,6 +1,7 @@
 # Methods guide
 
-Short decision aids. Each row names a Python and an R implementation. "ACER"
+Short decision aids for choosing a method at each step. For the order of the steps, see
+[Structuring causal discovery and causal inference](../causal_workflow.md). Each row names a Python and an R implementation. "ACER"
 means a built-in implementation in `src/acer`.
 
 ## Causal discovery
@@ -25,7 +26,7 @@ against the expert DAG.
 
 | Situation | Approach | Python | R |
 |---|---|---|---|
-| All confounders measured | Back-door adjustment | ACER `identification`, `DoWhy` | `dagitty::adjustmentSets` |
+| All confounders measured | Back-door adjustment | ACER `graph.CausalDAG`, `DoWhy` | `dagitty::adjustmentSets` |
 | Unmeasured confounding, full mediator measured | Front-door | `DoWhy` | `dagitty`, `causaleffect` |
 | Valid instrument | IV (2SLS, LATE) | `linearmodels`, `DoubleML` | `ivreg`, `AER` |
 | Proxies of the confounder | Proximal causal inference | custom | `pci2s` |
@@ -74,7 +75,7 @@ combine the results by Rubin's rules, as for the built-in estimators.
 
 | Need | Estimator | Python | R |
 |---|---|---|---|
-| Default primary | AIPW, cross-fitted | ACER `estimation.aipw`, `DoubleML`, `EconML` | `AIPW`, `tmle`, `DoubleML` |
+| Default primary | AIPW, cross-fitted | ACER `estimation.estimators.aipw`, `DoubleML`, `EconML` | `AIPW`, `tmle`, `DoubleML` |
 | Sites miss some confounders | Multiple imputation across sites (chained equations), Rubin's rules, then AIPW per site and pooled | ACER `data.impute`, `estimation.mi` | `mice`, `micemd` |
 | Simple cross-check | g-computation | ACER | `stdReg2`, `marginaleffects` |
 | Weighting | IPW, overlap weights, entropy balancing | ACER IPW | `WeightIt`, `cobalt` |
@@ -96,7 +97,7 @@ combine the results by Rubin's rules, as for the built-in estimators.
 
 | Question | Tool | Python | R |
 |---|---|---|---|
-| How strong must unmeasured confounding be? | E-value | ACER `sensitivity.e_value` | `EValue` |
+| How strong must unmeasured confounding be? | E-value | ACER `sensitivity.e_value_rr` | `EValue` |
 | Same, linear models | Robustness value | `PySensemakr` | `sensemakr` |
 | Does the pipeline find effects that aren't there? | Placebo, negative controls | ACER, `DoWhy` refuters | custom |
 | Is one site driving the result? | Leave-one-site-out | ACER | `metafor::leave1out` |

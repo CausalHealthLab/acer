@@ -1,11 +1,14 @@
 {
   "stage": "09_sensitivity",
   "run_id": "nb09",
-  "started": "2026-12-19T20:58:12+00:00",
-  "finished": "2026-12-19T20:58:20+00:00",
+  "execution_id": "1f22605c7614414cb10e33ca56528494",
+  "started": "2026-12-22T08:15:33+00:00",
+  "finished": "2026-12-22T08:15:40+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "585200395c50e465",
-  "code_version": "7ba2b5b",
+  "stage_config_hash": "30832a5c911ea664",
+  "previous_manifest": "9a68a97eddc32c07",
+  "code_version": "3d41e03",
   "inputs": {
     "runs/notebooks/nb09/08_estimation/estimates_by_site.csv": "e4cfed8698e0ef62"
   },
@@ -13,7 +16,7 @@
     "alternative_adjustment.csv": "304e11a82fccfa5d",
     "dowhy_refuters.csv": "77e4fb3b01025ddf",
     "e_values.csv": "ab4c430cdf39ef68",
-    "gate_request.md": "2a9d82e780b9a28f",
+    "gate_request.md": "99ddf1193ed44f9a",
     "imputation_sensitivity.csv": "8b6e37248be29666",
     "loso.csv": "58ca4909e31f61b4",
     "negative_controls.csv": "649e051567ecdb44",

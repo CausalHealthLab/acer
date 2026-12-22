@@ -28,3 +28,19 @@ and another team can reproduce it.
 - [ ] Every number in the report traces to a manifest.
 - [ ] Limitations include each untested assumption.
 - [ ] Disclosure check passed.
+
+## Agent notes
+- Report in this order: result and uncertainty; estimand and population; the DAG
+  and how discovery changed it; adjustment set; agreement between methods; what
+  could not be tested; what would overturn the conclusion.
+- The engine leaves the limitations for you to complete. Draft them from the actual run:
+  name the untestable pairs, `<->` edges, imputed fields and failed checks.
+- Give the ACER version (`acer.__version__`); the manifest records only the git
+  commit of the folder the study was run from.
+- The results package leaves out the patient-level folders the engine creates. Check
+  it for anything saved elsewhere before a person releases it.
+
+## Pitfalls
+- Describing discovered edges as established causes.
+- Reporting only the pooled estimate when sites differ.
+- Leaving out analyses that were run but disagreed.

@@ -5,9 +5,11 @@ copied into a project:
 
 - `AGENTS.md`: the AI agent's operating rules (read first)
 - `CLAUDE.md`: pointer for Claude Code
-- `docs/`: protocol overview, one file per stage, methods guides and the notebook guidelines
-- `templates/`: fill-in templates (question, data-source card, DAG elicitation, analysis
-  plan, decision log, gate sign-off)
+- `docs/causal_workflow.md`: how causal discovery and causal inference are structured
+- `docs/reference.md`: commands, configuration, files and Python functions
+- `docs/`: also the protocol overview, one file per stage, methods guides and the notebook guidelines
+- `templates/`: fill-in templates (study config, variable dictionary, question, expert DAG,
+  data-source card, DAG elicitation, analysis plan, decision log, gate sign-off)
 
 From the command line use `acer guide list`, `acer guide show <file>` and
 `acer guide copy [folder]`. In Python use :func:`list_files`, :func:`read` and :func:`copy_to`.

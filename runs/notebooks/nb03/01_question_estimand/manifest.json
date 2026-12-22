@@ -1,15 +1,18 @@
 {
   "stage": "01_question_estimand",
   "run_id": "nb03",
-  "started": "2026-12-19T20:57:25+00:00",
-  "finished": "2026-12-19T20:57:25+00:00",
+  "execution_id": "2c48fa099b48466c998372b3d2a708a0",
+  "started": "2026-12-22T08:08:50+00:00",
+  "finished": "2026-12-22T08:08:50+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "be2fd63e72ea4bd9",
-  "code_version": "7ba2b5b",
+  "stage_config_hash": "a79c24817302c382",
+  "previous_manifest": null,
+  "code_version": "3d41e03",
   "inputs": {},
   "outputs": {
     "estimand.json": "50d6f90d069ac8af",
-    "gate_request.md": "55634bbd5d016aa2"
+    "gate_request.md": "f429fb47ed3be17c"
   },
   "auto_gate_passed": true
 }

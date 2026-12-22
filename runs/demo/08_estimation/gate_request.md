@@ -1,6 +1,6 @@
 # Gate 08 request: 08_estimation
 
-**Run:** demo | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:44:30+00:00
+**Run:** demo | **Prepared by:** ACER agent | **Time:** 2026-12-22T08:06:40+00:00
 
 ## What was done
 - Estimated ATE at each site with aipw, gcomp, ipw, doubleml on 20 imputed datasets (Rubin's rules); checked balance; pooled by random-effects meta-analysis and on the stacked data.

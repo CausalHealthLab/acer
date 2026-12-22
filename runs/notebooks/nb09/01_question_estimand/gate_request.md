@@ -1,6 +1,6 @@
 # Gate 01 request: 01_question_estimand
 
-**Run:** nb09 | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:57:45+00:00
+**Run:** nb09 | **Prepared by:** ACER agent | **Time:** 2026-12-22T08:15:08+00:00
 
 ## What was done
 - Validated causal question and estimand from config/question file.

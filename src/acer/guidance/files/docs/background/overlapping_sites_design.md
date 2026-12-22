@@ -70,7 +70,7 @@ correlation matrix of the variables it holds.
    (2011) ION/IOD algorithms, which enumerate every graph consistent with all
    sites. The notebook explains what the approximation gives up.
 3. **Comparison with the expert DAG** as now (agree / data only / expert only /
-   orientation conflict / **untestable**), and proposed edits for the gate-06
+   orientation conflict / possible hidden cause / **untestable**), and proposed edits for the gate-06
    decision.
 4. **Cross-checks** (exploratory, labelled as such), run on the imputed stacked
    data from step 3 below: causal-learn GES, gcastle NOTEARS, and lingam

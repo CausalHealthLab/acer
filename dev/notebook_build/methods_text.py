@@ -117,7 +117,11 @@ def packages_md() -> str:
     out = []
     for p in PKGS:
         try:
-            out.append(f"{p} {metadata.version(p)}")
+            v = metadata.version(p)
+            if p == "acer-learn":  # an editable install keeps the version from when it was installed
+                import acer
+                v = acer.__version__
+            out.append(f"{p} {v}")
         except metadata.PackageNotFoundError:
             pass
     import platform

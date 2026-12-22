@@ -1,18 +1,21 @@
 {
   "stage": "05_expert_dag",
   "run_id": "nb08d",
-  "started": "2026-12-21T10:20:57+00:00",
-  "finished": "2026-12-21T10:20:57+00:00",
+  "execution_id": "9451183e96284d3990557e9143579452",
+  "started": "2026-12-22T08:14:10+00:00",
+  "finished": "2026-12-22T08:14:10+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "1aaf86e09f7e4f6f",
-  "code_version": "55c0c31",
+  "stage_config_hash": "eba439a3204a930c",
+  "previous_manifest": "790a6fd1ae14a96f",
+  "code_version": "3d41e03",
   "inputs": {
     "examples/synthetic_multisite/expert_dag.json": "52bd3c16cca4d2dc"
   },
   "outputs": {
     "expert_dag.dagitty": "b7ae7e5a3ee8ca46",
     "expert_dag.json": "251a6bc796a03110",
-    "gate_request.md": "1821f785247ad860",
+    "gate_request.md": "61735b5a66f9e4cc",
     "implied_independencies.csv": "f4c01c2069cb8852"
   },
   "auto_gate_passed": false

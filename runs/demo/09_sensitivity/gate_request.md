@@ -1,6 +1,6 @@
 # Gate 09 request: 09_sensitivity
 
-**Run:** demo | **Prepared by:** ACER agent | **Time:** 2026-12-19T20:44:37+00:00
+**Run:** demo | **Prepared by:** ACER agent | **Time:** 2026-12-22T08:06:47+00:00
 
 ## What was done
 - E-values, negative controls, ACER and DoWhy refuters, alternative adjustment sets, each site with its own variables only, imputation with site indicators, leave-one-site-out.

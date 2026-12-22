@@ -2,11 +2,11 @@
 
 | # | Time (UTC) | Stage | Decision | Why | By |
 |---|---|---|---|---|---|
-| 1 | 2026-12-19T20:58:29+00:00 | 01 | Stage 01 run | gate type human; criteria passed | agent |
-| 2 | 2026-12-19T20:58:29+00:00 | 01 | Gate 01: approve | auto-approved in demo mode (synthetic data only) | AUTO-DEMO |
-| 3 | 2026-12-19T20:58:29+00:00 | 02 | Stage 02 run | gate type human; criteria passed | agent |
-| 4 | 2026-12-19T20:58:29+00:00 | 02 | Gate 02: approve | auto-approved in demo mode (synthetic data only) | AUTO-DEMO |
-| 5 | 2026-12-19T20:58:30+00:00 | 03 | Stage 03 run | gate type human; criteria passed | agent |
-| 6 | 2026-12-19T20:58:30+00:00 | 03 | Gate 03: approve | auto-approved in demo mode (synthetic data only) | AUTO-DEMO |
-| 7 | 2026-12-19T20:58:38+00:00 | 04 | Multiple imputation of site-missing fields (m=20) | no site records the whole adjustment set; assumes relationships transport across sites | agent |
-| 8 | 2026-12-19T20:58:38+00:00 | 04 | Stage 04 run | gate type human; criteria passed | agent |
+| 1 | 2026-12-22T08:08:52+00:00 | 01 | Stage 01 run | gate type human; criteria passed | agent |
+| 2 | 2026-12-22T08:08:52+00:00 | 01 | Gate 01: approve | auto-approved in demo mode (synthetic data only) | AUTO-DEMO |
+| 3 | 2026-12-22T08:08:52+00:00 | 02 | Stage 02 run | gate type human; criteria passed | agent |
+| 4 | 2026-12-22T08:08:52+00:00 | 02 | Gate 02: approve | auto-approved in demo mode (synthetic data only) | AUTO-DEMO |
+| 5 | 2026-12-22T08:08:52+00:00 | 03 | Stage 03 run | gate type human; criteria passed | agent |
+| 6 | 2026-12-22T08:08:52+00:00 | 03 | Gate 03: approve | auto-approved in demo mode (synthetic data only) | AUTO-DEMO |
+| 7 | 2026-12-22T08:09:00+00:00 | 04 | Multiple imputation of site-missing fields (m=20) | no site records the whole adjustment set; assumes relationships transport across sites | agent |
+| 8 | 2026-12-22T08:09:00+00:00 | 04 | Stage 04 run | gate type human; criteria passed | agent |

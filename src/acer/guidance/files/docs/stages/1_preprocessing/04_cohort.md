@@ -20,15 +20,29 @@ stage 01.
 6. **Table 1** by treatment group and site, with standardised mean differences.
 
 ## Outputs
-- `cohort/<site>.csv`
-- `flow.csv`, `table1.csv`
-- `cohort_definition.md` (code lists and windows; reproducible)
+Written by `acer`:
+- `cohort/<site>.csv` and `imputed/imputed.csv.gz` (patient-level: stay in the
+  trusted environment; imputation needs `governance.pooling: row_level`)
+- `flow.csv`, `table1.csv`, `missingness.csv`
+- `cohort_definition.md` (inclusion rules and missing-data handling)
+
+Prepared by the team, with the agent drafting:
+- code lists, look-back windows and grace periods. The engine applies the rules
+  in `cohort.inclusion` but cannot check that they match the target trial.
 
 ## Gate 04 (human: clinical lead)
 - [ ] Cohort definitions match the target-trial table.
 - [ ] No covariate is measured after time zero.
 - [ ] Each arm at each site has ≥ `privacy.min_cell_size` patients and
       ≥ `cohort.min_events` outcome events (or the site is flagged).
+
+## Agent notes
+- Compare each `cohort.inclusion` rule with the target-trial table, line by line,
+  and list any that differ or that a site could not apply.
+- Say which exclusions depend on something that happens after time zero.
+- Baseline imbalance is expected here. Do not change the cohort to remove it.
+- This is the last stage before the causal model. Confirm the list "Before
+  discovery starts" in `docs/causal_workflow.md`.
 
 ## Pitfalls
 - Immortal time from defining treatment during follow-up.

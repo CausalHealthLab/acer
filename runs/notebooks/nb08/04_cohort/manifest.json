@@ -1,11 +1,14 @@
 {
   "stage": "04_cohort",
   "run_id": "nb08",
-  "started": "2026-12-21T10:13:19+00:00",
-  "finished": "2026-12-21T10:13:27+00:00",
+  "execution_id": "f78daa2da314478cb90476c4dcfe1f20",
+  "started": "2026-12-22T08:12:06+00:00",
+  "finished": "2026-12-22T08:12:14+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "9a9cf81796f2c7c0",
-  "code_version": "55c0c31",
+  "stage_config_hash": "3a19c38df849fa37",
+  "previous_manifest": "d00f6b8e753fed90",
+  "code_version": "3d41e03",
   "inputs": {
     "runs/notebooks/nb08/03_harmonisation_quality/harmonised/site_a.csv": "476472b694a11b6c",
     "runs/notebooks/nb08/03_harmonisation_quality/harmonised/site_b.csv": "41fe00dd368e1c04",
@@ -19,8 +22,8 @@
     "cohort/site_d.csv": "56c739d04a52ff47",
     "cohort_definition.md": "f2ae36b14a331862",
     "flow.csv": "5d6df75f13ebcb7a",
-    "gate_request.md": "a10d813f9afd1de4",
-    "imputed/imputed.csv.gz": "295964e4d73410cd",
+    "gate_request.md": "9a7329f511071e75",
+    "imputed/imputed.csv.gz": "02339c2c04c5ff43",
     "missingness.csv": "bb68b43129659aff",
     "table1.csv": "d66532d988659e7b"
   },

@@ -232,6 +232,23 @@ def consensus_overlap(stab: pd.DataFrame, coverage: pd.DataFrame, edge_thr: floa
 
 
 # ------------------------------------------------------------------ comparison with the expert DAG
+HIDDEN = "possible hidden cause"
+
+
+def has_hidden_cause(dag: CausalDAG, a: str, b: str) -> bool:
+    """True if the DAG already draws an unmeasured common cause of a and b: a latent node that
+    reaches both directly or through other latent nodes only."""
+    def latent_ancestors(v):
+        seen, todo = set(), [v]
+        while todo:
+            for p in dag.g.predecessors(todo.pop()):
+                if dag.g.nodes[p].get("latent") and p not in seen:
+                    seen.add(p)
+                    todo.append(p)
+        return seen
+    return bool(a in dag.g and b in dag.g and latent_ancestors(a) & latent_ancestors(b))
+
+
 def expert_separation(expert: CausalDAG, a: str, b: str, candidates: list[str],
                       summaries: list[SiteSummary], max_size: int | None = None) -> tuple[list[str] | None, bool]:
     """Find a set the expert DAG says separates a and b, preferring one some site recorded
@@ -272,7 +289,12 @@ def mi_partial_corr_test(imputed: list[pd.DataFrame], a: str, b: str, given: lis
 
 def compare_overlap(cons: pd.DataFrame, expert: CausalDAG, variables: list[str], coverage: pd.DataFrame,
                     summaries: list[SiteSummary]) -> pd.DataFrame:
-    """Classify each pair: agree, data only, expert only, orientation conflict, untestable."""
+    """Classify each pair: agree, data only, expert only, orientation conflict, possible hidden
+    cause, untestable.
+
+    A bidirected edge (``<->``) is "possible hidden cause" whether or not the expert drew an arrow,
+    unless the expert DAG already has a latent common cause of the pair. ``freq_bidirected`` is the
+    share of subsamples with ``<->``, so a minority signal is visible too."""
     rows = []
     lookup = {(r.a, r.b): r for r in cons.itertuples()}
     cov = {(r.a, r.b): int(r.n_sites_comeasured) for r in coverage.itertuples()}
@@ -286,10 +308,12 @@ def compare_overlap(cons: pd.DataFrame, expert: CausalDAG, variables: list[str],
         n_cov = cov.get((a, b), 0)
         if n_cov == 0:
             verdict = "untestable"
+        elif data == "<->":
+            verdict = "agree" if has_hidden_cause(expert, a, b) else HIDDEN
         elif expert_status == "none" and not found:
             continue
         elif expert_status != "none" and found:
-            verdict = "agree" if data in (expert_status, "--", "<->") else "orientation conflict"
+            verdict = "agree" if data in (expert_status, "--") else "orientation conflict"
         elif found:
             verdict = "data only"
         else:
@@ -299,10 +323,12 @@ def compare_overlap(cons: pd.DataFrame, expert: CausalDAG, variables: list[str],
             sep, sep_testable = expert_separation(expert, a, b, observed, summaries)
         rows.append(dict(a=a, b=b, expert=expert_status, data=data, verdict=verdict,
                          freq=round(float(r.mean_freq_adj), 3) if r is not None else 0.0,
+                         freq_bidirected=round(float(r.freq_bidirected), 3) if r is not None else 0.0,
                          n_sites_comeasured=n_cov,
                          expert_sepset=",".join(sep) if sep else ("" if sep is None else "∅"),
                          sepset_testable=sep_testable))
-    return pd.DataFrame(rows, columns=["a", "b", "expert", "data", "verdict", "freq", "n_sites_comeasured",
+    return pd.DataFrame(rows, columns=["a", "b", "expert", "data", "verdict", "freq", "freq_bidirected",
+                                       "n_sites_comeasured",
                                        "expert_sepset", "sepset_testable"])
 
 
@@ -313,7 +339,10 @@ def propose_edits_overlap(comp: pd.DataFrame, tiers: dict[str, int], treatment: 
     For an edge the data find but the expert omits, the key question is whether the expert's
     implied separation can be tested. If some site records the variables, the federated test
     decides (``sepset_testable``). If not, and imputed data are given, the separation is also
-    tested on them (``mi_test_p``): model-based evidence that rests on transportability."""
+    tested on them (``mi_test_p``): model-based evidence that rests on transportability.
+
+    A possible hidden cause becomes an ``add_latent`` proposal, never a one-way arrow. Accepting it
+    adds an unmeasured common cause of the pair and leaves any expert arrow in place."""
     rows = []
     for r in comp.itertuples():
         ty = bool({r.a, r.b} & {treatment, outcome})
@@ -321,7 +350,7 @@ def propose_edits_overlap(comp: pd.DataFrame, tiers: dict[str, int], treatment: 
                     mi_test_p=np.nan, decision="", decided_by="", reason="")
         if r.verdict == "data only":
             u, v = (r.b, r.a) if r.data == "<-" else (r.a, r.b)
-            if r.data in ("--", "<->") and tiers.get(r.a, 0) > tiers.get(r.b, 0):
+            if r.data == "--" and tiers.get(r.a, 0) > tiers.get(r.b, 0):
                 u, v = r.b, r.a
             if r.sepset_testable:
                 ev = (f"found in {r.freq:.0%} of subsamples although the expert DAG implies "
@@ -340,11 +369,22 @@ def propose_edits_overlap(comp: pd.DataFrame, tiers: dict[str, int], treatment: 
                            "assumes relationships transport across sites)")
                 else:
                     ev += ": retained for lack of a test, not evidence"
-            if r.data == "<->":
-                ev += "; bidirected (possible unmeasured common cause)"
             strong = bool(r.sepset_testable) or (base["mi_test_p"] == base["mi_test_p"] and base["mi_test_p"] < alpha)
             rows.append(dict(action="add", from_=u, to=v, evidence=ev, sepset_testable=bool(r.sepset_testable),
                              priority="high" if ty and strong else "normal", **base))
+        elif r.verdict == HIDDEN:
+            u, v = (r.b, r.a) if tiers.get(r.a, 0) > tiers.get(r.b, 0) else (r.a, r.b)
+            drawn = {"->": f"draws {r.a} → {r.b}", "<-": f"draws {r.b} → {r.a}"}.get(r.expert, "draws no link")
+            ev = (f"{r.a} ↔ {r.b} in {r.freq_bidirected:.0%} of subsamples: a possible unmeasured common cause; "
+                  f"the expert DAG {drawn}. Missed weak associations can also produce this mark, so judge it "
+                  "clinically. accept = add an unmeasured common cause"
+                  + (" and keep the arrow" if r.expert != "none" else "")
+                  + "; if a direct arrow is the better explanation, "
+                  + ("reject" if r.expert != "none" else "change `action` to add and check from/to"))
+            if {r.a, r.b} == {treatment, outcome}:
+                ev += ". If accepted, the effect cannot be identified by adjustment"
+            rows.append(dict(action="add_latent", from_=u, to=v, evidence=ev, sepset_testable=False,
+                             priority="high" if ty else "normal", **base))
         elif r.verdict == "expert only":
             if {r.a, r.b} == {treatment, outcome}:
                 continue  # the effect under study is never proposed for removal

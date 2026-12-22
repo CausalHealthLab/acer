@@ -9,13 +9,21 @@
 - **DAG**: directed acyclic graph encoding assumed causal relations.
 - **E-value**: the minimum strength (risk-ratio scale) an unmeasured confounder would need with both treatment and outcome to explain away the estimate.
 - **Estimand**: the precise quantity to be estimated (population, contrast, scale, time).
+- **Expert DAG / working DAG**: the diagram the team draws at stage 05 / the same diagram plus the edits people accept at stage 06, which causal inference uses.
 - **Faithfulness**: the assumption that all independencies in the data come from the graph structure; needed by constraint-based discovery.
 - **FCI / PAG**: Fast Causal Inference, which allows latent confounders, returns a partial ancestral graph.
+- **Gate**: the end of a stage, where a named person approves the work, asks for changes or stops it.
+- **Identified**: the effect can be calculated from the observed data if the DAG is right.
 - **I² / τ²**: proportion of variability due to between-site heterogeneity / its variance.
+- **Instrument**: a variable that affects the treatment, and the outcome only through the treatment.
+- **Latent variable**: one that matters but was not measured.
+- **Mediator**: a variable on the path from treatment to outcome; adjusting for it removes part of the effect.
 - **Negative control**: an exposure or outcome known to have no causal relation with the other, used to detect bias.
 - **OMOP CDM**: Observational Medical Outcomes Partnership common data model (OHDSI).
 - **PC algorithm**: constraint-based discovery using conditional independence tests; returns a CPDAG.
 - **Positivity**: every patient has a non-zero probability of each treatment given covariates.
+- **Role**: what a variable is in the study (confounder, mediator, instrument and so on), set in the variable dictionary.
+- **SAP**: statistical analysis plan, frozen before any effect is estimated.
 - **SMD**: standardised mean difference; < 0.1 is the usual balance threshold.
 - **Target trial emulation**: designing an observational analysis to mimic a specified randomised trial.
 - **Temporal tier**: an ordering of variables in time used as background knowledge (later cannot cause earlier).

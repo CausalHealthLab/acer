@@ -1,11 +1,14 @@
 {
   "stage": "02_data_sources",
   "run_id": "nb06c",
-  "started": "2026-12-21T10:18:56+00:00",
-  "finished": "2026-12-21T10:18:56+00:00",
+  "execution_id": "8520813c3b35469884a4a8583d522c81",
+  "started": "2026-12-22T08:11:38+00:00",
+  "finished": "2026-12-22T08:11:38+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "c4d2aee3139311f4",
-  "code_version": "55c0c31",
+  "stage_config_hash": "8541eb69550add15",
+  "previous_manifest": "bcf13208b5d2e5f1",
+  "code_version": "3d41e03",
   "inputs": {
     "data/raw/site_a.csv": "8968f1a88f11c655",
     "data/raw/site_b.csv": "02d6618a53fc4311",
@@ -13,7 +16,7 @@
     "data/raw/site_d.csv": "5d459096579116bd"
   },
   "outputs": {
-    "gate_request.md": "a0eec7c85c9baae5",
+    "gate_request.md": "585db5a7096be4f4",
     "site_inventory.csv": "17838eb83644411c"
   },
   "auto_gate_passed": true

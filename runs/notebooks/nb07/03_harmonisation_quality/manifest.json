@@ -1,11 +1,14 @@
 {
   "stage": "03_harmonisation_quality",
   "run_id": "nb07",
-  "started": "2026-12-19T20:57:28+00:00",
-  "finished": "2026-12-19T20:57:28+00:00",
+  "execution_id": "3bfcb7210cfa4e97a7485fb17c923679",
+  "started": "2026-12-22T08:11:52+00:00",
+  "finished": "2026-12-22T08:11:52+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "2a29fa08f554a79c",
-  "code_version": "7ba2b5b",
+  "stage_config_hash": "a3023beb55b55f22",
+  "previous_manifest": "29b44a2c957a57ce",
+  "code_version": "3d41e03",
   "inputs": {
     "data/raw/site_a.csv": "8968f1a88f11c655",
     "data/raw/site_b.csv": "02d6618a53fc4311",
@@ -15,7 +18,7 @@
   "outputs": {
     "availability.csv": "52c8a5f402edb9e7",
     "between_site_smd.csv": "021a26bc87226a53",
-    "gate_request.md": "3e27e7151ce2cf68",
+    "gate_request.md": "58bd7fda1e4ad4cd",
     "harmonised/site_a.csv": "476472b694a11b6c",
     "harmonised/site_b.csv": "41fe00dd368e1c04",
     "harmonised/site_c.csv": "0ca18df22af252bf",

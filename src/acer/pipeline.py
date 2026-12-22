@@ -18,8 +18,8 @@ from .data.quality import between_site_smd, quality_report, smd
 from .discovery.multisite import (bootstrap_pc, check_implied_independencies, compare_with_expert,
                                   consensus, pdag_from_consensus, propose_edits)
 from .discovery.crosscheck import run_cross_checks
-from .discovery.overlap import (bootstrap_fci_overlap, compare_overlap, consensus_overlap, fci_overlap, fci_site,
-                                pair_coverage, propose_edits_overlap, summarise_site, test_implied)
+from .discovery.overlap import (HIDDEN, bootstrap_fci_overlap, compare_overlap, consensus_overlap, fci_overlap,
+                                fci_site, pair_coverage, propose_edits_overlap, summarise_site, test_implied)
 from .discovery.pc import Background, pc
 from .estimation.estimators import estimate, propensity, weights
 from .estimation.meta import random_effects
@@ -411,7 +411,7 @@ def stage_06(ctx: RunContext):
              + (": " + ", ".join(f"{r.a}–{r.b}" for r in untestable.itertuples()) if len(untestable) else ""),
              "", "## Summary", ""]
     arrow = {"->": "→", "<-": "←", "<->": "↔", "--": "–", "none": "·"}
-    for verdict in ("agree", "data only", "expert only", "orientation conflict", "untestable"):
+    for verdict in ("agree", "data only", "expert only", "orientation conflict", HIDDEN, "untestable"):
         sub = comp[comp["verdict"] == verdict]
         lines.append(f"- **{verdict}**: {len(sub)}" + (": " + ", ".join(
             f"{r.a}{arrow[r.data if r.data != 'none' else r.expert]}{r.b}" for r in sub.itertuples()) if len(sub) else ""))
@@ -429,8 +429,17 @@ def stage_06(ctx: RunContext):
     criteria = [("Every site summarised (aggregates only)", len(sums) == len(frames), f"{len(sums)} sites"),
                 ("Combined graph non-empty", bool(cons["consensus"].any()) if not cons.empty else False,
                  f"{int(cons['consensus'].sum()) if not cons.empty else 0} edges at >= threshold")]
-    issues = [f"HIGH PRIORITY: proposed {r.action} {r['from']}→{r.to} touches treatment/outcome ({r.evidence})"
+    issues = [f"HIGH PRIORITY: proposed {r.action} {r['from']}{'↔' if r.action == 'add_latent' else '→'}{r.to} touches treatment/outcome ({r.evidence})"
               for _, r in high.iterrows()]
+    hidden = comp[comp["verdict"] == HIDDEN]
+    if len(hidden):
+        issues.append(f"{len(hidden)} possible hidden common causes: "
+                      + ", ".join(f"{r.a} ↔ {r.b}" for r in hidden.itertuples())
+                      + ". Each needs an accept or reject decision (action add_latent in proposed_edits.csv).")
+    ty = comp[(comp["a"].isin([cfg.treatment, cfg.outcome])) & (comp["b"].isin([cfg.treatment, cfg.outcome]))]
+    for r in ty[(ty["freq_bidirected"] > 0) & (ty["verdict"] != HIDDEN)].itertuples():
+        issues.append(f"Treatment and outcome are joined by ↔ in {r.freq_bidirected:.0%} of subsamples: "
+                      "discuss whether an unmeasured confounder is likely.")
     if len(untestable):
         issues.append(f"{len(untestable)} variable pairs are recorded together at no site; any edge between them "
                       "is retained by the algorithm and must be judged from background knowledge.")
@@ -579,6 +588,14 @@ def build_working_dag(ctx: RunContext) -> tuple[CausalDAG, list[str]]:
             elif r["action"] == "reverse":
                 expert.g.remove_edge(u, v)
                 expert.g.add_edge(v, u, rationale=f"reversed at gate 06: {r['reason']}")
+            elif r["action"] == "add_latent":
+                node = "hidden_" + "_".join(sorted((u, v)))
+                tiers = [t for t in (expert.tier(u), expert.tier(v)) if t is not None]
+                expert.g.add_node(node, latent=True, role="unmeasured", tier=min(tiers, default=0))
+                for x in (u, v):
+                    expert.g.add_edge(node, x, rationale=f"unmeasured common cause added at gate 06: {r['reason']}")
+            else:
+                raise GateError(f"Unknown action {r['action']!r} in {p} (use add, remove, reverse or add_latent)")
             applied.append(f"{r['action']} {u}->{v} ({r['decided_by']}: {r['reason']})")
             ctx.log_decision("07", f"DAG edit {r['action']} {u}->{v}", r["reason"], r["decided_by"])
     expert.name = "working DAG (expert + accepted edits)"

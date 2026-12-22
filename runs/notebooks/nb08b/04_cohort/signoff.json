@@ -4,6 +4,7 @@
   "role": "demo",
   "decision": "approve",
   "note": "auto-approved in demo mode (synthetic data only)",
-  "time": "2026-12-21T10:19:19+00:00",
-  "config_hash": "902847a32d9d3888"
+  "time": "2026-12-22T08:12:41+00:00",
+  "config_hash": "902847a32d9d3888",
+  "manifest": "5917527cda9f414d"
 }

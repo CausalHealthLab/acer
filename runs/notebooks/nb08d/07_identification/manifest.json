@@ -1,16 +1,19 @@
 {
   "stage": "07_identification",
   "run_id": "nb08d",
-  "started": "2026-12-21T10:21:01+00:00",
-  "finished": "2026-12-21T10:21:01+00:00",
+  "execution_id": "6307324a755e4f7fa976f7b4366b4668",
+  "started": "2026-12-22T08:14:13+00:00",
+  "finished": "2026-12-22T08:14:14+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "1aaf86e09f7e4f6f",
-  "code_version": "55c0c31",
+  "stage_config_hash": "8251982dbf77d4e1",
+  "previous_manifest": "ced6b2bef7a1e062",
+  "code_version": "3d41e03",
   "inputs": {
-    "runs/notebooks/nb08d/06_causal_discovery/proposed_edits.csv": "4bc049affa7515de"
+    "runs/notebooks/nb08d/06_causal_discovery/proposed_edits.csv": "0b4973620cb46816"
   },
   "outputs": {
-    "gate_request.md": "59fb80037bfb8106",
+    "gate_request.md": "2347b9ec6ce65279",
     "identification.json": "e03caf1b7ea2b360",
     "identification.md": "ebcceb2cd0e928e5",
     "paths.csv": "daeb909fdcc58708",
