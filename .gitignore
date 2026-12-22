@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+# Run outputs: recreated by the acer command and the notebooks
+/runs/

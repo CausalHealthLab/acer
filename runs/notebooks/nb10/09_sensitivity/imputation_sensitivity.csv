@@ -1,6 +1,0 @@
-analysis,site,estimate,ci_low,ci_high,fmi
-imputation_with_site_indicators,site_a,-0.07704,-0.09543,-0.05866,0.13786
-imputation_with_site_indicators,site_b,-0.0839,-0.10419,-0.06361,0.0532
-imputation_with_site_indicators,site_c,-0.06059,-0.07969,-0.04148,0.05862
-imputation_with_site_indicators,site_d,-0.07757,-0.09632,-0.05883,0.03186
-imputation_with_site_indicators,pooled,-0.0746,-0.08419,-0.065,

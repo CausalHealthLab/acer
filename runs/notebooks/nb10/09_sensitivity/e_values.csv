@@ -1,6 +1,0 @@
-analysis,site,rr,rr_ci_low,rr_ci_high,e_value_point,e_value_ci
-e_value,site_a,0.58,0.4785,0.6815,2.8415,2.2952
-e_value,site_b,0.5864,0.4841,0.6887,2.8019,2.2621
-e_value,site_c,0.5833,0.4498,0.7169,2.8208,2.1372
-e_value,site_d,0.5813,0.4807,0.682,2.8332,2.2931
-e_value,pooled,0.587,0.5334,0.6406,2.7985,2.497

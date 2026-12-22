@@ -1,9 +1,0 @@
-{
-  "treatment": "sglt2i",
-  "outcome": "hf_hosp_2y",
-  "estimand": "ATE",
-  "scale": "risk_difference",
-  "negative_control_outcomes": [
-    "cataract_surgery_2y"
-  ]
-}

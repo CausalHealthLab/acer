@@ -1,6 +1,0 @@
-site,adjustment,missing,valid_under_working_dag,estimate,ci_low,ci_high
-site_a,"age,bmi,smoking","cvd_history,egfr",False,-0.06355,-0.08013,-0.04697
-site_b,"age,bmi,egfr","cvd_history,smoking",False,-0.06645,-0.08568,-0.04722
-site_c,"age,cvd_history,egfr,smoking",bmi,False,-0.04496,-0.06251,-0.02741
-site_d,"age,bmi,cvd_history","egfr,smoking",False,-0.0849,-0.10332,-0.06647
-pooled,own variables,,False,-0.06478,-0.08073,-0.04882

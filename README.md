@@ -223,7 +223,7 @@ notebooks/<phase>/        Worked examples, grouped by phase: one or more per sta
 dev/notebook_build/       Scripts that generate the notebooks (see its README)
 environment.yml           Conda environment (Python 3.12 + causal libraries)
 tests/                    Tests, including recovery of the known effect
-runs/                     Run outputs (synthetic data only)
+runs/                     Run outputs, created when you run ACER or the notebooks (not kept in git)
 ```
 
 ## Status
