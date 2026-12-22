@@ -1,18 +1,21 @@
 {
   "stage": "08_estimation",
   "run_id": "nb10",
-  "started": "2026-12-19T20:57:58+00:00",
-  "finished": "2026-12-19T20:58:11+00:00",
+  "execution_id": "b62528ed1d8d4617ae494f5ac3090c24",
+  "started": "2026-12-22T09:25:59+00:00",
+  "finished": "2026-12-22T09:26:11+00:00",
   "config": "examples/synthetic_multisite/project.yaml",
   "config_hash": "d0e3ad1cd14d4410",
-  "code_version": "7ba2b5b",
+  "stage_config_hash": "fc1303359dcab029",
+  "previous_manifest": "b60af31af125fb9a",
+  "code_version": "3776d3c",
   "inputs": {
     "runs/notebooks/nb10/07_identification/identification.json": "e03caf1b7ea2b360"
   },
   "outputs": {
     "balance.csv": "8217752680c4a89b",
     "estimates_by_site.csv": "e4cfed8698e0ef62",
-    "gate_request.md": "dd1ad10fe9148fc3",
+    "gate_request.md": "0fda3376d17488f8",
     "pooled.json": "c31551126d3cc86c"
   },
   "auto_gate_passed": true
