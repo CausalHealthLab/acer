@@ -7,3 +7,4 @@ build/
 dist/
 # Run outputs: recreated by the acer command and the notebooks
 /runs/
+/notebooks/outputs/
