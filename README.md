@@ -1,236 +1,108 @@
 # ACER: Agentic Engine for Causal Research
 
-ACER is a scaffold for running **causal discovery and causal inference across
-multiple healthcare datasets**, carried out jointly by human researchers and an
-AI agent. Its documentation is written for both. It turns a causal question ("what is the effect of treatment A on
-outcome Y in population P?") into an auditable, stage-gated workflow that ends
-in a treatment-effect estimate, its sensitivity analyses, and a reproducible
-report. The workflow has three phases: data pre-processing, causal discovery to
-produce a causal diagram (DAG), and causal inference to measure the treatment
-effect, which needs the DAG to structure its models.
+**Does a treatment work?** A randomised trial is the best way to find out, but often there isn't
+one. ACER shows how to answer the question carefully from data collected in ordinary care, with
+an AI assistant to guide you.
 
-The scaffold has three layers:
+It is a set of seven short notebooks and a guide for your AI assistant. There is nothing to
+install beyond a standard Python environment.
 
-| Layer | Where | What it is for |
-|---|---|---|
-| **Protocol** | `docs/`, `templates/` | How discovery and inference are structured, the ten stages, what each one needs and produces, and how it is signed off. Written for people and AI agents. |
-| **Agent playbook** | `AGENTS.md` | Rules the AI agent follows: what it may do alone, what needs a human gate, how it records decisions. |
-| **Engine** | `src/acer/` (Python) | Working code for each stage: harmonisation, cohort building, DAG tools, discovery (causal-learn FCI over overlapping sites, multi-site consensus), identification, estimation (g-computation, IPW, AIPW with cross-fitting), meta-analysis, sensitivity analyses, reporting. |
+## The example
 
-## Installation
+**Does thrombolysis, a clot-dissolving medicine, prevent deaths after stroke?**
 
-ACER is on PyPI as `acer-learn`. One command installs everything: the package (as
-`acer`, both for `import acer` and as the command-line tool) and every library it uses.
+We use one set of 10,000 simulated patients. Because we made the data, we know the true answer,
+so you can see how close each method gets.
 
-```bash
-pip install acer-learn
-```
-
-ACER needs Python 3.10 to 3.13, because DoWhy does not yet support 3.14. As well as the
-standard scientific libraries (NumPy, pandas, SciPy, scikit-learn, statsmodels, NetworkX,
-PyYAML), it installs:
-
-| Used for | Libraries |
+| | Fewer deaths per 100 treated patients (95% CI) |
 |---|---|
-| Causal discovery | causal-learn (FCI, GES), lingam (DirectLiNGAM), gcastle (NOTEARS) with PyTorch |
-| Cross-checks of identification and estimation | DoWhy, DoubleML |
-| Preferred estimation methods: S-learner and causal forest | XGBoost, LightGBM, Optuna, SHAP, EconML |
-| Survival analysis and tables | lifelines, tabulate |
-| Running the worked-example notebooks | Jupyter, ipykernel, nbconvert, Matplotlib |
+| **The truth** | **13.9** |
+| Target trial emulation | 12.1 (9.6 to 14.5) |
+| S-learner | 13.3 (11.8 to 15.4) |
+| Doubly robust causal forest | 13.5 (11.5 to 15.4) |
 
-PyTorch makes the download large. For the smaller CPU-only build, install it first with
-`pip install torch --index-url https://download.pytorch.org/whl/cpu`, then install ACER.
+The data are invented. These results say nothing about real stroke care.
 
-The protocol (`docs/` and `templates/`, including the blank study configuration) ships
-with the package as well as the repository (see Guidance for people and AI agents below). The
-synthetic example and the notebooks are only in the
-[GitHub repository](https://github.com/CausalHealthLab/acer), so clone it to run the quick start.
+## How it works
 
-## Three phases of work
+```mermaid
+flowchart LR
+  A["<b>1. Data preparation</b><br/>What are we asking,<br/>and of whom?"]
+  B["<b>2. Causal discovery</b><br/>What causes what?"]
+  C["<b>3. Causal inference</b><br/>How big is the effect,<br/>and how sure are we?"]
+  A -- "patients who can<br/>be compared" --> B -- "a causal diagram:<br/>what to adjust for" --> C
+```
 
-ACER's ten stages fall into three phases, and each phase hands a defined product to the next:
+The second phase makes the third possible. A causal diagram (or DAG) shows what affects what, and
+so tells us what must be adjusted for to make a fair comparison.
 
-1. **Data pre-processing** turns the question and each site's raw data into an analysis-ready cohort.
-2. **Causal discovery** produces the causal diagram (DAG) the analysis will rely on.
-3. **Causal inference** measures the treatment effect. It needs the DAG, because the DAG decides which variables the treatment and outcome models must adjust for.
+## The notebooks
 
-![The three phases of an ACER study: data pre-processing (stages 01 to 04) produces an analysis-ready cohort; causal discovery (stages 05 and 06) produces an agreed working DAG; causal inference (stages 07 to 10) estimates and reports the treatment effect.](https://raw.githubusercontent.com/CausalHealthLab/acer/main/docs/images/three_phases.png)
+Read them in order. Each explains itself, and assumes no knowledge of causal methods.
 
-Every stage writes its artefacts to `runs/<run_id>/<stage>/` with a
-`manifest.json`, and every stage ends at a **gate** (`templates/gate_signoff.md`).
-Gates marked *human* must be signed by a named person before the agent may
-start the next stage. See `docs/00_overview.md`.
+| Phase | Notebook | What it does |
+|---|---|---|
+| 1 | [1. Create synthetic data](notebooks/01_create_synthetic_data.ipynb) | Makes the patients, and records the true effect |
+| 1 | [2. Prepare the data](notebooks/02_prepare_data.ipynb) | States the question, checks the data, chooses who can be compared |
+| 2 | [3. Causal discovery](notebooks/03_causal_discovery.ipynb) | Draws a causal diagram, tests it, and decides what to adjust for |
+| 3 | [4. Target trial emulation](notebooks/04_target_trial_emulation.ipynb) | Pairs treated patients with similar untreated ones |
+| 3 | [5. S-learner](notebooks/05_s_learner.ipynb) | Asks a model "what if they had not been treated?" |
+| 3 | [6. Causal forest](notebooks/06_causal_forest.ipynb) | Combines two models, and looks for who benefits most |
+| 3 | [7. Compare and stress-test](notebooks/07_compare_and_stress_test.ipynb) | Compares the answers, then tries to break them |
 
-[Structuring causal discovery and causal inference](https://github.com/CausalHealthLab/acer/blob/main/docs/causal_workflow.md)
-explains how the phases depend on each other, step by step: how to read each discovery
-result, how the DAG becomes an adjustment set, when to go back a stage and when to stop.
+## Getting started
 
-### Where to find each stage
-
-Stage guides are in `docs/stages/` and worked-example notebooks in `notebooks/`, each grouped into one folder per phase: `1_preprocessing/`, `2_discovery/` and `3_inference/`. Stages 06 and 08 have one notebook per method.
-
-| Phase | Stage | Guide | Notebook(s) |
-|---|---|---|---|
-| **1. Data pre-processing** | 01 Question and estimand | [01](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/01_question_estimand.md) | [`01_question_and_data_sources`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/1_preprocessing/01_question_and_data_sources.ipynb) (covers stages 01 and 02) |
-| | 02 Data sources | [02](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/02_data_sources.md) | see 01 |
-| | 03 Harmonisation and quality | [03](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/03_harmonisation_quality.md) | [`03_harmonisation_quality`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/1_preprocessing/03_harmonisation_quality.ipynb) |
-| | 04 Cohort | [04](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/1_preprocessing/04_cohort.md) | [`04_cohort`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/1_preprocessing/04_cohort.ipynb) |
-| **2. Causal discovery** | 05 Expert DAG | [05](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/2_discovery/05_expert_dag.md) | [`05_expert_dag`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/05_expert_dag.ipynb) |
-| | 06 Causal discovery | [06](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/2_discovery/06_causal_discovery.md) | [`06a_federated_fci`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/06a_federated_fci.ipynb) (learning the links); [`06b_ion_iod`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/06b_ion_iod.ipynb) (optional, more technical); [`06c_expert_comparison`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/2_discovery/06c_expert_comparison.ipynb) (agreeing the working DAG) |
-| **3. Causal inference** | 07 Identification | [07](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/07_identification.md) | [`07_identification`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/07_identification.ipynb) |
-| | 08 Estimation | [08](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/08_estimation.md) | [`08a_estimation_aipw`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08a_estimation_aipw.ipynb), [`08b_target_trial_emulation`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08b_target_trial_emulation.ipynb), [`08c_s_learner`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08c_s_learner.ipynb), [`08d_causal_forest`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08d_causal_forest.ipynb), [`08e_method_comparison`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/08e_method_comparison.ipynb) |
-| | 09 Sensitivity | [09](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/09_sensitivity.md) | [`09_sensitivity`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/09_sensitivity.ipynb) |
-| | 10 Reporting | [10](https://github.com/CausalHealthLab/acer/blob/main/docs/stages/3_inference/10_reporting.md) | [`10_reporting`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/3_inference/10_reporting.ipynb) |
-
-The notebook [`00_end_to_end`](https://github.com/CausalHealthLab/acer/blob/main/notebooks/00_end_to_end.ipynb) runs all three phases in one go.
-
-### 1. Data pre-processing (stages 01 to 04)
-
-The question is written down as a *target trial*, the randomised trial we would run if we could (01). Each site's files and governance approvals are inventoried without reading patient rows (02). The sites are harmonised to one variable dictionary and quality-checked (03). Eligibility rules are applied, and fields a site does not record are filled in by multiple imputation across sites (04).
-
-- **Produces:** harmonised, eligible cohorts for each site, the imputed datasets and the field-availability matrix.
-
-### 2. Causal discovery to produce a DAG (stages 05 and 06)
-
-The clinical team writes down its causal assumptions as an expert DAG (05). Causal discovery then tests the DAG against the data and proposes edits, which a clinician accepts or rejects (06). Here discovery is federated: causal-learn's FCI runs over sites that record different fields, and each site shares only a correlation matrix.
-
-- **Produces:** the *working DAG*: the expert DAG plus the accepted edits.
-- **Background reading:** [Causal discovery methods](https://github.com/CausalHealthLab/acer/blob/main/docs/background/causal_discovery_methods.md).
-
-### 3. Causal inference to measure treatment effects (stages 07 to 10)
-
-The working DAG is turned into an adjustment set: the variables that must be allowed for so that the comparison of treatments is fair (07). This is why causal inference needs a DAG: it decides how the treatment and outcome models are structured, and a wrong DAG gives models that adjust for the wrong variables or miss a confounder. Effects are estimated at each site on the imputed data from phase 1 and pooled (08), stress-tested (09) and reported (10).
-
-- **Produces:** treatment-effect estimates with confidence intervals, sensitivity analyses, a report and an aggregate-only results package.
-- **Background reading:** [Causal inference methods for estimating treatment effects](https://github.com/CausalHealthLab/acer/blob/main/docs/background/causal_inference_methods.md) (target trial emulation, S-learner and doubly robust causal forest, with stroke examples from the samuel-3 project).
-
-## Quick start (synthetic demo)
+You need [conda](https://conda-forge.org/download/).
 
 ```bash
-conda env create -f environment.yml     # Python 3.12, causal-learn, gcastle, lingam, DoWhy, DoubleML
+git clone https://github.com/CausalHealthLab/acer
+cd acer
+conda env create -f environment.yml
 conda activate acer
-
-# 1. Make four synthetic hospital datasets, each recording a different subset of fields
-python examples/synthetic_multisite/generate_data.py --out data/raw
-
-# 2. Run the whole pipeline in demo mode (gates auto-approved, clearly flagged)
-acer run --config examples/synthetic_multisite/project.yaml --auto-approve-demo
-
-# 3. Read the report
-cat runs/demo/10_reporting/report.md
-
-# 4. Score discovery and estimation against the known ground truth
-python examples/synthetic_multisite/evaluate.py --run runs/demo --truth data/raw/truth.json
-
-# 5. Run the tests
-pytest -q
+jupyter lab
 ```
 
-## Running a real study
+If you already have an environment called `acer` from an earlier version, remove it first with
+`conda env remove -n acer`.
 
-ACER can be used in two ways.
+Then open the first notebook. The data files are included, so you can also start at any notebook.
 
-**As a general guide.** The stage guides (`docs/stages/`), the fill-in templates (`templates/`) and the worked-example notebooks describe what each stage needs, produces and must have signed off. A team can follow them by hand, with its own code and tools, without installing anything.
+## Working with an AI assistant
 
-**Automated with the `acer` command.** Run `acer guide copy .` to get the templates, copy `templates/project.yaml`, `templates/variables.yaml` and `templates/expert_dag.json` into a `config/` folder and fill them in, using the other templates to help. The [reference](https://github.com/CausalHealthLab/acer/blob/main/docs/reference.md) has the exact commands and explains every setting. `project.yaml` describes the study (question, sites, governance, cohort, DAG, methods and which gates need a human), and `variables.yaml` is the harmonised variable dictionary. `examples/synthetic_multisite/project.yaml` in the GitHub repository is a filled-in, runnable example. The `acer` command then runs the stages from these files and records every artefact and sign-off. `acer run --config config/project.yaml` runs the stages in order and stops at each human gate, or run one stage at a time:
+[AGENTS.md](AGENTS.md) teaches an AI assistant how to guide you: what to ask, what to check at each
+step, how to explain it, and when to stop and let you decide. Many coding assistants read it
+automatically. Otherwise, ask yours to read it. For example:
 
-```bash
-acer status  --config config/project.yaml
-acer stage 03 --config config/project.yaml
-acer signoff 03 --config config/project.yaml --by "Name" --decision approve --note "QC ok"
-acer stage 04 --config config/project.yaml
-```
+> Read AGENTS.md, then take me through the worked example one step at a time.
 
-## What the synthetic demo shows
+> Read AGENTS.md. I have data on patients with [condition] and want to know whether [treatment]
+> improves [outcome]. Help me plan the study before we look at any data.
 
-The four synthetic sites each record the core (age, sex, treatment, outcome)
-plus four of eight other fields, and every site misses at least one confounder,
-so no single site can answer the question. On the default seed:
+**You make the decisions.** The assistant explains, runs the code and points out problems. What
+the question is, what causes what, and what the result means are up to you.
 
-- Federated discovery (causal-learn FCI over the union of variables, with each
-  conditional-independence test run on the sites that recorded its variables)
-  finds all 20 true edges between the discovery variables, and every edge it
-  orients points the right way. Its only 2 extra edges are the 2 pairs no site
-  records together, which it reports as *untestable*.
-- It finds the BMI → heart-failure edge the expert DAG deliberately omits. The
-  expert's claim that the two are separated cannot be tested at any single site,
-  but it is rejected on the multiply imputed stacked data (p < 10⁻⁵⁰).
-- The pooled AIPW estimate after multiple imputation is −0.073 (95% CI −0.083 to
-  −0.064), covering the true effect (−0.075). With the expert DAG's adjustment
-  set, which leaves out BMI, the estimate is −0.055 (−0.064 to −0.046), which
-  misses the truth. Analysing each site alone with only its own fields gives
-  −0.065 (−0.081 to −0.049): every one of those adjustment sets is invalid
-  under the working DAG.
+**Before using real patient data,** check that you are allowed to share it with an AI tool. If not,
+the assistant can write code for you to run yourself.
 
-- The full IOD algorithm (notebook `06b_ion_iod`) shows the limits of the overlap
-  design itself. Even with unlimited data, the sites' independence patterns leave
-  the treatment–outcome link ambiguous (in 692 of 1,445 consistent graphs),
-  because at every site the association could come through a field that site does
-  not record. On the synthetic samples IOD's answer is distorted by missed weak
-  associations, so the working graph comes from federated FCI and the expert DAG.
-
-The design is in `docs/background/overlapping_sites_design.md`, and worked examples of
-every stage are in `notebooks/`.
-
-## Guidance for people and AI agents
-
-ACER is designed to be run by researchers working with an AI agent, and both use the same
-documents. They ship with the package as well as the repository, so they are available
-however ACER is installed.
-
-| Read | For | Researcher | AI agent |
-|---|---|---|---|
-| `docs/00_overview.md` | Roles, stages, gates | 1st | 2nd |
-| `docs/causal_workflow.md` | How causal discovery and causal inference are structured | 2nd | 3rd |
-| `AGENTS.md` | What the agent may do alone, and when it must stop | 3rd | **1st** |
-| `docs/stages/` | One guide per stage | At each stage | At each stage |
-| `docs/reference.md` | Commands, settings, files, Python functions | To look things up | To look things up |
-| `docs/background/` | Methods, study design, glossary | As needed | When choosing or explaining a method |
-
-```bash
-acer guide list                               # every guidance file
-acer guide show docs/causal_workflow.md       # print one
-acer guide copy .                             # copy them all into your project (existing files are kept)
-```
-
-After `acer guide copy`, point your AI assistant at `AGENTS.md`. Claude Code reads
-`CLAUDE.md` automatically, which points to it. A first message could be:
-
-> Read AGENTS.md and docs/causal_workflow.md. Run `acer status`, tell me which stage we are
-> at, what is missing, and what you need me to decide. Do not sign any gate.
-
-From Python, use `from acer import guidance`.
-
-The originals are `AGENTS.md`, `CLAUDE.md`, `docs/` and `templates/` in the repository. After
-editing any of them, run `python dev/sync_guidance.py` to update the copies bundled in
-the package; the test suite fails if they differ.
-
-## Repository layout
+## What is in this repository
 
 ```
-AGENTS.md                 Agent operating rules (read first if you are the agent)
-docs/00_overview.md       Roles, gates, artefact contract
-docs/causal_workflow.md   How causal discovery and causal inference are structured
-docs/reference.md         Commands, configuration, files and Python functions
-docs/stages/<phase>/NN_*.md  One file per stage, grouped by phase: purpose, inputs, steps, outputs, gate, agent notes, pitfalls
-docs/background/          Background reading: methods guide (which method when), causal discovery and causal inference methods, overlapping-sites design, glossary
-docs/notebook_guidelines.md  How notebooks are written, edited and reviewed (read by the AI agent)
-templates/                Fill-in templates (question, data-source card, DAG elicitation, expert DAG, SAP, decision log, gate sign-off) and the blank study config (project.yaml, variables.yaml)
-src/acer/                 Python engine and CLI (src/acer/guidance/ bundles the guidance for PyPI)
-dev/sync_guidance.py      Copies AGENTS.md, CLAUDE.md, docs/ and templates/ into the package
-examples/synthetic_multisite/  Four-site simulated EHR data, overlapping fields, known effect
-notebooks/<phase>/        Worked examples, grouped by phase: one or more per stage (one per method for stages 06 and 08) and an end-to-end run
-dev/notebook_build/       Scripts that generate the notebooks (see its README)
-environment.yml           Conda environment (Python 3.12 + causal libraries)
-tests/                    Tests, including recovery of the known effect
-runs/                     Run outputs, created when you run ACER or the notebooks (not kept in git)
+README.md           This page
+AGENTS.md           Guide for AI assistants
+environment.yml     Every package the notebooks need
+notebooks/          The seven notebooks
+modules/            create_data.py makes the patients; estimators.py holds a few shared functions
+data/               The synthetic data, and files passed between notebooks
+results/            Estimates, and figures (recreated when you run the notebooks)
+docs/               Background reading
 ```
 
-## Status
+## Background reading
 
-Version 0.4. Discovery uses causal-learn (FCI, GES) as its main library,
-with gcastle (NOTEARS) and lingam (DirectLiNGAM) as exploratory cross-checks.
-DoWhy cross-checks identification and adds refuters, and DoubleML cross-checks
-estimation. ACER's own estimators (g-computation, IPW, cross-fitted AIPW),
-multiple imputation, meta-analysis and graph tools stay small and readable for
-auditability.
+- [Glossary](docs/glossary.md)
+- [Causal discovery methods](docs/causal_discovery_methods.md)
+- [Causal inference methods](docs/causal_inference_methods.md)
+- [How the notebooks are written](docs/notebook_guidelines.md)
+
+The synthetic data method comes from
+[treatment_effect_examples](https://github.com/CausalHealthLab/treatment_effect_examples).

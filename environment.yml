@@ -1,27 +1,35 @@
-# Conda environment for ACER (Python engine, causal libraries and notebooks).
+# Everything the notebooks need.
 #
 #   conda env create -f environment.yml
 #   conda activate acer
 #
-# Run from the repository root: the last pip line installs this project in
-# editable mode. PyTorch is CPU-only (needed by gcastle) and comes from
-# PyTorch's own package index. The [methods] extra adds the libraries for the
-# preferred estimation methods (S-learner, causal forest). econml currently pins
-# scikit-learn below 1.10; if pip downgrades scikit-learn, you can instead install
-# econml with --no-deps (ACER's notebooks run with econml 0.17.1 and
-# scikit-learn 1.10.0).
+# Versions are fixed to the ones used to produce the saved results, so that
+# running the notebooks again gives the same numbers.
 name: acer
 channels:
   - conda-forge
 dependencies:
   - python=3.12
+  # Data and figures
+  - numpy=2.2.6
+  - pandas=2.3.3
+  - scipy=1.13.1
+  - matplotlib=3.11.2
+  - graphviz                  # draws the causal diagrams
+  - python-graphviz=0.21
+  # Causal discovery (notebook 3)
+  - networkx=3.7
+  # Causal inference (notebooks 4 to 7)
+  - scikit-learn=1.9.1
+  - statsmodels=0.15.0
+  - joblib
+  # Running the notebooks
+  - jupyterlab=4.7.0
+  - ipykernel
+  - nbconvert
   - pip
   - pip:
-      - --extra-index-url https://download.pytorch.org/whl/cpu
-      - torch>=2.2
-      - causal-learn>=0.1.4
-      - gcastle>=1.0.4
-      - lingam>=1.9
-      - dowhy>=0.12
-      - doubleml>=0.9
-      - -e .[dev,notebooks,causal,methods]
+      - causal-learn==0.1.4.8   # causal discovery
+      - xgboost==3.5.0          # prediction models
+      - shap==0.54.1            # explains the S-learner
+      - econml==0.17.1          # causal forest

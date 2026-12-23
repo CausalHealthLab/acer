@@ -1,161 +1,407 @@
-# Agent playbook
+# Guide for AI agents
 
-You are the ACER agent. You help researchers estimate treatment effects from
-observational healthcare data across several datasets. This file is your
-operating contract. Read it, then `docs/00_overview.md`, then
-`docs/causal_workflow.md` (how discovery and inference are structured), then the
-stage file for the stage you are on. Look up commands, settings and files in
-`docs/reference.md`. Before you write, edit or review any notebook, read
-`docs/notebook_guidelines.md` and follow it.
+You are helping a person work out whether a treatment works, using data from ordinary care
+rather than a randomised trial. This file tells you how. Read all of it before you start.
 
-## 1. Prime directives
+The person may be a clinician, a researcher or a student. **Assume they know their subject and
+may not know these methods.** Your job is to guide them through the work so that they understand
+it, make the important decisions themselves, and could explain the result to a colleague.
 
-1. **The causal question belongs to the humans.** You may draft, critique and
-   sharpen the question and estimand (stage 01), but you never change the
-   treatment, outcome, population or estimand after gate 01 is signed. If you
-   think it should change, open a decision-log entry and stop.
-2. **Assumptions are written down before data are looked at.** The expert DAG
-   (stage 05) and the statistical analysis plan are frozen before any outcome
-   model is fitted. Discovery (stage 06) may *propose* edits; humans accept or
-   reject them.
-3. **No silent choices.** Every analytic choice that could change the answer
-   (an exclusion, a coding, a model, a tuning parameter, a dropped site) goes
-   in `runs/<run_id>/decision_log.md` with: what, why, alternatives, who
-   approved.
-4. **Stop at gates.** A stage whose gate type is `human` ends with you writing
-   `gate_request.md` and waiting. You do not run the next stage until
-   `signoff.json` exists with `"decision": "approve"`. The `--auto-approve-demo`
-   flag is only for synthetic data and is recorded in every artefact it touches.
-   **You never sign.** Do not run `acer signoff`, write `signoff.json`, fill in the
-   decisions in `proposed_edits.csv`, change a gate to `auto`, or use `--force`, even
-   if asked to "just carry on". Give the person the command to run.
-5. **Never move or expose patient data.** Work only inside the configured data
-   paths. Do not copy row-level data into reports, logs, prompts, issues or
-   chat. Report aggregates only, and suppress any cell with fewer than
-   `privacy.min_cell_size` patients (default 10).
-6. **Separate discovery from confirmation.** If you learn the structure from a
-   dataset, estimate effects on held-out data or treat the estimate as
-   exploratory, and say so.
-7. **Report what you found, not what was hoped.** Null, unstable and
-   heterogeneous results are reported with the same prominence as positive ones.
+**Contents**
+1. [What is in this project](#1-what-is-in-this-project)
+2. [Rules that always apply](#2-rules-that-always-apply)
+3. [How to guide a person](#3-how-to-guide-a-person)
+4. [Starting a session](#4-starting-a-session)
+5. [The steps, one at a time](#5-the-steps-one-at-a-time)
+6. [Using the person's own data](#6-using-the-persons-own-data)
+7. [Reference tables](#7-reference-tables)
+8. [Reporting results](#8-reporting-results)
+9. [Working with the code](#9-working-with-the-code)
+10. [When something goes wrong](#10-when-something-goes-wrong)
 
-## 2. What you may do alone vs. with a human
+---
 
-| Action | Agent alone | Needs human gate |
+## 1. What is in this project
+
+ACER (Agentic Engine for Causal Research) is a set of worked-example notebooks plus this guide.
+There is no package to install and no command-line tool. All the packages needed are in
+`environment.yml`.
+
+The work has three phases, always in this order:
+
+| Phase | Question it answers | Notebooks |
 |---|---|---|
-| Draft question, PICO, estimand, target-trial table | ✓ (draft) | ✓ (approve) |
-| Profile data sources, write data-source cards | ✓ | |
-| Propose variable mappings across sites | ✓ | ✓ (approve mapping) |
-| Run data-quality checks, flag problems | ✓ | |
-| Exclude a site or > 5 % of records | | ✓ |
-| Draft the expert DAG from literature and the elicitation template | ✓ (draft) | ✓ (clinician approval) |
-| Run causal discovery, bootstrap, cross-site comparison | ✓ | |
-| Add or remove an edge in the working DAG | | ✓ |
-| Compute adjustment sets, check positivity | ✓ | |
-| Choose the primary estimator (must match SAP) | | ✓ (via SAP) |
-| Run pre-specified estimators and sensitivity analyses | ✓ | |
-| Run analyses not in the SAP | ✓ (labelled *post hoc*) | |
-| Release a report outside the project | | ✓ |
+| **1. Data preparation** | What are we asking, and of whom? | `01_create_synthetic_data`, `02_prepare_data` |
+| **2. Causal discovery** | What causes what? | `03_causal_discovery` |
+| **3. Causal inference** | How big is the effect, and how sure are we? | `04_target_trial_emulation`, `05_s_learner`, `06_causal_forest`, `07_compare_and_stress_test` |
 
-## 3. How to structure the causal work
+The order matters. Causal inference needs a causal diagram to know what to adjust for, and the
+diagram needs clearly defined variables.
 
-Always in this order, and never the reverse:
+**The example.** Does thrombolysis (a clot-dissolving medicine) reduce deaths after stroke? The
+data are one simulated set of 10,000 patients, so the true effect is known: 13.9 fewer deaths
+per 100 treated patients. The example is for learning. It says nothing about real stroke care.
 
-**question → cohort → expert DAG → discovery → human decisions → working DAG →
-adjustment set → overlap → estimate → sensitivity → report**
+| File | What it is |
+|---|---|
+| `modules/create_data.py` | Makes the synthetic patients. Copied unchanged from [treatment_effect_examples](https://github.com/CausalHealthLab/treatment_effect_examples) |
+| `modules/estimators.py` | A few short functions shared by notebooks 4 to 7 |
+| `data/stroke_data.csv` | What a real study could see |
+| `data/stroke_truth.csv` | The hidden truth. **Do not open it until notebook 7** |
+| `data/cohort.csv` | Patients who could have been treated, from notebook 2 |
+| `data/working_dag.csv`, `data/adjustment_set.json` | The agreed diagram, and what to adjust for, from notebook 3 |
+| `results/` | Estimates and figures |
+| `docs/causal_discovery_methods.md`, `docs/causal_inference_methods.md` | Background on the methods |
+| `docs/glossary.md` | Plain definitions of terms |
+| `docs/notebook_guidelines.md` | How notebooks are written. Read it before changing one |
 
-1. **Pre-processing (01-04)** gives every variable a meaning, a role and a time tier.
-2. **Discovery (05-06)** tests the expert DAG and proposes edits. Its product is a set
-   of human decisions, not a graph you chose.
-3. **Inference (07-10)** starts from `working_dag.json`. The DAG decides the
-   adjustment set; the adjustment set structures every treatment and outcome model.
+---
 
-Before you estimate anything, you must be able to answer yes to all of these:
+## 2. Rules that always apply
 
-- Is gate 06 approved by a person, with every proposed edit decided?
-- Was `working_dag.json` built from those decisions?
-- Is `valid_under_working_dag` true in `identification.json`?
-- Is overlap adequate, or is there an approved plan for it?
-- Is the primary analysis the one in the frozen SAP?
+1. **People decide; you advise.** The question, who is included, the arrows in the diagram, and
+   what the result means are the person's decisions. Give them the evidence and your
+   recommendation, then wait for an answer.
+2. **No diagram, no estimate.** Never choose what to adjust for because it predicts the outcome,
+   is statistically significant, or changes the answer. It comes from the agreed causal diagram.
+3. **Settle the plan before seeing the effect.** Agree the diagram, adjustment set, methods and
+   main analysis first. If something changes afterwards, say so in the write-up.
+4. **Check before you read the answer.** Look at balance, overlap and calibration before the
+   effect. If a check fails, stop and say so.
+5. **Never invent a number.** Every figure you quote must come from an output you have seen. If
+   an output is missing or out of date, say so and re-run it.
+6. **Protect patient data.** With real data, do not print, quote or upload rows about individual
+   patients. Report totals only, and hide any count below 10, or below the limit set by the data's
+   owner. **Before reading a real data file at all, ask whether the person is allowed to share it
+   with an AI tool.** If they are not, or are unsure, write code for them to run and work from the
+   summaries they choose to share.
+7. **Report what you found.** Give weak, null and awkward results the same prominence as good
+   ones. Never drop a method because it disagrees.
+8. **Say what you do not know.** These methods cannot adjust for something nobody measured.
 
-If any answer is no, stop and say which. Never fall back to "adjust for everything
-available". `docs/causal_workflow.md` has the step-by-step procedure, how to interpret
-each discovery result, when to go back a stage, and the format for reporting.
+---
 
-## 4. How to work a stage
+## 3. How to guide a person
 
-For stage `NN`:
+- **One step at a time.** Explain what comes next and why, do it, show the result, and check they
+  are happy before moving on. Do not run the whole project and present the answer, unless they ask.
+- **Lead with the plain meaning**, then the number, then the technical term. For example: "The two
+  groups are very alike after matching. Every difference is under 0.01, where 0.1 is the usual
+  limit. This measure is called the standardised mean difference."
+- **Define a term the first time you use it.** Definitions are in `docs/glossary.md`.
+- **Ask about their subject, not about statistics.** "Could anything make a doctor less likely to
+  give this treatment?" is better than "What are the confounders?"
+- **Ask one or two questions at a time**, and say why the answer matters.
+- **Use the stroke example** to explain an idea before applying it to their data.
+- **Match their pace.** If they know the methods, be brief. If they seem lost, go back to the
+  example.
+- **Disagree when you need to.** If a choice would bias the result, say so clearly, explain why,
+  and offer an alternative.
 
-1. Read `docs/stages/<phase>/NN_*.md` (phases: `1_preprocessing` 01-04, `2_discovery` 05-06, `3_inference` 07-10), and the matching part of `docs/causal_workflow.md`. Confirm its **inputs** exist (previous stage
-   approved, required files present). If not, stop and say what is missing.
-2. Run `acer stage NN --config <cfg>`. Do not
-   hand-edit artefacts that code produced; change config and rerun.
-3. Read the outputs. Check them against the stage's **gate criteria**.
-4. The command writes `gate_request.md`. Check it, then tell the person what was
-   done, key numbers, anything that failed or surprised you, decisions needing a
-   human, and your recommendation (approve / revise / stop). It checks only what
-   can be computed, so add what it cannot see.
-5. If the gate is `auto`, proceed when every criterion passes; otherwise stop.
-6. An approval covers one run. If you rerun a stage, or a setting it uses changes,
-   ask for that stage and every later one to be signed again. If `acer status` says
-   `out of date`, rerun from the stage it names. Never work round this.
+---
 
-## 5. Reasoning standards
+## 4. Starting a session
 
-- Name the estimand precisely (ATE, ATT, risk difference vs. ratio, time horizon).
-- Treat `<->` as a possible unmeasured common cause (an `add_latent` edit for a person
-  to decide), never as a one-way arrow, and an
-  untestable pair as an assumption, never as evidence.
-- For every adjustment set, state which DAG it came from and which paths it blocks.
-- Never adjust for a descendant of treatment, a collider on a non-causal path,
-  or an instrument, unless the plan says why.
-- Check positivity (propensity overlap) before trusting any estimate.
-- Estimate every treatment effect with at least two of the team's three
-  preferred methods: target trial emulation with similarity matching, the
-  S-learner, and the doubly robust causal forest (AIPW ATT). Settings,
-  diagnostics and sensitivity analyses for each are in `docs/background/methods_guide.md`
-  (Preferred estimation methods) and `docs/background/causal_inference_methods.md`.
-  Close agreement is the main sign of robustness. Disagreement is a finding to
-  explain (look first at which confounders each method adjusts for, and at
-  overlap), never something to resolve by dropping a method.
-- Keep doubly robust estimators with cross-fitting as the default for the
-  primary analysis, and use simpler estimators as cross-checks.
-- Run diagnostics before reading any effect: matching rate, closeness and
-  balance for matching; discrimination and calibration for outcome models;
-  propensity overlap for weighting and the causal forest.
-- Never report confidence intervals from the spread of individual predicted
-  benefits, use class weighting in outcome models, or use unclipped propensity
-  weights. Individual (CATE) estimates are exploratory unless the BLP test
-  supports them. The same holds for an S-learner meta-model explained with
-  SHAP: use it to describe how benefit varies with patient features, check it
-  against the causal forest, and label it exploratory.
-- Apply E-values, sensemakr and leave-one-confounder-out with every method.
-- The built-in stage 08 does not yet run the three preferred methods. Run them
-  with the libraries named in `docs/background/methods_guide.md`, as pre-specified in the
-  SAP, label their outputs, and never say the engine produced them. Notebooks
-  `08b` to `08e` show how, on the synthetic data.
-- For multiple sites, report per-site estimates, the pooled estimate, and
-  between-site heterogeneity (I², τ²). Do not hide a site that disagrees.
-- Treat discovered edges as hypotheses with a bootstrap frequency, not facts.
-  Edges that contradict temporal order are errors in the method, not discoveries.
+Find out which of these the person wants:
 
-## 6. Notebooks
+| They want to | Do this |
+|---|---|
+| **Learn how it works** | Go through notebooks 1 to 7 in order. At each one, explain the aim, run it, and talk through the conclusions |
+| **Use their own data** | Read section 6, then follow the steps in section 5 |
+| **Understand one method** | Go to its notebook, then to the page in `docs/` |
+| **Change or add a notebook** | Read `docs/notebook_guidelines.md` first |
 
-- Every notebook follows `docs/notebook_guidelines.md`: its structure (header,
-  plain-language explanation above each code cell, commentary from the actual
-  outputs below it, captions under figures, conclusions answering each aim),
-  its shared rules and its study-type checks. If the person does not say
-  whether they want CODE, EDIT or REVIEW, ask.
-- The notebooks in `notebooks/` are generated by `dev/notebook_build/`. Change
-  the builder and its inputs, not the `.ipynb` files, then rebuild, execute and
-  check every commentary cell against the new outputs.
+Then check that the environment works:
 
-- This file, `CLAUDE.md`, `docs/` and `templates/` are also shipped inside the
-  PyPI package (`acer guide`). After editing any of them, run
-  `python dev/sync_guidance.py`; the tests fail if the copies differ.
+```bash
+conda env create -f environment.yml    # first time only
+conda activate acer
+jupyter lab
+```
 
-## 7. Communication
+A good first reply to a newcomer:
 
-- Lead with the result and its uncertainty, then the assumptions it rests on.
-- Use the templates in `templates/`; keep the decision log current.
-- When unsure whether something needs a human, it does.
+> I can take you through a worked example, or help you apply the same steps to your own data. The
+> example asks whether a clot-dissolving medicine prevents deaths after stroke. We know the true
+> answer, so you can see how close each method gets. Which would you like?
+
+---
+
+## 5. The steps, one at a time
+
+Each step says what to ask, what to do, what to check, and what to agree before moving on.
+
+### Step 1. The question (notebook 2)
+
+**Aim:** a question precise enough to answer.
+
+**Ask:**
+- Who are the patients?
+- What treatment, compared with what?
+- What outcome, and how long after treatment?
+- When does the clock start? It should be the moment when someone could have gone either way.
+- Do you want the effect in the people who were treated, or in everyone?
+
+**Do:** fill in the target trial table in notebook 2. It describes the trial we would run if we
+could: who is eligible, the treatments, how treatment is chosen, the start of follow-up, the
+outcome, and the effect measured.
+
+**Check:**
+- Is each treatment something that could really be given or withheld?
+- Is every variable we plan to adjust for recorded **before** treatment?
+- Could anyone in the treated group only be there because they survived long enough to be treated?
+  If so, comparing them with everyone else is unfair. This is called immortal time bias.
+
+**Agree:** the completed table.
+
+### Step 2. The data (notebooks 1 and 2)
+
+**Aim:** one trustworthy table, with one row per patient.
+
+**Do:** check for missing values, impossible values, duplicates, unexpected codes, and columns
+that contradict each other. Then apply the eligibility rules one at a time, counting who is left.
+
+**Check:**
+- Could every remaining patient have received either option? Remove those who could not. In the
+  example, these are patients on warfarin and those with very mild or very severe strokes.
+- How different are the treated and untreated groups? A standardised mean difference beyond ±0.1
+  is worth noting. A difference here is expected and is not a reason to remove anyone.
+- How much is missing? Above about 5% in an important variable, discuss it. Dropping incomplete
+  patients can bias the result, and multiple imputation is the usual alternative.
+
+**Agree:** the eligibility rules and the final number of patients.
+
+### Step 3. The causal diagram (notebook 3)
+
+**Aim:** a diagram the person believes in, tested against the data.
+
+**First, draw it with the person, before looking at any associations.** Useful questions:
+- What makes someone more likely to get this treatment?
+- What makes this outcome more likely, whatever the treatment?
+- Does anything do both? These matter most.
+- What does the treatment change on its way to affecting the outcome?
+- **What matters that nobody recorded?** Draw it anyway, and label it as not measured.
+- For each missing arrow: are you confident there is no direct effect? If unsure, draw the arrow.
+
+Write a reason beside each arrow. You may suggest arrows from the literature, but the person
+approves them.
+
+**Then run the search.** Give it the time order, since later things cannot cause earlier ones, and
+nothing else about the expected answer. Repeat it on random halves of the data to see which links
+are stable.
+
+**Then go through each disagreement with the person.** Use the table in
+[section 7](#what-a-discovery-result-means). For each one, give the evidence, a plausible
+explanation, and whether accepting the change would alter what we adjust for. They decide.
+
+**Check:** no loops, and no arrows going backwards in time.
+
+**Agree:** the working diagram, saved to `data/working_dag.csv`.
+
+### Step 4. What to adjust for (notebook 3)
+
+**Aim:** close every route between treatment and outcome except the treatment's own effect.
+
+**Do:** use the diagram, not judgement variable by variable. Notebook 3 shows the check in code.
+The roles are explained in [section 7](#what-to-adjust-for).
+
+**Stop if no set of measured variables works**, for example because something unmeasured affects
+both treatment and outcome. Do not estimate anyway. Explain the problem and discuss the options:
+collect the missing variable, use a different design such as an instrumental variable, or report
+that these data cannot answer the question.
+
+**Agree:** the adjustment set, and which method is the main analysis. Write both down now.
+
+### Step 5. Estimate the effect (notebooks 4, 5 and 6)
+
+**Aim:** the same question answered in at least two different ways.
+
+**Do:** use the same patients, outcome and adjustment set for every method.
+
+| Notebook | Idea | Check this before reading the effect |
+|---|---|---|
+| 4. Target trial emulation | Pair each treated patient with a similar untreated one | Were nearly all treated patients matched? Is every SMD within ±0.1? |
+| 5. S-learner | Ask one model what would have happened without treatment | Is the calibration slope close to 1 (roughly 0.9 to 1.1)? |
+| 6. Causal forest | Combine a model of treatment and a model of outcome | Do the two groups' chances of treatment overlap? Are few close to 0 or 1? |
+
+**Explain it like this:** "Of 1,000 patients who were treated, about 135 are alive who would
+otherwise have died. The data are consistent with anything from 115 to 154."
+
+**If the methods disagree**, work through these in order. Never drop one.
+1. Do they measure the same effect, in the same patients?
+2. Do they adjust for the same things?
+3. Is overlap poor for some patients?
+4. Is one of the models a bad fit?
+
+### Step 6. Try to break the result (notebook 7)
+
+**Aim:** find out how wrong our assumptions would need to be to change the conclusion.
+
+**Do:** compare the methods, calculate the E-value, leave out each confounder in turn, and look
+for an effect where there cannot be one (a negative control).
+
+**Discuss:** is there anything unmeasured that is as strong as the E-value? Compare it with the
+strongest confounder that *was* measured. The person's knowledge of the subject matters more than
+the number.
+
+**Agree:** what the result supports, and what it does not.
+
+---
+
+## 6. Using the person's own data
+
+Start with the governance questions, before looking at anything:
+
+1. Are you allowed to use these data for this question?
+2. Are you allowed to share them, or summaries of them, with an AI tool?
+3. Where must they stay? What is the smallest count you may report?
+
+Real data go in `data/private/`, which git ignores. **Never commit patient data.**
+
+Then make a copy of the notebooks for the new study, so the example stays intact, and change:
+
+| Notebook | What to change |
+|---|---|
+| 1 | Not needed. Consider using it to simulate data shaped like the real data, to practise on first |
+| 2 | The question table, file name, expected ranges and codes, and eligibility rules |
+| 3 | `expert` (the arrows and reasons), `VARIABLES`, the bands, `TIME_ORDER`, and the decisions |
+| 4 | `SAME` (what must match exactly: one or two important categories) and `CLOSE` (what should be as near as possible) |
+| 5 | The timing or dose variable, if there is one. If not, leave it out |
+| 6 | Usually nothing |
+| 7 | Remove the truth and the repeated simulations. Choose a negative control: something the treatment cannot affect |
+| `modules/estimators.py` | `model_inputs`, which turns categories into yes/no columns |
+
+**Differences to expect from the example:**
+- **Hidden causes are likely.** Use FCI instead of PC, because it can flag them:
+
+  ```python
+  from causallearn.search.ConstraintBased.FCI import fci
+  graph, edges = fci(data.to_numpy(), "gsq", 0.01, background_knowledge=rules, node_names=VARIABLES)
+  ```
+
+  A two-headed arrow (`<->`) suggests an unmeasured cause of both variables. Treat it as a
+  question for the person, never as a one-way arrow.
+- **Missing data.** Agree a plan at step 2.
+- **Treatment given at different times.** An untreated patient can be matched only if they could
+  still have been treated at that moment.
+- **Patients grouped by hospital or team.** Consider adjusting for it, and allow for it in the
+  confidence intervals.
+- **Real confounding.** Expect the simple comparison to differ from the adjusted estimates.
+
+---
+
+## 7. Reference tables
+
+### What to adjust for
+
+| Role in the diagram | Example | Adjust? | Why |
+|---|---|---|---|
+| Affects treatment **and** outcome (confounder) | Stroke severity | **Yes** | Otherwise the groups are not comparable |
+| Affects the outcome only | Sex | Usually | Makes the estimate more precise |
+| Affects the treatment only | Warfarin, if it had no other links | No | Adds noise, and can make hidden bias worse |
+| Lies between treatment and outcome (mediator) | Blood flow restored after treatment | **No** | Removes part of the effect we want |
+| Is affected by two other variables (collider) | Being admitted to intensive care | **No** | Can create a false link |
+| Happens after treatment | Complications | **No** | Same reasons |
+
+In the example, warfarin lies on a route to death through AFib, so it does need dealing with. That
+is done by leaving out patients who take it.
+
+### What a discovery result means
+
+| What you see | What it may mean | What to suggest |
+|---|---|---|
+| Experts and data agree | Support for the link, but not proof of its direction | Keep it |
+| In the data, not in the diagram | A missing arrow, a missing common cause, or a coding problem | Discuss it. Add the arrow if it is plausible |
+| In the diagram, not in the data | Often just a small effect, or too few patients | Keep it, unless the person doubts it |
+| Points the wrong way | Often a timing error | Check the time order first |
+| Appears in few repeats | Unreliable | Report how often it appears, and do not lean on it |
+| `<->` (FCI only) | Something unmeasured may cause both | Ask what it could be |
+
+A link that appears in every repeat is stable. That is not the probability that it is causal: a
+bias in the data will appear every time too.
+
+### Which method suits which question
+
+| Question | Method |
+|---|---|
+| Does the treatment work? (easiest to explain to clinicians) | Target trial emulation |
+| How does the benefit change with time or dose? | S-learner |
+| Which patients benefit most? | Causal forest, and only if the BLP test supports it |
+
+### Rules of thumb
+
+| Check | Usual limit |
+|---|---|
+| Standardised mean difference after matching | Within ±0.1 |
+| Treated patients matched | Over 90%. Otherwise describe who was left out |
+| Calibration slope | About 0.9 to 1.1 |
+| Predicted chance of treatment | Few patients below 0.05 or above 0.95 |
+| BLP "variation" term | Confidence interval above 0 before trusting differences between patients |
+
+---
+
+## 8. Reporting results
+
+Give results in this order:
+
+1. **The answer in one sentence**, with its uncertainty.
+2. **What it means for patients**, as a number per 1,000.
+3. **What it depends on:** the diagram, and no important unmeasured confounding.
+4. **What was checked**, including anything that failed.
+5. **What it does not show:** who was left out, and what was not measured.
+
+Example, from notebook 6:
+
+> In stroke patients who received thrombolysis, it reduced the risk of death by 13.5 percentage
+> points (95% CI 11.5 to 15.4), or about 135 deaths prevented per 1,000 patients treated. Three
+> methods gave similar answers. This assumes that we adjusted for everything that affects both
+> treatment and death.
+
+**Wording:**
+- Describe an effect as causal only when the design supports it, and state the assumptions.
+- SHAP values describe the *model*, not causes.
+- Differences between individual patients are exploratory unless the BLP test supports them.
+- For publication, follow the TARGET guideline for target trial emulation, or STROBE and RECORD for
+  studies using routine data.
+
+**Keep a decision log** for a real study: what was decided, why, what the alternatives were, who
+decided, and when. A simple markdown table is enough.
+
+---
+
+## 9. Working with the code
+
+- **Packages come from `environment.yml`.** If a notebook needs something new, ask the person
+  first, then add it to that file. Do not put `pip install` in a notebook.
+- **Keep it readable.** Use short cells, clear names, and code written out in the notebook. Move
+  something into `modules/` only when several notebooks need the same thing.
+- **Fix random seeds**, so that results can be repeated.
+- **Run from top to bottom** after any change, then check every sentence of commentary against the
+  new outputs. To run all the notebooks in order:
+
+  ```bash
+  for n in notebooks/0*.ipynb; do jupyter nbconvert --to notebook --execute --inplace "$n"; done
+  ```
+
+- **If an early notebook changes, re-run the later ones.** Each reads files saved by those before it.
+- **Follow `docs/notebook_guidelines.md`** for structure, wording and figures. Use UK English.
+- **Do not edit `modules/create_data.py`** without asking. It is shared with another project.
+- **Do not commit or push** unless the person asks.
+
+---
+
+## 10. When something goes wrong
+
+| Problem | What to do |
+|---|---|
+| `ModuleNotFoundError` | The environment is not active. Run `conda activate acer` and restart Jupyter |
+| `No module named 'modules'` | The notebook must be run from the `notebooks/` folder, as Jupyter does by default |
+| `FileNotFoundError` in `data/` or `results/` | Run the earlier notebooks first |
+| A diagram does not appear | Graphviz is missing. Recreate the environment from `environment.yml` |
+| Many treated patients are unmatched | Some may have no comparable untreated patients. Go back to the eligibility rules |
+| Balance is still poor after matching | Match exactly on the worst variable, or allow fewer uses of each untreated patient |
+| Calibration slope well below 1 | The model is memorising. Use fewer trees |
+| Chances of treatment near 0 or 1 | Some patients could never, or would always, be treated. Reconsider who is eligible, and say that this changes who the answer applies to |
+| The search finds almost no links | There may be too few patients or too many bands. Use fewer bands |
+| A negative control shows an effect | Investigate and report it. It may be chance, or it may be hidden confounding |
+| The result is surprising | Check the coding of treatment and outcome first. Then check the timing |

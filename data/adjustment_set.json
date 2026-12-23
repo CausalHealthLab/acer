@@ -1,0 +1,15 @@
+{
+  "treatment": "thrombolysis",
+  "outcome": "died",
+  "adjust_for": [
+    "nihss",
+    "age",
+    "male",
+    "ethnicity",
+    "afib",
+    "year"
+  ],
+  "handled_by_eligibility": [
+    "warfarin"
+  ]
+}

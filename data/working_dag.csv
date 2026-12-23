@@ -1,0 +1,13 @@
+cause,effect,reason
+age,afib,AFib becomes more common with age
+age,nihss,Older patients have more severe strokes
+age,died,Risk of death rises with age
+male,died,Assumed higher risk in men
+ethnicity,died,Assumed differences in risk
+afib,warfarin,Warfarin is prescribed for AFib
+afib,died,AFib adds to the risk of death
+warfarin,thrombolysis,Bleeding risk rules out thrombolysis
+nihss,thrombolysis,Severity guides the decision to treat
+nihss,died,Severe strokes are more often fatal
+thrombolysis,died,The effect we want to measure
+year,died,Care was disrupted in 2020
